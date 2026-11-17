@@ -7,15 +7,19 @@ const isWork = !isAbout && !isFun;
 ---
 
 <header class="site-header">
+  <!-- Logo: on hover or keyboard focus it is selected like a layer in Figma,
+       then inspected like an element in DevTools (header.js writes the tag) -->
   <a href="/" class="site-logo">
     <!-- Full name in the sr-only text, so no stray space after "CL" -->
-    <span aria-hidden="true">CL</span>
+    <span class="site-logo-mark" aria-hidden="true">CL<span class="site-logo-select"><i></i><i></i><i></i><i></i></span><span class="site-logo-tag" data-logo-tag></span></span>
     <span class="sr-only">
       <span class="en">CL, Célia Lafond, home</span>
       <span class="fr">CL, Célia Lafond, accueil</span>
     </span>
   </a>
-  <nav class="site-nav">
+  <!-- Nav: a thin bar marks the current page; header.js sends a dot from it
+       to the hovered or focused link -->
+  <nav class="site-nav" data-nav>
     <a href="/" class:list={{ active: isWork }} aria-current={isWork ? "page" : undefined}>
       <span class="en">Work</span>
       <span class="fr">Projets</span>

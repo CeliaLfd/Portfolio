@@ -15,6 +15,7 @@ import { initNeedsLens } from './needs-lens.js';
 import { initSubheadingHighlight } from './subheading-highlight.js';
 import { initInterviews } from './interviews.js';
 import { initWorkshopNotes } from './workshop-notes.js';
+import { initHeader } from './header.js';
 import { initViewers } from './image-viewer.js';
 import { initAuditTour } from './audit-tour.js';
 import { initAiWriting } from './ai-writing.js';
@@ -28,6 +29,7 @@ window.setLang = setLang;
 
 document.addEventListener('DOMContentLoaded', () => {
   initLang();
+  initHeader();
   initReveal();
   initPlayOnView();
   initCardCursor();

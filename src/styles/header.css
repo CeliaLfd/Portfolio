@@ -29,14 +29,97 @@
   font-weight: 400;
   color: var(--ink);
   letter-spacing: 0.02em;
-  transition: opacity 0.15s;
   padding: var(--s1);
   justify-self: start;
 }
 
-.site-logo:hover { opacity: 0.6; }
+/* ---------- Logo: Figma selection, then DevTools tag (header.js) ---------- */
+
+/* The selection frame is the focus ring */
+.site-logo:focus-visible { outline: none; }
+
+.site-logo-mark {
+  --frame: 1.5em; /* side of the square selection */
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+
+/* Square frame, centered on the letters */
+.site-logo-select {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--frame);
+  height: var(--frame);
+  translate: -50% -50%;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Corner handles, centered on the frame line */
+.site-logo-select i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--bg);
+  border: 1.5px solid var(--accent);
+}
+
+.site-logo-select i:nth-child(1) { left: -4.25px; top: -4.25px; }
+.site-logo-select i:nth-child(2) { right: -4.25px; top: -4.25px; }
+.site-logo-select i:nth-child(3) { left: -4.25px; bottom: -4.25px; }
+.site-logo-select i:nth-child(4) { right: -4.25px; bottom: -4.25px; }
+
+/* Size first (Figma), then the element name (DevTools).
+   Aligned on the frame's left edge: the logo sits against the screen edge */
+.site-logo-tag {
+  position: absolute;
+  left: calc(50% - var(--frame) / 2);
+  top: calc(50% + var(--frame) / 2 + 6px);
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--mono);
+  font-size: var(--fs-10);
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-logo:hover .site-logo-select,
+.site-logo:focus-visible .site-logo-select,
+.site-logo:hover .site-logo-tag:not(:empty),
+.site-logo:focus-visible .site-logo-tag:not(:empty) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The frame snaps on, a little springy */
+  .site-logo-select {
+    scale: 0.85;
+    transition: opacity 0.08s ease, scale 0.18s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .site-logo:hover .site-logo-select,
+  .site-logo:focus-visible .site-logo-select {
+    scale: 1;
+  }
+
+  .site-logo-tag { transition: opacity 0.1s ease 0.06s; }
+}
+
+/* ---------- Nav: active bar + travelling dot (header.js) ---------- */
 
 .site-nav {
+  --bar-h: 1.5px;   /* active bar thickness */
+  --bar-y: 3px;     /* bar distance from the bottom of the link */
+  --dot: 5px;
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--s2);
@@ -51,6 +134,7 @@
 }
 
 .site-nav a {
+  position: relative;
   font-size: var(--fs-14);
   font-weight: 500;
   color: var(--muted);
@@ -64,6 +148,40 @@
 }
 
 .site-nav a:hover { color: var(--accent); }
+
+/* Current page: a thin bar under the text */
+.site-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: var(--s1);
+  right: var(--s1);
+  bottom: var(--bar-y);
+  height: var(--bar-h);
+  border-radius: 1px;
+  background: currentColor;
+}
+
+/* The drop (header.js): pulls away from the bar like water, travels to the
+   hovered or focused link, and merges back when the pointer leaves the nav.
+   --t goes from 0 (still water) to 1 (free drop, in accent). */
+.site-nav-drop {
+  --water: var(--ink);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* The bar turns accent when its link is hovered: the water follows */
+.site-nav:has(a.active:hover) .site-nav-drop { --water: var(--accent); }
+
+.site-nav-drop-water { fill: var(--water); }
+
+.site-nav-drop-dot {
+  fill: color-mix(in oklab, var(--accent) calc(var(--t, 0) * 100%), var(--water));
+}
 
 .lang-toggle { justify-self: end; }
 
