@@ -20,6 +20,7 @@ import { initViewers } from './image-viewer.js';
 import { initAuditTour } from './audit-tour.js';
 import { initAiWriting } from './ai-writing.js';
 import { initFun } from './fun.js';
+import { initAboutShots } from './about-shots.js';
 
 // Called from onclick attributes (Header.astro)
 window.setLang = setLang;
@@ -46,4 +47,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initAuditTour();
   initAiWriting();
   initFun();
+  initAboutShots();
 });

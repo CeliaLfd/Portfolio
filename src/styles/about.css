@@ -296,6 +296,212 @@ CONTACT
   color: var(--on-accent);
 }
 
+/* ============================================
+ONE MORE THING — darkroom (about-shots.js)
+A dark card, narrower than the page. Three blank papers wait on the table;
+each camera shot develops one. Prints rest at --x / --y with a --rot tilt,
+--dx / --dy hold the drag offset.
+============================================ */
+
+.about-shots {
+  --shots-text: var(--bg);
+  --shots-muted: hsl(34 10% 66%);
+  --shots-paper: hsl(45 8% 15%);   /* unexposed paper */
+  --shots-photo: hsl(45 10% 10%);  /* photo area before it develops */
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+  padding: var(--s3);
+  background: var(--ink);
+  color: var(--shots-text);
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 900px) {
+  .about-shots {
+    gap: var(--s4);
+    padding: var(--s5);
+  }
+}
+
+.about-shots .about-label { color: var(--shots-muted); }
+
+.about-shots :focus-visible { outline-color: var(--shots-text); }
+
+.about-shots-layout {
+  display: grid;
+  gap: var(--s4);
+}
+
+@media (min-width: 900px) {
+  .about-shots-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+  }
+}
+
+.about-shots-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2);
+}
+
+.about-shots-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(var(--fs-24), 3vw, var(--fs-32));
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.about-shots-text {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--shots-muted);
+}
+
+.about-shots-camera {
+  width: 120px;
+  height: 92px;
+  margin-top: var(--s2);
+}
+
+.about-shots-count {
+  min-height: 1lh;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-12);
+  color: var(--shots-muted);
+}
+
+.about-shots-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: var(--s1) var(--s3);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-16);
+  white-space: nowrap;
+}
+
+/* Shown by about-shots.js after the last print */
+.about-shots-more[hidden] {
+  display: none;
+}
+
+.about-shots-more:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* The table: prints are sized and placed in % of it */
+.about-shots-table {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A print: photo with a white border, a little thicker at the bottom */
+.about-print {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 36%;
+  padding: 1.8% 1.8% 7.5%; /* % of the table width */
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 2px 4px hsl(0 0% 0% / 0.25), 0 14px 30px hsl(0 0% 0% / 0.35);
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--rot, 0deg));
+  cursor: grab;
+  user-select: none;
+}
+
+/* Dragging a developed print doesn't scroll the page; blank papers (and prints
+   without JS, not draggable) leave touch scrolling alone */
+.js .about-print.is-out { touch-action: none; }
+
+.about-print:active { cursor: grabbing; }
+
+.about-print-photo {
+  display: block;
+  aspect-ratio: 4 / 5;
+  background: var(--shots-photo);
+}
+
+.about-print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.about-print-caption {
+  position: absolute;
+  left: 6%;
+  bottom: 3%;
+  font-family: var(--serif);
+  font-size: var(--fs-12);
+  color: #57534e;
+}
+
+/* With JS, prints wait as blank papers until a shot develops them */
+.js .about-print:not(.is-out) {
+  background: var(--shots-paper);
+  box-shadow: none;
+  cursor: default;
+}
+
+.js .about-print:not(.is-out) img,
+.js .about-print:not(.is-out) .about-print-caption {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The paper turns white, then the image slowly comes up like in a tray */
+  .js .about-print {
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  .js .about-print.is-out img {
+    animation: about-print-develop 2.4s ease-out;
+  }
+
+  .js .about-print.is-out .about-print-caption {
+    animation: about-print-caption 0.6s ease 1.8s backwards;
+  }
+
+  .about-shots-more:not([hidden]) {
+    animation: about-more-in 0.35s ease;
+  }
+
+  .about-shots-more {
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+}
+
+@keyframes about-print-develop {
+  0% { opacity: 0; filter: grayscale(1) brightness(1.8) blur(3px); }
+  40% { opacity: 0.6; filter: grayscale(0.7) brightness(1.35) blur(1px); }
+  100% { opacity: 1; filter: none; }
+}
+
+@keyframes about-print-caption {
+  from { opacity: 0; }
+}
+
+@keyframes about-more-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .about-caret { animation: none; }

@@ -1,5 +1,20 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import CameraGlyph from "../components/CameraGlyph.astro";
+
+/* One more thing: three prints revealed by the camera (section 6).
+   Photos come from the /fun page folders. */
+import printCity from "../assets/fun/city/DSCF0136.jpg";
+import printLake from "../assets/fun/landscape/DSCF0511.jpg";
+import printNight from "../assets/fun/landscape/DSCF2637.jpg";
+
+// x / y: resting place on the table (%), rot: tilt (deg). A print is 36% wide.
+const prints = [
+  { src: printCity, en: "City", fr: "Ville", x: 1, y: 8, rot: -6 },
+  { src: printLake, en: "Landscape", fr: "Paysage", x: 32, y: 20, rot: 4 },
+  { src: printNight, en: "Landscape", fr: "Paysage", x: 62, y: 4, rot: -3 },
+];
 ---
 
 <Layout
@@ -230,6 +245,77 @@ import Layout from "../layouts/Layout.astro";
         >
           LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"><span class="en"> (opens in a new tab)</span><span class="fr"> (nouvel onglet)</span></span>
         </a>
+      </div>
+    </section>
+
+    <!-- 6. One more thing: a darkroom. Three blank papers wait on the table,
+         each camera shot develops one (about-shots.js).
+         Without JS the prints are simply shown developed. -->
+    <section class="about-shots" data-about-shots>
+      <p class="about-label reveal">
+        <span class="en">One more thing</span>
+        <span class="fr">Une dernière chose</span>
+      </p>
+      <div class="about-shots-layout">
+        <div class="about-shots-intro reveal">
+          <h2 class="about-shots-title">
+            <span class="en">Thanks for scrolling this far.</span>
+            <span class="fr">Merci d'avoir lu jusqu'ici.</span>
+          </h2>
+          <p class="about-shots-text">
+            <span class="en"
+              >When I'm not designing, I'm behind a camera. Take a shot, I saved
+              three prints for you.</span
+            >
+            <span class="fr"
+              >Quand je ne conçois pas, je suis derrière un appareil photo.
+              Déclenchez, j'ai gardé trois tirages pour vous.</span
+            >
+          </p>
+          <button type="button" class="about-shots-camera camera-trigger" data-about-camera>
+            <span class="sr-only">
+              <span class="en">Take a shot</span>
+              <span class="fr">Prendre une photo</span>
+            </span>
+            <CameraGlyph />
+          </button>
+          <p class="about-shots-count" data-about-count></p>
+          <a class="about-shots-more" href="/fun" data-about-more>
+            <span class="en">See more through my lens</span>
+            <span class="fr">Voir plus à travers mon objectif</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <ul class="about-shots-table" data-about-table>
+          {
+            prints.map((p) => (
+              <li
+                class="about-print"
+                data-print
+                style={`--x:${p.x}%;--y:${p.y}%;--rot:${p.rot}deg`}
+              >
+                <span class="about-print-photo">
+                  <Image
+                    src={p.src}
+                    alt=""
+                    widths={[320, 480]}
+                    sizes="(max-width: 899px) 32vw, 180px"
+                    format="webp"
+                    quality={80}
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                  />
+                </span>
+                <span class="about-print-caption">
+                  <span class="en">{p.en}</span>
+                  <span class="fr">{p.fr}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
   </main>
