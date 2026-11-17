@@ -11,6 +11,9 @@ interface Props {
   titleFr?: string;
   description?: string;
   noindex?: boolean;
+  /** Id of an element the first frame must wait for (page transitions:
+      the case study hero, so the cover always has somewhere to land) */
+  expectId?: string;
 }
 
 const {
@@ -18,6 +21,7 @@ const {
   titleFr,
   description = "Célia Lafond, a Senior Product Designer & Frontend Engineer. Designing new experiences and modernizing legacy ones.",
   noindex = false,
+  expectId,
 } = Astro.props;
 ---
 
@@ -42,6 +46,34 @@ const {
         );
       })();
     </script>
+    <script is:inline>
+      // Page transitions (transitions.css): while a page arrives with a view
+      // transition, the cover taking part in it skips the scroll reveal.
+      // Inline in <head> so the listener exists before the first frame.
+      // A skipped transition (tab hidden, etc.) rejects its promises:
+      // expected, so caught on both the leaving and the arriving page.
+      const quiet = (vt) => {
+        vt.ready.catch(() => {});
+        vt.updateCallbackDone.catch(() => {});
+        return vt.finished.catch(() => {});
+      };
+      addEventListener("pageswap", (e) => e.viewTransition && quiet(e.viewTransition));
+      addEventListener("pagereveal", (e) => {
+        if (!e.viewTransition) return;
+        const root = document.documentElement;
+        root.classList.add("vt-in");
+        quiet(e.viewTransition).then(() => root.classList.remove("vt-in"));
+      });
+    </script>
+    <!-- Page transitions opt-in (rest in transitions.css). Inline and unprocessed:
+         the arriving page must have it from its very first frame, which a
+         bundled stylesheet doesn't guarantee (in dev it can be swapped by JS) -->
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
+    {expectId && <link rel="expect" href={`#${expectId}`} blocking="render" />}
     <title data-fr={titleFr}>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}

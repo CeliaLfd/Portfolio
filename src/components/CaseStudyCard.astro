@@ -34,12 +34,21 @@ const {
   loading = "lazy",
   preview = false,
 } = Astro.props;
+
+/* Page transition (transitions.css): the cover grows into the case study's
+   hero image, which carries the same name */
+const coverName = href ? `cover-${href.replace(/^\/|\/$/g, "")}` : undefined;
+const imageStyle = {
+  ...(backgroundColor ? { backgroundColor } : {}),
+  ...(coverName ? { viewTransitionName: coverName } : {}),
+};
 ---
 
-<a {...href ? { href } : {}} class="cs-card reveal">
+<a {...href ? { href, "data-astro-prefetch": "" } : {}} class="cs-card reveal">
   <div
     class={`cs-card-image cs-hero-image ${imageVariant ? `cs-hero-image-${imageVariant}` : ""}`}
-    style={backgroundColor ? { backgroundColor } : undefined}
+    style={Object.keys(imageStyle).length ? imageStyle : undefined}
+    data-vt-cover={coverName ? "" : undefined}
   >
     {
       video ? (

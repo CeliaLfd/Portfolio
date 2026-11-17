@@ -22,6 +22,7 @@
 
 /* Pages */
 @import './layout.css';
+@import './transitions.css';
 @import './case-study.css';
 @import './about.css';
 @import './fun.css';

@@ -1,0 +1,49 @@
+/* ============================================
+   PAGE TRANSITIONS (native cross-document View Transitions)
+   Work → case study: the card cover grows into the case study's hero image
+   (both carry the same view-transition-name: CaseStudyCard.astro and the
+   hero of each case study page). The rest of the page cross-fades, and the
+   title and date rise in with the usual scroll reveal.
+   Back: the hero shrinks into its card.
+   Browsers without support, or with reduced motion: normal navigation.
+   The opt-in (@view-transition) is inline in Layout.astro's <head>.
+============================================ */
+
+/* The header is the same on both pages: it stays still instead of fading */
+.site-header { view-transition-name: site-header; }
+
+[data-vt-cover] { view-transition-class: cs-cover; }
+
+/* Page content: quick cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+/* Cover: moves and resizes */
+::view-transition-group(*.cs-cover) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* If card and hero proportions ever differ: crop instead of stretching */
+::view-transition-image-pair(*.cs-cover) {
+  overflow: clip;
+  border-radius: var(--radius);
+}
+
+::view-transition-old(*.cs-cover),
+::view-transition-new(*.cs-cover) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 0.3s;
+}
+
+/* The cover must be visible from the first frame: during an arrival
+   (html.vt-in, set in Layout.astro), the scroll reveal doesn't hide it */
+.vt-in .reveal:has([data-vt-cover]),
+.vt-in [data-vt-cover].reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}

@@ -20,6 +20,7 @@ const writingFr = [
 ---
 
 <Layout
+  expectId="cs-cover"
   title="Data Finder, AI Assistant | Epigene Labs | Célia Lafond"
   titleFr="Data Finder, assistant IA | Epigene Labs | Célia Lafond"
   description="Data Finder, the AI assistant I designed and built for mCUBE's Data Explorer: researchers describe what they need in plain language and get the matching filters."
@@ -42,7 +43,8 @@ const writingFr = [
         >
       </h1>
       <p class="cs-page-company reveal">Epigene Labs &middot; 2026</p>
-      <div class="cs-hero-image reveal">
+      <!-- Same transition name as the home card cover (transitions.css) -->
+      <div id="cs-cover" class="cs-hero-image reveal" data-vt-cover style="view-transition-name: cover-epigene-ai-assistant">
         <video
           src={asset("cover-ai-assistant.mp4")}
           poster={asset("cover-ai-assistant.webp")}

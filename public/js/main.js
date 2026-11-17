@@ -21,6 +21,7 @@ import { initAuditTour } from './audit-tour.js';
 import { initAiWriting } from './ai-writing.js';
 import { initFun } from './fun.js';
 import { initAboutShots } from './about-shots.js';
+import { initBackLink } from './back-link.js';
 
 // Called from onclick attributes (Header.astro)
 window.setLang = setLang;
@@ -32,6 +33,7 @@ window.setLang = setLang;
 document.addEventListener('DOMContentLoaded', () => {
   initLang();
   initHeader();
+  initBackLink();
   initReveal();
   initPlayOnView();
   initCardCursor();

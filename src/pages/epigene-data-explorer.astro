@@ -63,6 +63,7 @@ const steps: {
 ---
 
 <Layout
+  expectId="cs-cover"
   title="Data Explorer Redesign | Epigene Labs | Célia Lafond"
   titleFr="Refonte du Data Explorer | Epigene Labs | Célia Lafond"
   description="How I redesigned the Data Explorer at Epigene Labs to surface 20,000+ datasets and align the interface with a new data strategy."
@@ -87,7 +88,8 @@ const steps: {
         >
       </h1>
       <p class="cs-page-company reveal">Epigene Labs &middot; 2025</p>
-      <div class="cs-hero-image reveal">
+      <!-- Same transition name as the home card cover (transitions.css) -->
+      <div id="cs-cover" class="cs-hero-image reveal" data-vt-cover style="view-transition-name: cover-epigene-data-explorer">
         <img
           src={asset("cover-data-explorer.webp")}
           alt="Data Explorer: redesigned interface"
