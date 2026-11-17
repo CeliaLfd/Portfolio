@@ -1,6 +1,10 @@
 /* ============================================
    SCALE BAND (2,000 → 10× → 20,000+)
+   Numbers roll like an odometer (odometer.js), from zeros to their value,
+   while the grids light up.
 ============================================ */
+
+import { createOdometer } from './odometer.js';
 
 export function initScaleBand() {
   const bands = document.querySelectorAll('[data-scale]');
@@ -8,23 +12,13 @@ export function initScaleBand() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;
 
-  const ease = (t) => 1 - Math.pow(1 - t, 3);
-
-  function countUp(el, from, duration) {
-    const target = Number(el.dataset.count);
-    const fmt = new Intl.NumberFormat(el.dataset.locale || 'en-US');
-    const suffix = el.dataset.suffix || '';
-    const finalText = el.textContent;
-    const start = performance.now();
-    function frame(now) {
-      const t = Math.min((now - start) / duration, 1);
-      const value = Math.round(from + (target - from) * ease(t));
-      el.textContent = fmt.format(value).replace(/ /g, ' ') + (t === 1 ? suffix : '');
-      if (t < 1) requestAnimationFrame(frame);
-      else el.textContent = finalText;
-    }
-    requestAnimationFrame(frame);
-  }
+  // Each number (EN and FR versions) starts at zeros, same layout as its value
+  const counter = (el) => {
+    const value = el.textContent.trim();
+    const odometer = createOdometer(el, { label: value });
+    odometer.set(value.replace(/\d/g, '0'));
+    return () => odometer.set(value);
+  };
 
   function lightGrid(grid, delayStep) {
     grid.querySelectorAll('span.on').forEach((cell, i) => {
@@ -39,19 +33,21 @@ export function initScaleBand() {
     const before = band.querySelector('[data-side="before"]');
     const after = band.querySelector('[data-side="after"]');
     const x = band.querySelector('.cs-de-scale-x');
+    const rollBefore = [...before.querySelectorAll('[data-count]')].map(counter);
+    const rollAfter = [...after.querySelectorAll('[data-count]')].map(counter);
 
     const io = new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
 
       lightGrid(before.querySelector('.cs-de-scale-grid'), 40);
-      before.querySelectorAll('[data-count]').forEach((el) => countUp(el, 0, 900));
+      rollBefore.forEach((roll) => roll());
 
       setTimeout(() => x.classList.add('lit'), 900);
 
       setTimeout(() => {
         lightGrid(after.querySelector('.cs-de-scale-grid'), 35);
-        after.querySelectorAll('[data-count]').forEach((el) => countUp(el, 2000, 1300));
+        rollAfter.forEach((roll) => roll());
       }, 1300);
     }, { threshold: 0.4 });
 
