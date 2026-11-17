@@ -11,6 +11,7 @@
 @import './viewer.css';
 @import './camera.css';
 @import './odometer.css';
+@import './inspect.css';
 
 /* Components - organisms */
 @import './hero.css';

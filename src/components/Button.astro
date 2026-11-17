@@ -11,11 +11,11 @@ const classes = ["btn", className].filter(Boolean).join(" ");
 
 {
   href ? (
-    <a href={href} class={classes} {...rest}>
+    <a href={href} class={classes} data-component="Button" {...rest}>
       <slot />
     </a>
   ) : (
-    <button type="button" class={classes} {...rest}>
+    <button type="button" class={classes} data-component="Button" {...rest}>
       <slot />
     </button>
   )

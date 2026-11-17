@@ -44,7 +44,7 @@ const imageStyle = {
 };
 ---
 
-<a {...href ? { href, "data-astro-prefetch": "" } : {}} class="cs-card reveal">
+<a {...href ? { href, "data-astro-prefetch": "" } : {}} class="cs-card reveal" data-component="CaseStudyCard">
   <div
     class={`cs-card-image cs-hero-image ${imageVariant ? `cs-hero-image-${imageVariant}` : ""}`}
     style={Object.keys(imageStyle).length ? imageStyle : undefined}

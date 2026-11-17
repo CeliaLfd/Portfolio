@@ -15,13 +15,14 @@ import { initNeedsLens } from './needs-lens.js';
 import { initSubheadingHighlight } from './subheading-highlight.js';
 import { initInterviews } from './interviews.js';
 import { initWorkshopNotes } from './workshop-notes.js';
-import { initHeader } from './header.js';
 import { initViewers } from './image-viewer.js';
 import { initAuditTour } from './audit-tour.js';
 import { initAiWriting } from './ai-writing.js';
 import { initFun } from './fun.js';
 import { initAboutShots } from './about-shots.js';
+import { initHeader } from './header.js';
 import { initBackLink } from './back-link.js';
+import { initInspect } from './inspect.js';
 
 // Called from onclick attributes (Header.astro)
 window.setLang = setLang;
@@ -50,4 +51,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initAiWriting();
   initFun();
   initAboutShots();
+  initInspect();
 });
