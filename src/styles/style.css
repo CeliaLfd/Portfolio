@@ -9,6 +9,8 @@
 @import './button.css';
 @import './card.css';
 @import './viewer.css';
+@import './camera.css';
+@import './odometer.css';
 
 /* Components - organisms */
 @import './hero.css';

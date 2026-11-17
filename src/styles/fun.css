@@ -1,56 +1,63 @@
 /* ============================================
-   FUN — private photo page (src/pages/fun.astro)
-   Justified rows: flex-grow and flex-basis follow each photo's ratio (--r),
-   so a row's photos share one height and are never cropped.
+   FUN — "Through my lens" (src/pages/fun.astro, public/js/fun.js)
+   1. Head: title, camera, frame counter
+   2. Filter
+   3. Grid: justified rows, color placeholders, fade-in
+   4. Autofocus frame
+   5. Motion
 ============================================ */
 
-.fun-grid {
-  --row-h: 220px;
+/* ---------- 1. Head ---------- */
+
+.fun-head {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
   gap: var(--s1);
+}
+
+/* Title and camera on one line, at the heading's size */
+.fun-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+}
+
+.fun-title h1 {
   margin: 0;
-  padding: 0;
-  list-style: none;
+  font: inherit;
+  color: inherit;
 }
 
-/* Keeps the last row from stretching its photos to full width */
-.fun-grid::after {
-  content: "";
-  flex-grow: 999999;
+/* Camera button: glyph and states in camera.css, size follows the title */
+.fun-cam {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.55em;
+  height: 1.2em;
 }
 
-.fun-photo {
-  flex: var(--r) 1 calc(var(--r) * var(--row-h));
+/* Frame counter, in mono like a camera display */
+.fun-frames {
+  display: flex;
+  gap: 0.5em;
   margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-12);
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 
-.fun-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: var(--bg-image);
+/* The number rolls like a camera counter (odometer.css, odometer.js) */
+.fun-frames-count {
+  --odo-duration: 0.45s;
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
 }
 
-@media (min-width: 750px) {
-  .fun-grid { --row-h: 260px; }
-  .fun-photo img { cursor: zoom-in; }
-}
-
-@media (min-width: 1200px) {
-  .fun-grid {
-    --row-h: 320px;
-  }
-}
-
-/* Phones: one photo per line, full width */
-@media (max-width: 749px) {
-  .fun-photo {
-    flex: 1 1 100%;
-  }
-}
-
-/* ---------- Theme filter (All / City / Landscape) ---------- */
+/* ---------- 2. Filter (All / City / Landscape) ---------- */
 
 .fun-filter {
   display: flex;
@@ -73,7 +80,6 @@
   font-size: var(--fs-14);
   color: var(--muted);
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .fun-filter-option input {
@@ -101,7 +107,127 @@
 }
 
 /* Filtering: hide photos that don't match the checked theme */
-main:has(.fun-filter input[value="city"]:checked) .fun-photo:not([data-theme="city"]),
-main:has(.fun-filter input[value="landscape"]:checked) .fun-photo:not([data-theme="landscape"]) {
+.fun-page:has(.fun-filter input[value="city"]:checked) .fun-photo:not([data-theme="city"]),
+.fun-page:has(.fun-filter input[value="landscape"]:checked) .fun-photo:not([data-theme="landscape"]) {
   display: none;
+}
+
+/* ---------- 3. Grid ---------- */
+
+/* Justified rows: flex-grow and flex-basis follow each photo's ratio (--r),
+   so a row's photos share one height and are never cropped */
+.fun-grid {
+  --row-h: 220px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Keeps the last row from stretching its photos to full width */
+.fun-grid::after {
+  content: "";
+  flex-grow: 999999;
+}
+
+/* The slot shows the photo's dominant color (--c) until the image loads */
+.fun-photo {
+  flex: var(--r) 1 calc(var(--r) * var(--row-h));
+  margin: 0;
+  background: var(--c, var(--bg-image));
+}
+
+/* width/height attributes reserve the space: no layout shift while loading */
+.fun-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 750px) {
+  .fun-grid { --row-h: 260px; }
+  .fun-photo img { cursor: zoom-in; }
+}
+
+@media (min-width: 1200px) {
+  .fun-grid { --row-h: 320px; }
+}
+
+/* Phones: one photo per line, full width */
+@media (max-width: 749px) {
+  .fun-photo { flex: 1 1 100%; }
+}
+
+/* ---------- 4. Autofocus frame (mouse only, positioned by fun.js) ---------- */
+
+.fun-af {
+  --af-w: 48px;
+  --af-h: 32px;
+  --af-color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: var(--af-w);
+  height: var(--af-h);
+  margin: calc(var(--af-h) / -2) 0 0 calc(var(--af-w) / -2);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fun-af span {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--af-color);
+}
+
+.fun-af span:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.fun-af span:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.fun-af span:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.fun-af span:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+.fun-af.is-visible { opacity: 1; }
+.fun-af.is-locked { --af-color: #7cff9a; }
+
+/* While the frame is active, it is the cursor */
+.fun-page.has-af .fun-photo img { cursor: none; }
+
+/* ---------- 5. Motion (guard: see global.css) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Focus pull: photos go soft for an instant, then snap back into focus */
+  .fun-photo img {
+    transition: filter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.6s ease;
+  }
+
+  .fun-grid.is-refocusing img {
+    filter: blur(8px) brightness(1.15);
+    transition: none;
+  }
+
+  /* Photos fade in over their color once loaded */
+  .js .fun-photo img { opacity: 0; }
+  .js .fun-photo.is-loaded img { opacity: 1; }
+
+  /* Autofocus: the frame hunts (wider), then settles and locks */
+  .fun-af {
+    transition: opacity 0.15s ease, width 0.25s ease, height 0.25s ease,
+      margin 0.25s ease;
+  }
+
+  .fun-af span { transition: border-color 0.2s ease; }
+
+  .fun-af.is-hunting {
+    --af-w: 68px;
+    --af-h: 46px;
+  }
+
+  .fun-filter-option {
+    transition: background-color 0.2s ease, color 0.2s ease,
+      border-color 0.2s ease;
+  }
 }
