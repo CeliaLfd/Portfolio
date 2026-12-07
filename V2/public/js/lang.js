@@ -1,6 +1,6 @@
 /* ============================================
    LANGUAGE TOGGLE
-   Visible text: .en / .fr spans, shown by the body class (base.css).
+   Visible text: .en / .fr spans, shown by <html lang> (base.css).
    Attributes: data-alt-fr → alt, data-label-fr → aria-label,
    <title data-fr> → document.title (WCAG 3.1.2). The English value is
    kept in data-alt-en / data-label-en / data-en on the first swap.
@@ -27,14 +27,11 @@ function translateAttributes(lang) {
 }
 
 export function setLang(lang) {
-  document.body.className = document.body.className
-    .replace(/lang-(en|fr)/g, '')
-    .trim() + ' lang-' + lang;
-
-  // Screen readers pick their pronunciation from <html lang> (WCAG 3.1.1)
+  // Shows the .en or .fr text (base.css); screen readers also pick their
+  // pronunciation from it (WCAG 3.1.1)
   document.documentElement.lang = lang;
 
-  document.querySelectorAll('.lang-toggle button[data-lang]').forEach((btn) => {
+  document.querySelectorAll('button[data-lang]').forEach((btn) => {
     btn.setAttribute('aria-pressed', btn.dataset.lang === lang ? 'true' : 'false');
   });
 

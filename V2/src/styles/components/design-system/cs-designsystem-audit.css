@@ -29,7 +29,7 @@
   display: none;
 }
 
-.js .cs-ds-tour-nav {
+.has-js .cs-ds-tour-nav {
   display: flex;
   align-items: center;
   gap: var(--space-1);
@@ -86,7 +86,7 @@
 }
 
 /* Timeline: one segment per screen, each one clickable */
-.js .cs-ds-tour-progress {
+.has-js .cs-ds-tour-progress {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
@@ -147,7 +147,7 @@
   gap: var(--space-4);
 }
 
-.js .cs-ds-tour-screen:not(.is-active) {
+.has-js .cs-ds-tour-screen:not(.is-active) {
   display: none;
 }
 
@@ -206,7 +206,7 @@
     height 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.4s ease;
 }
 
-.js .cs-ds-tour-spot {
+.has-js .cs-ds-tour-spot {
   display: block;
 }
 
@@ -237,12 +237,12 @@
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.js .cs-ds-tour-pin {
+.has-js .cs-ds-tour-pin {
   pointer-events: auto;
   cursor: pointer;
 }
 
-.js .cs-ds-tour-pin:hover {
+.has-js .cs-ds-tour-pin:hover {
   transform: scale(1.12);
 }
 
@@ -279,7 +279,7 @@
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.js .cs-ds-tour-note {
+.has-js .cs-ds-tour-note {
   cursor: pointer;
 }
 
@@ -307,7 +307,7 @@
   color: var(--on-accent);
 }
 
-.js .cs-ds-tour-note:not(.is-active) .cs-ds-tour-note-num {
+.has-js .cs-ds-tour-note:not(.is-active) .cs-ds-tour-note-num {
   border-color: var(--border);
   background: transparent;
   color: var(--muted);
@@ -330,18 +330,18 @@
 /* ---------- Motion (guard: see base.css) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .cs-ds-tour-screen.is-active .cs-ds-tour-shot,
-  .js .cs-ds-tour-screen.is-active .cs-ds-tour-side {
+  .has-js .cs-ds-tour-screen.is-active .cs-ds-tour-shot,
+  .has-js .cs-ds-tour-screen.is-active .cs-ds-tour-side {
     animation: cs-ds-tour-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .js .cs-ds-tour-screen.is-active .cs-ds-tour-side {
+  .has-js .cs-ds-tour-screen.is-active .cs-ds-tour-side {
     animation-delay: 0.06s;
   }
 
   /* No entrance on first load, only when moving between screens */
-  .js .cs-ds-tour:not(.is-moving) .cs-ds-tour-screen.is-active .cs-ds-tour-shot,
-  .js .cs-ds-tour:not(.is-moving) .cs-ds-tour-screen.is-active .cs-ds-tour-side {
+  .has-js .cs-ds-tour:not(.is-moving) .cs-ds-tour-screen.is-active .cs-ds-tour-shot,
+  .has-js .cs-ds-tour:not(.is-moving) .cs-ds-tour-screen.is-active .cs-ds-tour-side {
     animation: none;
   }
 }

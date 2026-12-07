@@ -12,7 +12,7 @@
 /* The header is the same on both pages: it stays still instead of fading */
 .site-header { view-transition-name: site-header; }
 
-[data-vt-cover] { view-transition-class: cs-cover; }
+[data-view-transition-cover] { view-transition-class: cs-cover; }
 
 /* Page content: quick cross-fade */
 ::view-transition-old(root),
@@ -40,9 +40,9 @@
 }
 
 /* The cover must be visible from the first frame: during an arrival
-   (html.vt-in, set in Layout.astro), the scroll reveal doesn't hide it */
-.vt-in .reveal:has([data-vt-cover]),
-.vt-in [data-vt-cover].reveal {
+   (html.has-view-transition, set in Layout.astro), the scroll reveal doesn't hide it */
+.has-view-transition [data-reveal]:has([data-view-transition-cover]),
+.has-view-transition [data-view-transition-cover][data-reveal] {
   opacity: 1;
   transform: none;
   transition: none;

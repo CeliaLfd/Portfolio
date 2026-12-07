@@ -89,7 +89,7 @@ const photos = await Promise.all(
   <main id="main" class="page container stack gap-7 fun-page" data-fun>
     <!-- Title: "lens" is drawn as a camera. The heading keeps the word for screen
          readers; the camera is a separate button (shutter, aperture, flash, focus pull). -->
-    <header class="fun-head reveal">
+    <header class="fun-head" data-reveal>
       <div class="fun-title cs-section-heading-legend text-lead text-accent">
         <h1>
           <span class="en">Through my <span class="visually-hidden">lens</span></span>
@@ -105,8 +105,8 @@ const photos = await Promise.all(
       </div>
 
       <!-- Frame counter: rolls like a camera counter when the filter changes (fun.js) -->
-      <p class="fun-frames text-meta">
-        <span class="fun-frames-count" data-fun-frames>{photos.length}</span>
+      <p class="fun-frames text-meta" data-fun-frames>
+        <span class="fun-frames-count" data-fun-frames-count>{photos.length}</span>
         <span class="en">frames</span>
         <span class="fr">vues</span>
       </p>
@@ -114,7 +114,7 @@ const photos = await Promise.all(
 
     <div class="stack gap-5">
       <!-- Theme filter: plain radios, filtering done in CSS (fun.css, :has) -->
-      <fieldset class="fun-filter">
+      <fieldset class="fun-filter" data-fun-filter>
         <legend class="visually-hidden">
           <span class="en">Filter photos by theme</span>
           <span class="fr">Filtrer les photos par thème</span>
@@ -135,7 +135,7 @@ const photos = await Promise.all(
         {
           photos.map((photo, i) => (
             <li
-              class="fun-photo reveal"
+              class="fun-photo" data-fun-photo data-reveal
               data-theme={photo.theme}
               style={`--ratio:${photo.ratio.toFixed(4)};--photo-color:${photo.color}`}
             >
@@ -159,7 +159,7 @@ const photos = await Promise.all(
     </div>
 
     <!-- Autofocus frame: replaces the cursor over photos, mouse only (fun.js) -->
-    <div class="fun-af" aria-hidden="true" data-fun-af>
+    <div class="fun-af" aria-hidden="true" data-fun-autofocus>
       <span></span><span></span><span></span><span></span>
     </div>
   </main>

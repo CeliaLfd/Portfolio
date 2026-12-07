@@ -108,7 +108,7 @@ const spotVars = ([l, t, w, h]: Note["spot"]) =>
           class={`cs-ds-tour-screen${i === 0 ? " is-active" : ""}`}
           data-tour-screen
         >
-          <div class="cs-ds-tour-shot" style={spotVars(screen.notes[0].spot)}>
+          <div class="cs-ds-tour-shot" data-tour-screenshot style={spotVars(screen.notes[0].spot)}>
             <!-- Pins and spotlight are placed in % of the image, not of the padded box -->
             <div class="cs-ds-tour-frame">
             <img

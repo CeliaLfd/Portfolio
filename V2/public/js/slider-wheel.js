@@ -5,7 +5,7 @@
 ============================================ */
 
 export function initSliderWheel() {
-  const sliders = document.querySelectorAll('[data-slider-mobile]');
+  const sliders = document.querySelectorAll('[data-slider]');
   if (!sliders.length) return;
 
   // Mouse/trackpad devices only — touch screens keep native swipe

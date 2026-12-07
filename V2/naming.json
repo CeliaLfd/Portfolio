@@ -62,7 +62,7 @@
 
   "statePrefixes": ["is-", "has-"],
 
-  "base": ["en", "fr"],
+  "base": ["en", "fr", "has-js"],
 
   "composition": ["container", "page", "stack", "cluster", "grid", "split"],
 

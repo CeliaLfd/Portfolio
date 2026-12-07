@@ -47,10 +47,10 @@ const CLOSE = "M5 5l10 10M15 5 5 15";
   aria-hidden={live ? undefined : "true"}
   inert={!live}
 >
-  <div class:list={["photo-actions-surface", { "is-open": mode === "save" }]} data-pa-surface>
+  <div class:list={["photo-actions-surface", { "is-open": mode === "save" }]} data-photo-actions-surface>
     {
       mode !== "save" && (
-        <div class="photo-actions-view photo-actions-bar is-active" data-view="bar" role="toolbar" aria-label="Photo actions">
+        <div class="photo-actions-view photo-actions-bar is-active" data-photo-actions-bar data-view="bar" role="toolbar" aria-label="Photo actions">
           {ACTIONS.map((a, i) => (
             <button type="button" class="photo-actions-action" data-open={a.id}>
               <svg class={`is-${a.id}`} viewBox="0 0 20 20" aria-hidden="true"><path d={a.icon} /></svg>
@@ -75,7 +75,7 @@ const CLOSE = "M5 5l10 10M15 5 5 15";
             <p class="photo-actions-photo">{PHOTO.title}</p>
             <div class="photo-actions-tabs" role="group" aria-label="Actions">
               {ACTIONS.map((a) => (
-                <button type="button" class="photo-actions-tab" data-open={a.id} aria-label={a.label} aria-pressed={String(a.id === p.id)}>
+                <button type="button" class="photo-actions-tab" data-photo-actions-tab data-open={a.id} aria-label={a.label} aria-pressed={String(a.id === p.id)}>
                   <svg class={`is-${a.id}`} viewBox="0 0 20 20" aria-hidden="true"><path d={a.icon} /></svg>
                 </button>
               ))}
@@ -102,10 +102,10 @@ const CLOSE = "M5 5l10 10M15 5 5 15";
               <ul class="photo-actions-list" data-albums>
                 {ALBUMS.map((album, i) => (
                   <li>
-                    <button type="button" class="photo-actions-item" aria-pressed={String(album.saved)} data-autofocus={i === 0 ? "" : undefined}>
+                    <button type="button" class="photo-actions-item" data-photo-actions-item aria-pressed={String(album.saved)} data-autofocus={i === 0 ? "" : undefined}>
                       <span class="photo-actions-check" aria-hidden="true" data-spec={i === 0 ? "check" : undefined} />
                       <span class="photo-actions-name">{album.name}</span>
-                      <span class="photo-actions-count">{album.count}</span>
+                      <span class="photo-actions-count" data-photo-actions-count>{album.count}</span>
                     </button>
                   </li>
                 ))}

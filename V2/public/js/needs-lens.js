@@ -3,10 +3,10 @@
 ============================================ */
 
 export function initNeedsLens() {
-  document.querySelectorAll('[data-needs]').forEach((block) => {
-    const stage = block.querySelector('.cs-de-needs-stage');
-    const notes = block.querySelector('.cs-de-needs-notes');
-    const cards = block.querySelectorAll('.cs-de-needs-card');
+  document.querySelectorAll('[data-needs-lens]').forEach((block) => {
+    const stage = block.querySelector('[data-needs-lens-stage]');
+    const notes = block.querySelector('[data-needs-lens-notes]');
+    const cards = block.querySelectorAll('[data-needs-lens-card]');
     if (!stage || !cards.length) return;
 
     function set(need) {
@@ -14,7 +14,7 @@ export function initNeedsLens() {
       cards.forEach((c) => {
         const on = c.dataset.need === need;
         c.classList.toggle('is-active', on);
-        c.querySelector('.cs-de-needs-toggle')?.setAttribute('aria-pressed', String(on));
+        c.querySelector('[data-needs-lens-toggle]')?.setAttribute('aria-pressed', String(on));
       });
     }
 

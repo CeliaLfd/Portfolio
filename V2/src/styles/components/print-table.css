@@ -1,5 +1,5 @@
 /* ============================================
-   PRINT TABLE (src/components/PrintTable.astro, public/js/print-table.js)
+   PRINT TABLE (src/components/PrintTable.astro, public/js/print-table.has-js)
    1. Layout: camera (develop mode) + table
    2. Table: a centered row with the same space above and below the prints
    3. Prints: --rotation tilt, --lift offset (symmetric), --offset-x / --offset-y drag.
@@ -65,27 +65,27 @@
   rotate: -4deg;
 }
 
-/* Once in view (print-table.js): the note writes itself, then the arrow is
+/* Once in view (print-table.has-js): the note writes itself, then the arrow is
    drawn toward the camera, then its head */
 @media (prefers-reduced-motion: no-preference) {
-  .js .print-table-hint-text { clip-path: inset(-0.4em 100% -0.4em -0.4em); }
+  .has-js .print-table-hint-text { clip-path: inset(-0.4em 100% -0.4em -0.4em); }
 
-  .js .print-table-hint-arrow path {
+  .has-js .print-table-hint-arrow path {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
   }
 
-  .js .print-table-hint.is-drawn .print-table-hint-text {
+  .has-js .print-table-hint.is-drawn .print-table-hint-text {
     clip-path: inset(-0.4em);
     transition: clip-path 0.6s ease-in-out;
   }
 
-  .js .print-table-hint.is-drawn .print-table-hint-arrow path {
+  .has-js .print-table-hint.is-drawn .print-table-hint-arrow path {
     stroke-dashoffset: 0;
     transition: stroke-dashoffset 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s;
   }
 
-  .js .print-table-hint.is-drawn .print-table-hint-arrow path + path {
+  .has-js .print-table-hint.is-drawn .print-table-hint-arrow path + path {
     transition-duration: 0.2s;
     transition-delay: 0.95s;
   }
@@ -154,22 +154,22 @@
 /* ---------- 4. Develop ---------- */
 
 /* With JS, prints wait as blank papers until a shot develops them */
-.js .is-develop .print-table-print:not(.is-out) {
+.has-js .is-develop .print-table-print:not(.is-out) {
   background: var(--paper-blank);
   box-shadow: none;
   cursor: default;
   touch-action: auto; /* not draggable yet: leave touch scrolling alone */
 }
 
-.js .is-develop .print-table-print:not(.is-out) img { opacity: 0; }
+.has-js .is-develop .print-table-print:not(.is-out) img { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* The paper turns white while the image comes up, blur clearing */
-  .js .is-develop .print-table-print {
+  .has-js .is-develop .print-table-print {
     transition: background-color var(--develop-duration) ease, box-shadow var(--develop-duration) ease;
   }
 
-  .js .is-develop .print-table-print.is-out img {
+  .has-js .is-develop .print-table-print.is-out img {
     animation: print-develop var(--develop-duration) ease-out;
   }
 }

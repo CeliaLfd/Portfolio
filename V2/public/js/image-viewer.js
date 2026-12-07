@@ -2,14 +2,14 @@
    IMAGE VIEWER — src/components/ImageViewer.astro
    One <dialog> component for the case study lightbox and the workshop board.
    - button[data-viewer-open="id"] opens dialog#id
-   - .cs-img img opens the shared lightbox (#imgModal), desktop only
+   - [data-lightbox] img opens the shared lightbox (#imgModal), desktop only
    - [data-zoom] viewers: click to zoom, drag or scroll to pan
    - Esc, the close button or a click outside the image closes it
 ============================================ */
 
 function setupViewer(dlg) {
   const stage = dlg.querySelector('[data-viewer-stage]');
-  const img = dlg.querySelector('[data-viewer-img]');
+  const img = dlg.querySelector('[data-viewer-image]');
   const zoomBtn = dlg.querySelector('[data-viewer-zoom]');
   const closeBtn = dlg.querySelector('[data-viewer-close]');
   const canZoom = dlg.hasAttribute('data-zoom');
@@ -131,7 +131,7 @@ export function initViewers() {
   // [data-lightbox] images (e.g. /fun photos) too; data-full = larger version for the lightbox.
   // Each image sits in a <button> on desktop so it can be opened with the keyboard
   // (WCAG 2.1.1); on mobile, where there is no lightbox, it goes back to a plain image.
-  const pairs = [...document.querySelectorAll('.cs-img img, img[data-lightbox]')].map((img) => {
+  const pairs = [...document.querySelectorAll('[data-lightbox] img, img[data-lightbox]')].map((img) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'zoom-trigger';

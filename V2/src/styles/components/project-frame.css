@@ -2,7 +2,7 @@
    PROJECT FRAME (src/components/ProjectFrame.astro, NextFrame.astro)
    Lives on the film strip: film colors.
    Hover, same as the current portfolio: the image zooms in, a label
-   follows the cursor (card-cursor.js).
+   follows the cursor (card-cursor.has-js).
 ============================================ */
 
 .project-frame {

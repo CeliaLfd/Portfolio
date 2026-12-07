@@ -14,8 +14,8 @@ export function initHeader() {
 /* ---------- 1. Logo ---------- */
 
 function initLogo() {
-  const logo = document.querySelector('.site-logo');
-  const frame = logo?.querySelector('.site-logo-select');
+  const logo = document.querySelector('[data-header-logo]');
+  const frame = logo?.querySelector('[data-header-logo-select]');
   const tag = logo?.querySelector('[data-logo-tag]');
   if (!frame || !tag) return;
 
@@ -36,7 +36,7 @@ function initLogo() {
 }
 
 /* ---------- 2. Nav drop ----------
-   Drawn in an SVG over the nav (the bar itself stays in CSS, a.active::after):
+   Drawn in an SVG over the nav (the bar itself stays in CSS, a[aria-current="page"]::after):
    - a swelling at the end of the bar (the water surface)
    - the drop
    - the neck joining them while they are close (metaball curve), which
@@ -53,7 +53,7 @@ const easeInOut = (k) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
 
 function initNavDrop() {
   const nav = document.querySelector('[data-nav]');
-  const active = nav?.querySelector('a.active');
+  const active = nav?.querySelector('a[aria-current="page"]');
   if (!nav || !active) return;
 
   const NS = 'http://www.w3.org/2000/svg';

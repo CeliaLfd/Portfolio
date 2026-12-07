@@ -27,14 +27,14 @@ const writingFr = [
 >
   <main id="main" class="cs-page container">
     <div class="cs-page-hero">
-      <a href="/" class="cs-back text-caption">
+      <a href="/" class="cs-back text-caption" data-back-link>
         <svg viewBox="0 0 24 24"
           ><polyline points="15 18 9 12 15 6"></polyline></svg
         >
         <span class="en">Work</span>
         <span class="fr">Projets</span>
       </a>
-      <h1 class="cs-page-title text-title-large reveal">
+      <h1 class="cs-page-title text-title-large" data-reveal>
         <span class="en"
           >Speeding up dataset discovery with an AI filter assistant</span
         >
@@ -42,9 +42,9 @@ const writingFr = [
           >Accélérer la découverte de datasets avec un assistant IA</span
         >
       </h1>
-      <p class="cs-page-company text-body-small reveal">Epigene Labs &middot; 2026</p>
+      <p class="cs-page-company text-body-small" data-reveal>Epigene Labs &middot; 2026</p>
       <!-- Same transition name as the home card cover (transitions.css) -->
-      <div id="cs-cover" class="cs-hero-image reveal" data-vt-cover style="view-transition-name: cover-epigene-ai-assistant">
+      <div id="cs-cover" class="cs-hero-image" data-reveal data-view-transition-cover style="view-transition-name: cover-epigene-ai-assistant">
         <video
           src={asset("cover-ai-assistant.mp4")}
           poster={asset("cover-ai-assistant.webp")}
@@ -60,7 +60,7 @@ const writingFr = [
           preload="auto"></video>
       </div>
 
-      <div class="cs-hero-summary reveal">
+      <div class="cs-hero-summary" data-reveal>
         <div class="cs-summary-col">
           <Card
             titleEn="Product"
@@ -120,7 +120,7 @@ const writingFr = [
     </div>
 
     <div class="cs-main">
-      <section class="cs-section reveal" id="in-progress">
+      <section class="cs-section" data-reveal id="in-progress">
         <h2 class="cs-section-heading text-overline">
           <span class="en">Case study in progress</span>
           <span class="fr">Case study en cours d'écriture</span>

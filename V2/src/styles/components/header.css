@@ -1,7 +1,7 @@
 /* ============================================
    HEADER (src/components/Header.astro)
    1. Layout
-   2. Logo: crop marks, then Figma selection + DevTools tag (header.js)
+   2. Logo: crop marks, then Figma selection + DevTools tag (header.has-js)
    3. Nav
    4. Tools: frame counter, language (view switch: engineer.css)
 ============================================ */
@@ -149,7 +149,7 @@
   .site-logo-tag { transition: opacity 0.1s ease 0.06s; }
 }
 
-/* ---------- 3. Nav: active bar + travelling drop (header.js) ---------- */
+/* ---------- 3. Nav: active bar + travelling drop (header.has-js) ---------- */
 
 .site-nav {
   --bar-height: 1.5px;        /* active bar thickness */
@@ -173,12 +173,12 @@
   transition: color var(--duration) ease;
 }
 
-.site-nav a.active { color: var(--ink); }
+.site-nav a[aria-current="page"] { color: var(--ink); }
 
 .site-nav a:hover { color: var(--accent); }
 
 /* Current page: a thin bar under the text */
-.site-nav a.active::after {
+.site-nav a[aria-current="page"]::after {
   content: "";
   position: absolute;
   left: 0;
@@ -189,7 +189,7 @@
   background: currentColor;
 }
 
-/* The drop (header.js): pulls away from the bar like water, travels to the
+/* The drop (header.has-js): pulls away from the bar like water, travels to the
    hovered or focused link, and merges back when the pointer leaves the nav.
    --progress goes from 0 (still water) to 1 (free drop, in accent). */
 .site-nav-drop {
@@ -203,7 +203,7 @@
 }
 
 /* The bar turns accent when its link is hovered: the water follows */
-.site-nav:has(a.active:hover) .site-nav-drop { --water: var(--accent); }
+.site-nav:has(a[aria-current="page"]:hover) .site-nav-drop { --water: var(--accent); }
 
 .site-nav-drop-water { fill: var(--water); }
 
@@ -263,9 +263,9 @@
 
 .lang-toggle button:hover { color: var(--ink); }
 
-/* Driven by the body class (not a JS-set .active) so it is right on first paint */
-body.lang-en .lang-toggle button[data-lang="en"],
-body.lang-fr .lang-toggle button[data-lang="fr"] { color: var(--ink); font-weight: 600; }
+/* Driven by <html lang> (not a JS-set state) so it is right on first paint */
+html[lang="en"] .lang-toggle button[data-lang="en"],
+html[lang="fr"] .lang-toggle button[data-lang="fr"] { color: var(--ink); font-weight: 600; }
 
 .lang-sep {
   font-size: var(--font-size-12);

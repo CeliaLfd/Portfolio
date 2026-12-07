@@ -7,7 +7,7 @@
 import { createOdometer } from './odometer.js';
 
 export function initScaleBand() {
-  const bands = document.querySelectorAll('[data-scale]');
+  const bands = document.querySelectorAll('[data-scale-band]');
   if (!bands.length) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;
@@ -21,18 +21,18 @@ export function initScaleBand() {
   };
 
   function lightGrid(grid, delayStep) {
-    grid.querySelectorAll('span.on').forEach((cell, i) => {
+    [...grid.querySelectorAll('span')].filter((cell) => cell.classList.contains('is-on')).forEach((cell, i) => {
       const row = Math.floor(i / 10);
       const col = i % 10;
       cell.style.transitionDelay = `${(row + col) * delayStep}ms`;
-      cell.classList.add('lit');
+      cell.classList.add('is-lit');
     });
   }
 
   bands.forEach((band) => {
     const before = band.querySelector('[data-side="before"]');
     const after = band.querySelector('[data-side="after"]');
-    const x = band.querySelector('.cs-de-scale-x');
+    const x = band.querySelector('[data-scale-band-multiplier]');
     const rollBefore = [...before.querySelectorAll('[data-count]')].map(counter);
     const rollAfter = [...after.querySelectorAll('[data-count]')].map(counter);
 
@@ -40,13 +40,13 @@ export function initScaleBand() {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
 
-      lightGrid(before.querySelector('.cs-de-scale-grid'), 40);
+      lightGrid(before.querySelector('[data-scale-band-grid]'), 40);
       rollBefore.forEach((roll) => roll());
 
-      setTimeout(() => x.classList.add('lit'), 900);
+      setTimeout(() => x.classList.add('is-lit'), 900);
 
       setTimeout(() => {
-        lightGrid(after.querySelector('.cs-de-scale-grid'), 35);
+        lightGrid(after.querySelector('[data-scale-band-grid]'), 35);
         rollAfter.forEach((roll) => roll());
       }, 1300);
     }, { threshold: 0.4 });

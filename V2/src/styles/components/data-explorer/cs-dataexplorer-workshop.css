@@ -69,7 +69,7 @@
 /* ---------- Entrance: notes land one after the other (guard: see base.css) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .cs-de-notes .cs-de-note {
+  .has-js .cs-de-notes .cs-de-note {
     opacity: 0;
     transform: translateY(-16px) rotate(var(--rotation, 0deg)) scale(1.04);
     transition: opacity 0.3s ease-out,
@@ -77,17 +77,17 @@
     transition-delay: calc(var(--index, 0) * 140ms);
   }
 
-  .js .cs-de-notes.is-in .cs-de-note {
+  .has-js .cs-de-notes.is-in .cs-de-note {
     opacity: 1;
     transform: rotate(var(--rotation, 0deg));
   }
 
-  .js .cs-de-notes.is-in .cs-de-note:hover {
+  .has-js .cs-de-notes.is-in .cs-de-note:hover {
     transform: rotate(0deg) translateY(-4px);
   }
 
   /* Once landed, hover reacts without the entrance delay */
-  .js .cs-de-notes.is-settled .cs-de-note {
+  .has-js .cs-de-notes.is-settled .cs-de-note {
     transition-delay: 0s;
   }
 }

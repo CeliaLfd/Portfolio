@@ -1,12 +1,12 @@
 /* ============================================
    PRINT TABLE (src/components/PrintTable.astro, src/styles/components/print-table.css)
    - With a camera (data-print-camera): blank papers, each shot develops the
-     next one (develop-prints.js)
+     next one (print-table-develop.js)
    - Without: the prints are already there
    Either way, a print can be dragged around and comes to the front.
 ============================================ */
 
-import { createDevelop, makeDraggable } from './develop-prints.js';
+import { createDevelop, makeDraggable } from './print-table-develop.js';
 import { setupCamera } from './camera.js';
 
 export function initPrintTable() {

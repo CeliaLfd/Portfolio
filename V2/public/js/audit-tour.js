@@ -15,7 +15,7 @@ export function initAuditTour() {
     let index = 0;
 
     function light(screen, k) {
-      const shot = screen.querySelector('.cs-ds-tour-shot');
+      const shot = screen.querySelector('[data-tour-screenshot]');
       const notes = screen.querySelectorAll('[data-tour-note]');
       const pins = screen.querySelectorAll('[data-tour-pin]');
       const note = notes[k];
@@ -91,8 +91,8 @@ export function initAuditTour() {
     const io = new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
-      if (index === 0 && !first.querySelector('.cs-ds-tour-shot').dataset.active) light(first, 0);
+      if (index === 0 && !first.querySelector('[data-tour-screenshot]').dataset.active) light(first, 0);
     }, { threshold: 0.5 });
-    io.observe(first.querySelector('.cs-ds-tour-shot'));
+    io.observe(first.querySelector('[data-tour-screenshot]'));
   });
 }

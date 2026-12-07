@@ -16,11 +16,11 @@ const isWork = !isFun;
 <header class="site-header" data-component="Header">
   <!-- Logo: crop marks at rest; on hover or keyboard focus it is selected like
        a layer in Figma, then inspected like an element in DevTools -->
-  <a href="/" class="site-logo">
+  <a href="/" class="site-logo" data-header-logo>
     <!-- Full name in the visually hidden text, so no stray space after "CL" -->
     <span class="site-logo-mark" aria-hidden="true"
       >CL<span class="site-logo-crop"><i></i><i></i><i></i><i></i></span><span
-        class="site-logo-select"><i></i><i></i><i></i><i></i></span
+        class="site-logo-select" data-header-logo-select><i></i><i></i><i></i><i></i></span
       ><span class="site-logo-tag" data-logo-tag></span></span
     >
     <span class="visually-hidden">
@@ -32,7 +32,7 @@ const isWork = !isFun;
   <!-- Nav: a thin bar marks the current page; header.js sends a drop from it
        to the hovered or focused link -->
   <nav class="site-nav text-label" aria-label="Main" data-nav>
-    <a href="/#work" class:list={{ active: isWork }} aria-current={isWork ? "page" : undefined}>
+    <a href="/#work" aria-current={isWork ? "page" : undefined}>
       <span class="en">Work</span>
       <span class="fr">Projets</span>
     </a>
@@ -42,7 +42,7 @@ const isWork = !isFun;
       <span class="fr">À propos</span>
     </a>
     <!-- Fun leads to the "Off frame" section of the home page -->
-    <a href="/#off" class:list={{ active: isFun }} aria-current={isFun ? "page" : undefined}>Fun</a>
+    <a href="/#off" aria-current={isFun ? "page" : undefined}>Fun</a>
     <a href="/assets/CeliaLafond_CV_EN.pdf?v=2" target="_blank" rel="noopener" class="en">
       Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span>
     </a>

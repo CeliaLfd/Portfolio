@@ -17,7 +17,7 @@ export function initAiWriting() {
       try { return JSON.parse(block.dataset[lang === 'fr' ? 'phrasesFr' : 'phrasesEn']); }
       catch { return []; }
     };
-    const lang = () => (document.body.classList.contains('lang-fr') ? 'fr' : 'en');
+    const lang = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
     let running = false;

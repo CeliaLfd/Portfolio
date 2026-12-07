@@ -1,5 +1,5 @@
 /* ============================================
-   POSTCARD (src/components/Postcard.astro, public/js/postcard.js)
+   POSTCARD (src/components/Postcard.astro, public/js/postcard.has-js)
    1. Card: message | address side (franking, then the address lines)
    2. Stamp: perforated paper, a frame of film
    3. Postmark: place, date, detail, and its wavy lines over the stamp
@@ -207,9 +207,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .postcard-lines a { transition: color var(--duration) ease; }
 
-  .js .postcard:not(.is-stamped) .postcard-postmark { opacity: 0; }
+  .has-js .postcard:not(.is-stamped) .postcard-postmark { opacity: 0; }
 
-  .js .postcard.is-stamped .postcard-postmark {
+  .has-js .postcard.is-stamped .postcard-postmark {
     animation: postcard-postmark 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s backwards;
   }
 }

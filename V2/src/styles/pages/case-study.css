@@ -244,13 +244,13 @@
 
 /* Marker drawn left to right when the title enters view (guard: see base.css) */
 @media (prefers-reduced-motion: no-preference) {
-  .js .cs-subsection-subheading > span {
+  .has-js .cs-subsection-subheading > span {
     --highlight-progress: 0;
     background-image: none;
     transition: --highlight-progress 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
   }
 
-  .js .cs-subsection-subheading.is-lit > span {
+  .has-js .cs-subsection-subheading.is-lit > span {
     --highlight-progress: 1;
     background-image: var(--highlight-cap-left), var(--highlight-middle), var(--highlight-cap-right);
   }
@@ -299,7 +299,7 @@
 .cs-img video::-webkit-media-controls { display: none !important; }
 .cs-img video::-webkit-media-controls-start-playback-button { display: none !important; }
 
-/* Play / pause button added by play-on-view.js (WCAG 2.2.2) */
+/* Play / pause button added by play-on-view.has-js (WCAG 2.2.2) */
 .has-video-control { position: relative; }
 
 .video-control {

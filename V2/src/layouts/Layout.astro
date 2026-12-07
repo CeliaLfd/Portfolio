@@ -36,12 +36,12 @@ const {
         const root = document.documentElement;
         if (!("IntersectionObserver" in window)) return;
         if (!("noModule" in HTMLScriptElement.prototype)) return;
-        root.classList.add("js");
+        root.classList.add("has-js");
         addEventListener(
           "error",
           (e) => {
             const src = e.filename || (e.target && e.target.src) || "";
-            if (src.includes("/js/")) root.classList.remove("js");
+            if (src.includes("/js/")) root.classList.remove("has-js");
           },
           true,
         );
@@ -71,8 +71,8 @@ const {
       addEventListener("pagereveal", (e) => {
         if (!e.viewTransition) return;
         const root = document.documentElement;
-        root.classList.add("vt-in");
-        quiet(e.viewTransition).then(() => root.classList.remove("vt-in"));
+        root.classList.add("has-view-transition");
+        quiet(e.viewTransition).then(() => root.classList.remove("has-view-transition"));
       });
     </script>
     <!-- Page transitions opt-in (rest in transitions.css). Inline and unprocessed:
@@ -99,11 +99,10 @@ const {
     />
     <Analytics />
   </head>
-  <body class="lang-en">
+  <body>
     <script is:inline>
       try {
         if (localStorage.getItem("portfolio-lang") === "fr") {
-          document.body.classList.replace("lang-en", "lang-fr");
           document.documentElement.lang = "fr";
           // French tab title right away, not after main.js loads
           const t = document.querySelector("title[data-fr]");

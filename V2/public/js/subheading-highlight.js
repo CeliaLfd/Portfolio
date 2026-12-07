@@ -3,7 +3,7 @@
 ============================================ */
 
 export function initSubheadingHighlight() {
-  const titles = document.querySelectorAll('.cs-subsection-subheading');
+  const titles = document.querySelectorAll('[data-subheading-highlight]');
   if (!titles.length) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;

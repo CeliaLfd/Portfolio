@@ -79,7 +79,7 @@
     height 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.4s ease;
 }
 
-.js .cs-de-needs .cs-de-needs-spot {
+.has-js .cs-de-needs .cs-de-needs-spot {
   display: block;
 }
 
@@ -99,30 +99,30 @@
   margin-bottom: 0;
 }
 
-.js .cs-de-needs .cs-de-needs-note {
+.has-js .cs-de-needs .cs-de-needs-note {
   display: none;
   color: var(--ink);
 }
 
-.js .cs-de-needs .cs-de-needs-stage[data-active="business"] [data-note="business"],
-.js .cs-de-needs .cs-de-needs-stage[data-active="users"] [data-note="users"] {
+.has-js .cs-de-needs .cs-de-needs-stage[data-active="business"] [data-note="business"],
+.has-js .cs-de-needs .cs-de-needs-stage[data-active="users"] [data-note="users"] {
   display: block;
 }
 
-.js .cs-de-needs .cs-de-needs-stage:not([data-active]) .cs-de-needs-notes {
+.has-js .cs-de-needs .cs-de-needs-stage:not([data-active]) .cs-de-needs-notes {
   visibility: hidden;
 }
 
 /* Desktop: the note floats next to the highlighted zone */
 @media (min-width: 900px) {
-  .js .cs-de-needs .cs-de-needs-notes {
+  .has-js .cs-de-needs .cs-de-needs-notes {
     position: absolute;
     inset: 0;
     padding: 0;
     pointer-events: none;
   }
 
-  .js .cs-de-needs .cs-de-needs-note {
+  .has-js .cs-de-needs .cs-de-needs-note {
     position: absolute;
     max-width: 30ch;
     padding: var(--space-1) var(--space-3);
@@ -132,12 +132,12 @@
     animation: cs-de-note-in 0.4s ease 0.25s both;
   }
 
-  .js .cs-de-needs [data-note="business"] {
+  .has-js .cs-de-needs [data-note="business"] {
     top: 19%;
     right: 3%;
   }
 
-  .js .cs-de-needs [data-note="users"] {
+  .has-js .cs-de-needs [data-note="users"] {
     top: 30%;
     left: 24%;
   }
@@ -172,7 +172,7 @@
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.js .cs-de-needs .cs-de-needs-card {
+.has-js .cs-de-needs .cs-de-needs-card {
   cursor: pointer;
 }
 
@@ -189,16 +189,16 @@
   cursor: inherit;
 }
 
-.js .cs-de-needs .cs-de-needs-toggle::after {
+.has-js .cs-de-needs .cs-de-needs-toggle::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: var(--radius-large);
 }
 
-.js .cs-de-needs .cs-de-needs-toggle:focus-visible { outline: none; }
+.has-js .cs-de-needs .cs-de-needs-toggle:focus-visible { outline: none; }
 
-.js .cs-de-needs .cs-de-needs-toggle:focus-visible::after {
+.has-js .cs-de-needs .cs-de-needs-toggle:focus-visible::after {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
@@ -223,7 +223,7 @@
     transition: none;
   }
 
-  .js .cs-de-needs .cs-de-needs-note {
+  .has-js .cs-de-needs .cs-de-needs-note {
     animation: none;
   }
 }

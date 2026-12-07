@@ -49,8 +49,8 @@ ul {margin: 0;}
    BILINGUAL
 ============================================ */
 
-body.lang-en .fr { display: none; }
-body.lang-fr .en { display: none; }
+html[lang="en"] .fr { display: none; }
+html[lang="fr"] .en { display: none; }
 
 
 /* ============================================
@@ -58,16 +58,16 @@ body.lang-fr .en { display: none; }
 ============================================ */
 
 /* Animation guard, shared by every scroll animation:
-   - hidden states are scoped to .js (set in <head> by Layout.astro, removed
-     if main.js fails), so content stays visible without JS;
+   - hidden states are scoped to .has-js (set in <head> by Layout.astro, removed
+     if main.has-js fails), so content stays visible without JS;
    - motion-only hidden states also sit in (prefers-reduced-motion: no-preference),
-     where main.js skips the animation and content stays in its final state. */
+     where main.has-js skips the animation and content stays in its final state. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal {
+  .has-js [data-reveal] {
     opacity: 0;
     transform: translateY(10px);
     transition: opacity 0.2s ease-out, transform 0.2s ease-out;
   }
 
-  .js .reveal.visible { opacity: 1; transform: none; }
+  .has-js [data-reveal].is-visible { opacity: 1; transform: none; }
 }

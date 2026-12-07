@@ -40,7 +40,7 @@
   /* Letter spacing shared by every text set in --serif */
   --letter-spacing-serif: -0.03em;
 
-  /* Breakpoints — read by JS (main.js).
+  /* Breakpoints — read by JS (main.has-js).
      var() is not allowed in @media: keep CSS media queries in sync by hand. */
   --breakpoint-mobile: 750px;
 

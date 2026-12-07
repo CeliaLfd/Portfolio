@@ -21,7 +21,7 @@ function showVideoPlaceholder(video) {
   }
   // Keep the video if the image is missing
   img.onload = () => {
-    video.parentElement?.querySelector('.video-control')?.remove();
+    video.parentElement?.querySelector('[data-video-control]')?.remove();
     video.replaceWith(img);
   };
   img.src = src;
@@ -42,6 +42,7 @@ function addControl(video) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'video-control';
+  btn.dataset.videoControl = '';
   btn.innerHTML = CONTROL_HTML;
 
   const sync = () => { btn.dataset.state = video.paused ? 'paused' : 'playing'; };

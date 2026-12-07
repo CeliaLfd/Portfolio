@@ -1,5 +1,5 @@
 /* ============================================
-   FUN — "Through my lens" (src/pages/fun.astro, public/js/fun.js)
+   FUN — "Through my lens" (src/pages/fun.astro, public/js/fun.has-js)
    1. Head: title, camera, frame counter
    2. Filter
    3. Grid: justified rows, color placeholders, fade-in
@@ -47,7 +47,7 @@
   color: var(--muted);
 }
 
-/* The number rolls like a camera counter (odometer.css, odometer.js) */
+/* The number rolls like a camera counter (odometer.css, odometer.has-js) */
 .fun-frames-count {
   --odometer-duration: 0.45s;
   display: inline-flex;
@@ -156,7 +156,7 @@
   .fun-photo { flex: 1 1 100%; }
 }
 
-/* ---------- 4. Autofocus frame (mouse only, positioned by fun.js) ---------- */
+/* ---------- 4. Autofocus frame (mouse only, positioned by fun.has-js) ---------- */
 
 .fun-af {
   --autofocus-width: 48px;
@@ -206,8 +206,8 @@
   }
 
   /* Photos fade in over their color once loaded */
-  .js .fun-photo img { opacity: 0; }
-  .js .fun-photo.is-loaded img { opacity: 1; }
+  .has-js .fun-photo img { opacity: 0; }
+  .has-js .fun-photo.is-loaded img { opacity: 1; }
 
   /* Autofocus: the frame hunts (wider), then settles and locks */
   .fun-af {

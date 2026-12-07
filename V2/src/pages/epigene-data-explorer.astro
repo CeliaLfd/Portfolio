@@ -70,14 +70,14 @@ const steps: {
 >
   <main id="main" class="cs-page container">
     <div class="cs-page-hero">
-      <a href="/" class="cs-back text-caption">
+      <a href="/" class="cs-back text-caption" data-back-link>
         <svg viewBox="0 0 24 24"
           ><polyline points="15 18 9 12 15 6"></polyline></svg
         >
         <span class="en">Work</span>
         <span class="fr">Projets</span>
       </a>
-      <h1 class="cs-page-title text-title-large reveal">
+      <h1 class="cs-page-title text-title-large" data-reveal>
         <span class="en"
           >Redesigning the Data Explorer to handle 10× more datasets, from 2,000
           to 20,000+</span
@@ -87,9 +87,9 @@ const steps: {
           de 2&nbsp;000 à plus de 20&nbsp;000</span
         >
       </h1>
-      <p class="cs-page-company text-body-small reveal">Epigene Labs &middot; 2025</p>
+      <p class="cs-page-company text-body-small" data-reveal>Epigene Labs &middot; 2025</p>
       <!-- Same transition name as the home card cover (transitions.css) -->
-      <div id="cs-cover" class="cs-hero-image reveal" data-vt-cover style="view-transition-name: cover-epigene-data-explorer">
+      <div id="cs-cover" class="cs-hero-image" data-reveal data-view-transition-cover style="view-transition-name: cover-epigene-data-explorer">
         <img
           src={asset("cover-data-explorer.webp")}
           alt="Data Explorer: redesigned interface"
@@ -98,7 +98,7 @@ const steps: {
         />
       </div>
 
-      <div class="cs-hero-summary reveal">
+      <div class="cs-hero-summary" data-reveal>
         <div class="cs-summary-col">
           <Card
             titleEn="Product"
@@ -157,7 +157,7 @@ const steps: {
       </div>
     </div>
     <div class="cs-main">
-      <section class="cs-section reveal" id="context">
+      <section class="cs-section" data-reveal id="context">
         <h2 class="cs-section-heading text-overline">
           <span class="en">Context</span>
           <span class="fr">Contexte</span>
@@ -220,14 +220,14 @@ const steps: {
             </div>
           </div>
           <div class="cs-section-content">
-            <div class="cs-de-scale-band" data-scale>
+            <div class="cs-de-scale-band" data-scale-band>
               <div class="cs-de-scale-col" data-side="before">
                 <p class="cs-label text-overline">
                   <span class="en">Before</span>
                   <span class="fr">Avant</span>
                 </p>
-                <div class="cs-de-scale-grid" aria-hidden="true">
-                  {cells.map((i) => <span class={i < 10 ? "on" : ""} />)}
+                <div class="cs-de-scale-grid" data-scale-band-grid aria-hidden="true">
+                  {cells.map((i) => <span class:list={{ "is-on": i < 10 }} />)}
                 </div>
                 <p class="cs-de-scale-num">
                   <span class="en" data-count="2000" data-locale="en-US"
@@ -248,7 +248,7 @@ const steps: {
                 </p>
               </div>
               <div class="cs-de-scale-mid">
-                <p class="cs-de-scale-x">10×</p>
+                <p class="cs-de-scale-x" data-scale-band-multiplier>10×</p>
                 <p class="cs-de-scale-cap text-caption">
                   <span class="en">more datasets<br />to handle</span>
                   <span class="fr">de datasets<br />à accueillir</span>
@@ -259,8 +259,8 @@ const steps: {
                   <span class="en">New data strategy</span>
                   <span class="fr">Nouvelle stratégie data</span>
                 </p>
-                <div class="cs-de-scale-grid" aria-hidden="true">
-                  {cells.map(() => <span class="on" />)}
+                <div class="cs-de-scale-grid" data-scale-band-grid aria-hidden="true">
+                  {cells.map(() => <span class="is-on" />)}
                 </div>
                 <p class="cs-de-scale-num">
                   <span
@@ -328,7 +328,7 @@ const steps: {
           </div>
         </div>
       </section>
-      <section class="cs-section reveal" id="problem">
+      <section class="cs-section" data-reveal id="problem">
         <h2 class="cs-section-heading text-overline">
           <span class="en">Problem</span>
           <span class="fr">Problème</span>
@@ -366,7 +366,7 @@ const steps: {
           </div>
           <div class="stack gap-5">
             <div class="stack gap-3">
-              <h3 class="cs-subsection-subheading text-subtitle text-align-center">
+              <h3 class="cs-subsection-subheading text-subtitle text-align-center" data-subheading-highlight>
                 <span class="en">The need for a redesign</span>
                 <span class="fr">la nécessité d'une refonte</span>
               </h3>
@@ -383,8 +383,8 @@ const steps: {
                 utilisateurs que le positionnement commercial du produit.
               </p>
             </div>
-            <div class="cs-de-needs" data-needs>
-              <figure class="cs-de-needs-stage">
+            <div class="cs-de-needs" data-needs-lens>
+              <figure class="cs-de-needs-stage" data-needs-lens-stage>
                 <div class="cs-de-needs-shot">
                   <img
                     loading="lazy"
@@ -397,7 +397,7 @@ const steps: {
                   />
                   <span class="cs-de-needs-spot" aria-hidden="true"></span>
                 </div>
-                <figcaption class="cs-de-needs-notes">
+                <figcaption class="cs-de-needs-notes" data-needs-lens-notes>
                   <p class="cs-de-needs-note text-caption" id="needs-note-business" data-note="business">
                     <span class="en"
                       >The counters showed reviewed datasets only, a fraction of
@@ -421,14 +421,14 @@ const steps: {
                 </figcaption>
               </figure>
               <div class="cs-de-needs-cards">
-                <article class="cs-de-needs-card" data-need="business">
+                <article class="cs-de-needs-card" data-needs-lens-card data-need="business">
                   <span class="cs-de-needs-label text-label text-muted">
                     <span class="en">Business need</span>
                     <span class="fr">Besoin business</span>
                   </span>
                   <h4 class="cs-de-needs-title text-title-small">
                     <!-- Stretched over the whole card (::after), state set by needs-lens.js -->
-                    <button type="button" class="cs-de-needs-toggle" aria-pressed="false" aria-controls="needs-note-business">
+                    <button type="button" class="cs-de-needs-toggle" data-needs-lens-toggle aria-pressed="false" aria-controls="needs-note-business">
                       <span class="en">Show the full scale</span>
                       <span class="fr">Montrer toute l'échelle</span>
                     </button>
@@ -446,14 +446,14 @@ const steps: {
                     >
                   </p>
                 </article>
-                <article class="cs-de-needs-card" data-need="users">
+                <article class="cs-de-needs-card" data-needs-lens-card data-need="users">
                   <span class="cs-de-needs-label text-label text-muted">
                     <span class="en">Researchers need</span>
                     <span class="fr">Besoin des chercheurs</span>
                   </span>
                   <h4 class="cs-de-needs-title text-title-small">
                     <!-- Stretched over the whole card (::after), state set by needs-lens.js -->
-                    <button type="button" class="cs-de-needs-toggle" aria-pressed="false" aria-controls="needs-note-users">
+                    <button type="button" class="cs-de-needs-toggle" data-needs-lens-toggle aria-pressed="false" aria-controls="needs-note-users">
                       <span class="en">Make discovery easier</span>
                       <span class="fr">Faciliter la découverte</span>
                     </button>
@@ -476,7 +476,7 @@ const steps: {
           </div>
           <div class="stack gap-5">
             <div class="stack gap-3">
-              <h3 class="cs-subsection-subheading text-subtitle text-align-center">
+              <h3 class="cs-subsection-subheading text-subtitle text-align-center" data-subheading-highlight>
                 <span class="en">User interviews</span>
                 <span class="fr">Interviews utilisateurs</span>
               </h3>
@@ -489,7 +489,7 @@ const steps: {
               </p>
             </div>
             <div class="cs-de-interviews" data-interviews>
-              <article class="cs-de-quote">
+              <article class="cs-de-quote" data-interviews-quote>
                 <p class="text-label text-muted">
                   <span class="en">Filters</span>
                   <span class="fr">Filtres</span>
@@ -527,7 +527,7 @@ const steps: {
                   </div>
                 </div>
               </article>
-              <article class="cs-de-quote">
+              <article class="cs-de-quote" data-interviews-quote>
                 <p class="text-label text-muted">
                   <span class="en">Filters</span>
                   <span class="fr">Filtres</span>
@@ -567,7 +567,7 @@ const steps: {
                   </div>
                 </div>
               </article>
-              <article class="cs-de-quote">
+              <article class="cs-de-quote" data-interviews-quote>
                 <p class="text-label text-muted">
                   <span class="en">Filters</span>
                   <span class="fr">Filtres</span>
@@ -604,7 +604,7 @@ const steps: {
                   </div>
                 </div>
               </article>
-              <article class="cs-de-quote">
+              <article class="cs-de-quote" data-interviews-quote>
                 <p class="text-label text-muted">
                   <span class="en">Datasets</span>
                   <span class="fr">Datasets</span>
@@ -641,7 +641,7 @@ const steps: {
                   </div>
                 </div>
               </article>
-              <article class="cs-de-quote">
+              <article class="cs-de-quote" data-interviews-quote>
                 <p class="text-label text-muted">
                   <span class="en">Datasets</span>
                   <span class="fr">Datasets</span>
@@ -689,7 +689,7 @@ const steps: {
         </div>
       </section>
 
-      <section class="cs-section reveal" id="approach">
+      <section class="cs-section" data-reveal id="approach">
         <h2 class="cs-section-heading text-overline">
           <span class="en">Approach</span>
           <span class="fr">Approche</span>
@@ -714,7 +714,7 @@ const steps: {
             </span>
           </p>
           <div class="cs-de-workshop">
-            <h3 class="cs-subsection-subheading text-subtitle">
+            <h3 class="cs-subsection-subheading text-subtitle" data-subheading-highlight>
               <span class="en"
                 >Five of us, two questions, a lot of sticky notes</span
               >
@@ -738,7 +738,7 @@ const steps: {
                 idées par thème, puis voté pour ce qui comptait le plus.
               </p>
             </div>
-            <ul class="cs-de-notes" data-notes>
+            <ul class="cs-de-notes" data-workshop-notes>
               <li
                 class="cs-de-note"
                 data-color="orange"
@@ -850,7 +850,7 @@ const steps: {
           </p>
         </div>
       </section>
-      <section class="cs-section reveal" id="solution">
+      <section class="cs-section" data-reveal id="solution">
         <div class="cs-subsections">
           <p class="cs-section-heading-legend text-lead text-align-center">
             <span class="en">
@@ -868,7 +868,7 @@ const steps: {
           </p>
           <div class="cs-subsection">
             <div class="stack gap-1">
-              <span class="cs-subsection-subheading text-overline">
+              <span class="cs-subsection-subheading text-overline" data-subheading-highlight>
                 <span class="en">Decision 01</span>
                 <span class="fr">Décision 01</span>
               </span>
@@ -925,7 +925,7 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img">
+            <div class="cs-img" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
@@ -938,7 +938,7 @@ const steps: {
           </div>
           <div class="cs-subsection">
             <div class="stack gap-1">
-              <span class="cs-subsection-subheading text-overline">
+              <span class="cs-subsection-subheading text-overline" data-subheading-highlight>
                 <span class="en">Decision 02</span>
                 <span class="fr">Décision 02</span>
               </span>
@@ -987,8 +987,8 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img-grid cs-img-grid-2" data-slider-mobile>
-              <div class="cs-img">
+            <div class="cs-img-grid cs-img-grid-2" data-slider>
+              <div class="cs-img" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
@@ -998,7 +998,7 @@ const steps: {
                   onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: a preview panel opens next to the dataset list, with the description, key information and clinical data elements</div>'"
                 />
               </div>
-              <div class="cs-img">
+              <div class="cs-img" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
@@ -1012,7 +1012,7 @@ const steps: {
           </div>
           <div class="cs-subsection">
             <div class="stack gap-1">
-              <span class="cs-subsection-subheading text-overline">
+              <span class="cs-subsection-subheading text-overline" data-subheading-highlight>
                 <span class="en">Decision 03</span>
                 <span class="fr">Décision 03</span>
               </span>
@@ -1051,7 +1051,7 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img">
+            <div class="cs-img" data-lightbox>
               <video
                 src={asset("data-explorer-solution-smarter-search.mp4")}
                 data-placeholder={asset("data-explorer-solution-smarter-search.webp")}
@@ -1067,7 +1067,7 @@ const steps: {
           </div>
           <div class="cs-subsection">
             <div class="stack gap-1">
-              <span class="cs-subsection-subheading text-overline">
+              <span class="cs-subsection-subheading text-overline" data-subheading-highlight>
                 <span class="en">Decision 04</span>
                 <span class="fr">Décision 04</span>
               </span>
@@ -1194,8 +1194,8 @@ const steps: {
                 </li>
               </ol>
             </div>
-            <div class="cs-img-grid cs-img-grid-2" data-slider-mobile>
-              <div class="cs-img">
+            <div class="cs-img-grid cs-img-grid-2" data-slider>
+              <div class="cs-img" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
@@ -1205,7 +1205,7 @@ const steps: {
                   onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: a tooltip explains the Biopsy site filter</div>'"
                 />
               </div>
-              <div class="cs-img">
+              <div class="cs-img" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
@@ -1219,7 +1219,7 @@ const steps: {
           </div>
           <div class="cs-subsection">
             <div class="stack gap-1">
-              <span class="cs-subsection-subheading text-overline">
+              <span class="cs-subsection-subheading text-overline" data-subheading-highlight>
                 <span class="en">Decision 05</span>
                 <span class="fr">Décision 05</span>
               </span>
@@ -1257,7 +1257,7 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img">
+            <div class="cs-img" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
@@ -1270,7 +1270,7 @@ const steps: {
           </div>
           <div class="cs-subsection">
             <div class="stack gap-1">
-              <span class="cs-subsection-subheading text-overline">
+              <span class="cs-subsection-subheading text-overline" data-subheading-highlight>
                 <span class="en">Decision 06</span>
                 <span class="fr">Décision 06</span>
               </span>
@@ -1313,8 +1313,8 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img-grid cs-img-grid-2" data-slider-mobile>
-              <div class="cs-img">
+            <div class="cs-img-grid cs-img-grid-2" data-slider>
+              <div class="cs-img" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
@@ -1324,7 +1324,7 @@ const steps: {
                   onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: the bookmark button on a dataset row, with its Add to bookmarks tooltip</div>'"
                 />
               </div>
-              <div class="cs-img">
+              <div class="cs-img" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
@@ -1338,7 +1338,7 @@ const steps: {
           </div>
         </div>
       </section>
-      <section class="cs-section reveal" id="impact">
+      <section class="cs-section" data-reveal id="impact">
         <h2 class="cs-section-heading text-overline">Impact</h2>
         <div class="grid">
           <p class="cs-section-heading-legend text-lead">
@@ -1378,7 +1378,7 @@ const steps: {
           </div>
         </div>
       </section>
-      <section class="cs-section reveal" id="next">
+      <section class="cs-section" data-reveal id="next">
         <h2 class="cs-section-heading text-overline">
           <span class="en">What we did next</span>
           <span class="fr">Ce qu'on a fait ensuite</span>
@@ -1402,7 +1402,7 @@ const steps: {
           </p>
           <article class="cs-de-next">
             <div class="cs-de-next-text">
-              <p class="cs-subsection-subheading text-overline">
+              <p class="cs-subsection-subheading text-overline" data-subheading-highlight>
                 <span class="en">Data Finder · AI assistant</span>
                 <span class="fr">Data Finder · Assistant IA</span>
               </p>
@@ -1435,7 +1435,7 @@ const steps: {
                 <span class="fr">Case study à venir</span>
               </span>
             </div>
-            <div class="cs-img">
+            <div class="cs-img" data-lightbox>
               <video
                 src={asset("cover-ai-assistant.mp4")}
                 data-placeholder={asset("cover-ai-assistant.webp")}

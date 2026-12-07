@@ -15,7 +15,7 @@ export function initPhotoActions() {
 }
 
 function setup(root) {
-  const surface = root.querySelector('[data-pa-surface]');
+  const surface = root.querySelector('[data-photo-actions-surface]');
   const views = Object.fromEntries([...root.querySelectorAll('[data-view]')].map((v) => [v.dataset.view, v]));
   let current = 'bar';
   let opener = null;
@@ -36,7 +36,7 @@ function setup(root) {
       view.inert = key !== name;
     });
     surface.classList.toggle('is-open', name !== 'bar');
-    root.querySelectorAll('.photo-actions-tab').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.open === name)));
+    root.querySelectorAll('[data-photo-actions-tab]').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.open === name)));
     fit();
     if (!focus) return;
     const view = views[name];
@@ -49,7 +49,7 @@ function setup(root) {
   function close() {
     if (current === 'bar') return;
     show('bar', { focus: false });
-    root.querySelector(`.photo-actions-bar [data-open="${opener}"]`)?.focus({ preventScroll: true });
+    root.querySelector(`[data-photo-actions-bar] [data-open="${opener}"]`)?.focus({ preventScroll: true });
   }
 
   root.addEventListener('click', (e) => {
@@ -92,11 +92,11 @@ function setup(root) {
   };
 
   list?.addEventListener('click', (e) => {
-    const item = e.target.closest('.photo-actions-item');
+    const item = e.target.closest('[data-photo-actions-item]');
     if (!item) return;
     const on = item.getAttribute('aria-pressed') !== 'true';
     item.setAttribute('aria-pressed', String(on));
-    const count = item.querySelector('.photo-actions-count');
+    const count = item.querySelector('[data-photo-actions-count]');
     count.textContent = String(Number(count.textContent) + (on ? 1 : -1));
     updateNote();
   });

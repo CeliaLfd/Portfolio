@@ -11,7 +11,7 @@ const easeOut = (k) => 1 - (1 - k) ** 3;
 const easeInOut = (k) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
 
 export function setupCamera(button, { onShot } = {}) {
-  const svg = button?.querySelector('.camera-glyph');
+  const svg = button?.querySelector('[data-camera-glyph]');
   const blades = button ? [...button.querySelectorAll('[data-blade]')] : [];
   if (!svg || blades.length !== 6) return;
 

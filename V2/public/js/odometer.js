@@ -33,6 +33,7 @@ export function createOdometer(el, { label } = {}) {
         digit.className = 'odo-digit';
         const strip = document.createElement('span');
         strip.className = 'odo-strip';
+        strip.dataset.odometerStrip = '';
         strip.style.setProperty('--index', i++);
         for (let k = 0; k <= 9; k++) {
           const figure = document.createElement('span');
@@ -52,7 +53,7 @@ export function createOdometer(el, { label } = {}) {
       build(text);
       shape = next;
     }
-    const strips = odo.querySelectorAll('.odo-strip');
+    const strips = odo.querySelectorAll('[data-odometer-strip]');
     let j = 0;
     for (const ch of text) if (/\d/.test(ch)) strips[j++].style.setProperty('--digit', ch);
     if (!label) sr.textContent = text;

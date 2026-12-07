@@ -1,5 +1,5 @@
 /* ============================================
-   MOBILE SLIDER — [data-slider-mobile]
+   MOBILE SLIDER — [data-slider]
    Horizontal scroll-snap slider below 750px,
    bleeding to the viewport edges out of .cs-page padding.
 
@@ -18,7 +18,7 @@
 /* 749px = --breakpoint-mobile - 1 */
 @media (max-width: 749px) {
   @supports (scroll-snap-type: x mandatory) and (scroll-snap-align: start) {
-    .cs-img-grid[data-slider-mobile] {
+    .cs-img-grid[data-slider] {
       --slider-gutter: var(--layout-gutter); /* = .cs-page horizontal padding */
       --slider-gap: var(--space-1);
 
@@ -48,13 +48,13 @@
     }
 
     /* Inset ring: the slider bleeds to the viewport edges */
-    .cs-img-grid[data-slider-mobile]:focus-visible { outline-offset: -2px; }
+    .cs-img-grid[data-slider]:focus-visible { outline-offset: -2px; }
 
-    .cs-img-grid[data-slider-mobile]::-webkit-scrollbar {
+    .cs-img-grid[data-slider]::-webkit-scrollbar {
       display: none;
     }
 
-    .cs-img-grid[data-slider-mobile] > * {
+    .cs-img-grid[data-slider] > * {
       -webkit-box-flex: 0;
       -ms-flex: 0 0 90%;
       flex: 0 0 90%;
@@ -63,7 +63,7 @@
     }
 
     /* Right spacing after the last item (gap already adds --slider-gap before it) */
-    .cs-img-grid[data-slider-mobile]::after {
+    .cs-img-grid[data-slider]::after {
       content: "";
       -webkit-box-flex: 0;
       -ms-flex: 0 0 calc(var(--slider-gutter) - var(--slider-gap));

@@ -15,14 +15,14 @@ const ATOMS = ['Button', 'SectionHead', 'PencilLoop', 'CameraGlyph', 'Icon'];
 
 const root = document.documentElement;
 const isEngineer = () => root.dataset.reading === 'engineer';
-const fr = () => document.body.classList.contains('lang-fr');
+const fr = () => document.documentElement.lang === 'fr';
 
 let tokens = null;
 let rules = null;
 
 export function initEngineer() {
   const buttons = [...document.querySelectorAll('[data-reading-value]')];
-  const layer = document.querySelector('.eng-layer');
+  const layer = document.querySelector('[data-engineer-layer]');
   if (!buttons.length || !layer) return;
   const announce = document.querySelector('[data-reading-announce]');
 
@@ -82,9 +82,10 @@ function nameComponents() {
     const name = el.dataset.component;
     if (ATOMS.includes(name) || el instanceof SVGElement || el.matches('dialog, [inert]')) return;
     if (el.parentElement.closest('[data-component]')) return;
-    el.dataset.engNamed = '';
+    el.dataset.engineerNamed = '';
     const tag = document.createElement('span');
     tag.className = 'eng-name';
+    tag.dataset.engineerName = '';
     tag.setAttribute('aria-hidden', 'true');
     tag.textContent = `<${name} />`;
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
@@ -95,7 +96,7 @@ function nameComponents() {
 /* ---------- Distances between the blocks of each section ---------- */
 
 function drawDistances(layer) {
-  const visible = (el) => el.offsetParent !== null && !el.classList.contains('eng-name');
+  const visible = (el) => el.offsetParent !== null && !el.hasAttribute('data-engineer-name');
   document.querySelectorAll('main section .container').forEach((container) => {
     const blocks = [...container.children].filter(visible);
     for (let i = 1; i < blocks.length; i++) {
@@ -241,7 +242,7 @@ const place = (node, r) => Object.assign(node.style, {
 });
 
 function initInspector() {
-  inspector = document.querySelector('.eng-inspect');
+  inspector = document.querySelector('[data-engineer-inspector]');
   if (!inspector || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   [tracks, padBox, frameBox, tip] = inspector.children;
 
@@ -265,7 +266,7 @@ function pick(node) {
   while (n && n !== document.body) {
     if (n.closest?.('.eng-inspect, .eng-grid, .eng-layer')) return null;
     if (n instanceof SVGElement && n.ownerSVGElement) n = n.ownerSVGElement;
-    else if (n.matches('span.en, span.fr, .eng-name') && n.parentElement) n = n.parentElement;
+    else if (n.matches('span.en, span.fr, [data-engineer-name]') && n.parentElement) n = n.parentElement;
     else return n;
   }
   return null;

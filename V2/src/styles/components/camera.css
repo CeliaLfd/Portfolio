@@ -1,5 +1,5 @@
 /* ============================================
-   CAMERA GLYPH (src/components/CameraGlyph.astro, public/js/camera.js)
+   CAMERA GLYPH (src/components/CameraGlyph.astro, public/js/camera.has-js)
    Line camera drawn like a letter: currentColor, only the flash is in accent.
    The trigger button (.camera-trigger) gets is-pressed / is-flashing.
    Sizing is left to the page (fun.css, print-table.css).
@@ -60,11 +60,11 @@
   transform-origin: center;
 }
 
-/* The flash window lights up while flashing (reset by camera.js after 1 s) */
+/* The flash window lights up while flashing (reset by camera.has-js after 1 s) */
 .camera-trigger.is-flashing .camera-flash { fill: var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Hover turns the focus ring (the aperture is tweened by camera.js) */
+  /* Hover turns the focus ring (the aperture is tweened by camera.has-js) */
   .camera-ring { transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
   .camera-button { transition: transform 0.1s ease; }
   .camera-flash { transition: fill 0.1s ease; }

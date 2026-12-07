@@ -1,5 +1,5 @@
 /* ============================================
-   ENGINEER VIEW (public/js/engineer.js, ViewSwitch.astro, EngineerView.astro)
+   ENGINEER VIEW (public/js/engineer.has-js, ViewSwitch.astro, EngineerView.astro)
    Colors of the V1 Inspect mode. Kept light: the grid, the names of the
    main components and the distances stay on; the rest waits for the hover.
    1. View switch   2. Grid   3. Names and distances   4. Hover inspector
@@ -106,12 +106,12 @@ kbd {
 
 /* ---------- 3. Names of the main components, distances between blocks ---------- */
 
-[data-reading="engineer"] [data-eng-named] {
+[data-reading="engineer"] [data-engineer-named] {
   outline: 1px dashed color-mix(in srgb, var(--engineer-line) 60%, transparent);
   outline-offset: 3px;
 }
 
-[data-reading="engineer"] :is(section, .site-header)[data-eng-named] { outline-offset: -1px; }
+[data-reading="engineer"] :is(section, .site-header)[data-engineer-named] { outline-offset: -1px; }
 
 /* Same tag as the logo's */
 .eng-name {

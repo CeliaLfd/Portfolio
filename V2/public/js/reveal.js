@@ -3,13 +3,13 @@
 ============================================ */
 
 export function initReveal() {
-  const els = document.querySelectorAll('.reveal');
+  const els = document.querySelectorAll('[data-reveal]');
   if (!els.length) return;
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+        entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       }
     });

@@ -209,7 +209,9 @@ for (const file of jsFiles) {
   const source = readFileSync(file, 'utf8');
 
   for (const [, , selector] of source.matchAll(/\b(?:querySelector(?:All)?|closest|matches)\(\s*(['"`])(.*?)\1/g)) {
-    if (/\.[a-zA-Z_]/.test(selector.replace(/\[[^\]]*\]/g, ''))) {
+    // Language and composition classes name the structure, not the look: allowed (engineer view)
+    const classes = [...selector.replace(/\[[^\]]*\]/g, '').matchAll(/\.([a-zA-Z_][\w-]*)/g)].map((c) => c[1]);
+    if (classes.some((c) => !config.base.includes(c) && !config.composition.includes(c))) {
       report('JS targets a class', where, `${selector}: use a data-* attribute`);
     }
   }
@@ -226,6 +228,8 @@ for (const file of jsFiles) {
   const known =
     config.jsEntries.includes(name) ||
     componentNames.has(name) ||
+    // A component's script split in parts: print-table-develop.js
+    [...componentNames].some((c) => name.startsWith(c + '-')) ||
     [...dataAttributes].some((a) => a === name || a.startsWith(name + '-'));
   if (!known) report('JS file name', where, `"${name}" is neither a component nor a data-${name} behaviour`);
 }

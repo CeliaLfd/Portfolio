@@ -1,5 +1,5 @@
 /* ============================================
-   PHOTO ACTIONS (src/components/PhotoActions.astro, public/js/photo-actions.js)
+   PHOTO ACTIONS (src/components/PhotoActions.astro, public/js/photo-actions.has-js)
    1. Tokens: the component's own, neutral, independent of the site palette.
       Also set on the spec (ComponentSpec), so its chips show the same values.
    2. Surface: one shape, sized by the script from the view it shows

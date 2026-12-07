@@ -1,5 +1,5 @@
 /* ============================================
-   ODOMETER (public/js/odometer.js)
+   ODOMETER (public/js/odometer.has-js)
    Each digit is a 0–9 strip in a one-line window, shifted by --digit.
    Separators and signs (",", " ", "+") stay still.
    Used by: /fun frame counter, Data Explorer scale band.
