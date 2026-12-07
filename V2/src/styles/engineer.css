@@ -6,11 +6,11 @@
 ============================================ */
 
 :root {
-  --eng-line: var(--accent);
-  --eng-strong: var(--accent-darker);
-  --eng-tip-key: hsl(34 10% 66%);
-  --eng-tip-token: color-mix(in srgb, var(--accent) 70%, white);
-  --eng-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --engineer-line: var(--accent);
+  --engineer-strong: var(--accent-darker);
+  --engineer-tip-key: hsl(34 10% 66%);
+  --engineer-tip-token: color-mix(in srgb, var(--accent) 70%, white);
+  --engineer-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* ---------- 1. View switch: the V1 Inspect toggle, split in two ---------- */
@@ -23,14 +23,14 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   font-family: var(--mono);
-  font-size: var(--fs-12);
+  font-size: var(--font-size-12);
 }
 
 .view-switch button {
   display: inline-flex;
   align-items: center;
-  gap: var(--s1);
-  padding: var(--s0) var(--s2);
+  gap: var(--space-1);
+  padding: var(--space-0) var(--space-3);
   border: 0;
   border-radius: var(--radius-pill);
   background: none;
@@ -42,23 +42,23 @@
 
 .view-switch button:hover { color: var(--ink); }
 .view-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.view-switch [data-reading-value="designer"][aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.view-switch [data-reading-value="designer"][aria-pressed="true"] { background: var(--ink); color: var(--background); }
 /* Darker accent: white text keeps its contrast */
-.view-switch [data-reading-value="engineer"][aria-pressed="true"] { background: var(--eng-strong); color: var(--on-accent); }
+.view-switch [data-reading-value="engineer"][aria-pressed="true"] { background: var(--engineer-strong); color: var(--on-accent); }
 
 .view-switch svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
-.view-switch-handle { fill: var(--bg); }
-.view-switch [aria-pressed="true"] .view-switch-handle { fill: var(--eng-strong); }
+.view-switch-handle { fill: var(--background); }
+.view-switch [aria-pressed="true"] .view-switch-handle { fill: var(--engineer-strong); }
 
 @media (max-width: 749px) {
-  .view-switch button { padding-inline: var(--s1); }
+  .view-switch button { padding-inline: var(--space-1); }
 }
 
 kbd {
   padding: 1px 5px;
   border: 1px solid var(--border);
   border-bottom-width: 2px;
-  border-radius: var(--s0);
+  border-radius: var(--space-0);
   font-family: var(--mono);
   font-size: 0.95em;
 }
@@ -75,8 +75,8 @@ kbd {
   top: 0;
   bottom: 0;
   width: var(--layout-gutter);
-  border-inline: 1px dashed color-mix(in srgb, var(--eng-line) 35%, transparent);
-  background: color-mix(in srgb, var(--eng-line) 4%, transparent);
+  border-inline: 1px dashed color-mix(in srgb, var(--engineer-line) 35%, transparent);
+  background: color-mix(in srgb, var(--engineer-line) 4%, transparent);
   opacity: 0;
   transition: opacity 0.15s ease;
 }
@@ -85,8 +85,8 @@ kbd {
 .eng-grid .container::after { right: 0; }
 
 .eng-grid i {
-  border-inline: 1px solid color-mix(in srgb, var(--eng-line) 20%, transparent);
-  background: color-mix(in srgb, var(--eng-line) 3%, transparent);
+  border-inline: 1px solid color-mix(in srgb, var(--engineer-line) 20%, transparent);
+  background: color-mix(in srgb, var(--engineer-line) 3%, transparent);
   transform-origin: top;
   scale: 1 0;
 }
@@ -96,7 +96,7 @@ kbd {
 
 [data-reading="engineer"] .eng-grid i {
   scale: 1 1;
-  transition: scale 0.5s var(--eng-ease) calc(var(--i) * 25ms);
+  transition: scale 0.5s var(--engineer-ease) calc(var(--index) * 25ms);
 }
 
 @media (max-width: 749px) {
@@ -107,7 +107,7 @@ kbd {
 /* ---------- 3. Names of the main components, distances between blocks ---------- */
 
 [data-reading="engineer"] [data-eng-named] {
-  outline: 1px dashed color-mix(in srgb, var(--eng-line) 60%, transparent);
+  outline: 1px dashed color-mix(in srgb, var(--engineer-line) 60%, transparent);
   outline-offset: 3px;
 }
 
@@ -117,14 +117,14 @@ kbd {
 .eng-name {
   position: absolute;
   top: -9px;
-  left: var(--s1);
+  left: var(--space-1);
   z-index: 95;
   padding: 1px 5px;
   border-radius: 3px;
-  background: var(--eng-strong);
+  background: var(--engineer-strong);
   color: var(--on-accent);
   font-family: var(--mono);
-  font-size: var(--fs-10);
+  font-size: var(--font-size-10);
   font-style: normal;
   font-weight: 400;
   line-height: 1.5;
@@ -134,7 +134,7 @@ kbd {
   pointer-events: none;
 }
 
-section > .eng-name { top: auto; right: var(--layout-gutter); bottom: var(--s1); left: auto; }
+section > .eng-name { top: auto; right: var(--layout-gutter); bottom: var(--space-1); left: auto; }
 .site-header > .eng-name { top: calc(100% + 6px); left: var(--layout-gutter); }
 
 /* Distances, in page coordinates */
@@ -143,11 +143,11 @@ section > .eng-name { top: auto; right: var(--layout-gutter); bottom: var(--s1);
 .eng-redline {
   position: absolute;
   width: 9px;
-  border-block: 1px solid var(--eng-strong);
+  border-block: 1px solid var(--engineer-strong);
   transform-origin: top;
 }
 
-.eng-redline::before { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; border-left: 1px solid var(--eng-strong); }
+.eng-redline::before { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; border-left: 1px solid var(--engineer-strong); }
 
 .eng-redline span {
   position: absolute;
@@ -156,10 +156,10 @@ section > .eng-name { top: auto; right: var(--layout-gutter); bottom: var(--s1);
   translate: 0 -50%;
   padding: 0 4px;
   border-radius: 3px;
-  background: var(--eng-strong);
+  background: var(--engineer-strong);
   color: var(--on-accent);
   font-family: var(--mono);
-  font-size: var(--fs-10);
+  font-size: var(--font-size-10);
   line-height: 1.5;
   white-space: nowrap;
 }
@@ -169,7 +169,7 @@ section > .eng-name { top: auto; right: var(--layout-gutter); bottom: var(--s1);
 .eng-redline { opacity: 0; }
 
 .eng-name { transition: opacity 0.15s ease; }
-.eng-redline { scale: 1 0; transition: opacity 0.15s ease, scale 0.4s var(--eng-ease); }
+.eng-redline { scale: 1 0; transition: opacity 0.15s ease, scale 0.4s var(--engineer-ease); }
 
 [data-reading="engineer"] .eng-name { opacity: 1; transition-delay: 0.3s; }
 [data-reading="engineer"] .eng-redline { opacity: 1; scale: 1 1; transition-delay: 0.35s; }
@@ -181,19 +181,19 @@ section > .eng-name { top: auto; right: var(--layout-gutter); bottom: var(--s1);
 .eng-inspect > *, .eng-track { position: fixed; box-sizing: border-box; }
 
 .eng-track {
-  border-inline: 1px solid color-mix(in srgb, var(--eng-line) 25%, transparent);
-  background: color-mix(in srgb, var(--eng-line) 7%, transparent);
+  border-inline: 1px solid color-mix(in srgb, var(--engineer-line) 25%, transparent);
+  background: color-mix(in srgb, var(--engineer-line) 7%, transparent);
 }
 
-.eng-padding { border-style: solid; border-color: color-mix(in srgb, var(--eng-line) 16%, transparent); }
-.eng-frame { border: 1.5px solid var(--eng-line); }
+.eng-padding { border-style: solid; border-color: color-mix(in srgb, var(--engineer-line) 16%, transparent); }
+.eng-frame { border: 1.5px solid var(--engineer-line); }
 
 .eng-frame i {
   position: absolute;
   width: 7px;
   height: 7px;
-  border: 1.5px solid var(--eng-line);
-  background: var(--bg);
+  border: 1.5px solid var(--engineer-line);
+  background: var(--background);
 }
 
 .eng-frame i:nth-child(1) { top: -4.25px; left: -4.25px; }
@@ -204,20 +204,20 @@ section > .eng-name { top: auto; right: var(--layout-gutter); bottom: var(--s1);
 .eng-tip {
   top: 0;
   left: 0;
-  padding: var(--s1) 10px;
+  padding: var(--space-1) 10px;
   border-radius: 6px;
   background: var(--ink);
-  color: var(--bg);
+  color: var(--background);
   font-family: var(--mono);
-  font-size: var(--fs-12);
+  font-size: var(--font-size-12);
   line-height: 1.6;
   white-space: nowrap;
 }
 
 .eng-tip-size,
-.eng-tip-key { color: var(--eng-tip-key); }
+.eng-tip-key { color: var(--engineer-tip-key); }
 .eng-tip-key { display: inline-block; min-width: 9ch; }
-.eng-tip-token { color: var(--eng-tip-token); }
+.eng-tip-token { color: var(--engineer-tip-token); }
 
 .eng-swatch {
   display: inline-block;

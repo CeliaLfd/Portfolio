@@ -126,7 +126,7 @@ function readTokens() {
   const walk = (list) => {
     for (const rule of list) {
       if (rule.selectorText?.split(',').some((s) => s.trim() === ':root')) {
-        for (const prop of rule.style) if (prop.startsWith('--') && !prop.startsWith('--eng')) names.add(prop);
+        for (const prop of rule.style) if (prop.startsWith('--') && !prop.startsWith('--engineer')) names.add(prop);
       }
       if (rule.cssRules) walk(rule.cssRules);
     }
@@ -144,8 +144,8 @@ function readTokens() {
   for (const n of names) {
     const raw = css.getPropertyValue(n).trim();
     if (!raw) continue;
-    if (/^--s\d+$/.test(n)) add(maps.space, px(raw), n);
-    else if (/^--fs-/.test(n)) add(maps.size, px(raw), n);
+    if (/^--space-\d+$/.test(n)) add(maps.space, px(raw), n);
+    else if (/^--font-size-/.test(n)) add(maps.size, px(raw), n);
     else if (/^--radius/.test(n)) add(maps.radius, px(raw), n);
     else if (/^--(serif|sans|mono|hand|display)$/.test(n)) add(maps.font, firstFamily(raw), n);
     else if (CSS.supports('color', raw)) {

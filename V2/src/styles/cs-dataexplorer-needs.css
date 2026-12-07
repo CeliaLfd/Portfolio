@@ -4,7 +4,7 @@
 
 .cs-de-needs {
   display: grid;
-  gap: var(--s3);
+  gap: var(--space-4);
 }
 
 
@@ -13,7 +13,7 @@
 @media (min-width: 1080px) {
   .cs-de-needs {
     grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    column-gap: var(--s5);
+    column-gap: var(--space-6);
   }
 
   .cs-de-needs-stage { grid-column: 1; grid-row: 1; }
@@ -48,26 +48,26 @@
 
 /* Zones measured on data-explorer-context-needs (2000×1427) */
 .cs-de-needs-stage {
-  --spot-l: 1%;
-  --spot-t: 8%;
-  --spot-w: 97.6%;
-  --spot-h: 8.3%;
+  --spot-left: 1%;
+  --spot-top: 8%;
+  --spot-width: 97.6%;
+  --spot-height: 8.3%;
 }
 
 .cs-de-needs-stage[data-active="users"] {
-  --spot-l: 1%;
-  --spot-t: 17.9%;
-  --spot-w: 21%;
-  --spot-h: 80.9%;
+  --spot-left: 1%;
+  --spot-top: 17.9%;
+  --spot-width: 21%;
+  --spot-height: 80.9%;
 }
 
 .cs-de-needs-spot {
   display: none;
   position: absolute;
-  left: var(--spot-l);
-  top: var(--spot-t);
-  width: var(--spot-w);
-  height: var(--spot-h);
+  left: var(--spot-left);
+  top: var(--spot-top);
+  width: var(--spot-width);
+  height: var(--spot-height);
   border-radius: var(--radius);
   outline: 2px solid var(--accent-darker);
   box-shadow: 0 0 0 200vmax hsl(17 20% 10% / 0.45);
@@ -90,12 +90,12 @@
 /* Notes: listed under the image without JS, one at a time with JS */
 .cs-de-needs-notes {
   display: grid;
-  gap: var(--s1);
-  padding-top: var(--s2);
+  gap: var(--space-1);
+  padding-top: var(--space-3);
 }
 
 .cs-de-needs-note {
-  font-size: var(--fs-14);
+  font-size: var(--font-size-14);
   line-height: 1.4;
   color: var(--muted);
   margin-bottom: 0;
@@ -127,7 +127,7 @@
   .js .cs-de-needs .cs-de-needs-note {
     position: absolute;
     max-width: 30ch;
-    padding: var(--s1) var(--s2);
+    padding: var(--space-1) var(--space-3);
     border-radius: var(--radius);
     background: var(--accent-darker);
     color: var(--on-accent);
@@ -155,7 +155,7 @@
 .cs-de-needs-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
-  gap: var(--s2);
+  gap: var(--space-3);
   align-items: start;
 }
 
@@ -166,11 +166,11 @@
 .cs-de-needs-card {
   display: flex;
   flex-direction: column;
-  gap: var(--s1);
-  padding: var(--s3);
+  gap: var(--space-1);
+  padding: var(--space-4);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-large);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -195,7 +195,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-large);
 }
 
 .js .cs-de-needs .cs-de-needs-toggle:focus-visible { outline: none; }
@@ -216,8 +216,8 @@
 
 .cs-de-needs-title {
   font-family: var(--serif);
-  letter-spacing: var(--ls-serif);
-  font-size: clamp(var(--fs-20), 1.8vw, var(--fs-24));
+  letter-spacing: var(--letter-spacing-serif);
+  font-size: clamp(var(--font-size-20), 1.8vw, var(--font-size-24));
   font-weight: 400;
   line-height: 1.2;
 }

@@ -13,7 +13,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--s1);
+  gap: var(--space-1);
 }
 
 /* Title and camera on one line, at the heading's size */
@@ -21,7 +21,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--s1);
+  gap: var(--space-1);
 }
 
 .fun-title h1 {
@@ -42,17 +42,17 @@
 /* Frame counter, in mono like a camera display */
 .fun-frames {
   display: flex;
-  gap: var(--s0);
+  gap: var(--space-0);
   margin: 0;
   font-family: var(--mono);
-  font-size: var(--fs-12);
+  font-size: var(--font-size-12);
   letter-spacing: 0.02em;
   color: var(--muted);
 }
 
 /* The number rolls like a camera counter (odometer.css, odometer.js) */
 .fun-frames-count {
-  --odo-duration: 0.45s;
+  --odometer-duration: 0.45s;
   display: inline-flex;
   font-variant-numeric: tabular-nums;
 }
@@ -63,7 +63,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--s1);
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   border: 0;
@@ -74,10 +74,10 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: var(--s1) var(--s2);
+  padding: var(--space-1) var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  font-size: var(--fs-14);
+  font-size: var(--font-size-14);
   color: var(--muted);
   cursor: pointer;
 }
@@ -98,7 +98,7 @@
 .fun-filter-option:has(input:checked) {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--bg);
+  color: var(--background);
 }
 
 .fun-filter-option:has(input:focus-visible) {
@@ -114,13 +114,13 @@
 
 /* ---------- 3. Grid ---------- */
 
-/* Justified rows: flex-grow and flex-basis follow each photo's ratio (--r),
+/* Justified rows: flex-grow and flex-basis follow each photo's ratio (--ratio),
    so a row's photos share one height and are never cropped */
 .fun-grid {
-  --row-h: 220px;
+  --row-height: 220px;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s1);
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -132,11 +132,11 @@
   flex-grow: 999999;
 }
 
-/* The slot shows the photo's dominant color (--c) until the image loads */
+/* The slot shows the photo's dominant color (--photo-color) until the image loads */
 .fun-photo {
-  flex: var(--r) 1 calc(var(--r) * var(--row-h));
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height));
   margin: 0;
-  background: var(--c, var(--bg-image));
+  background: var(--photo-color, var(--background-image));
 }
 
 /* width/height attributes reserve the space: no layout shift while loading */
@@ -147,12 +147,12 @@
 }
 
 @media (min-width: 750px) {
-  .fun-grid { --row-h: 260px; }
+  .fun-grid { --row-height: 260px; }
   .fun-photo img { cursor: zoom-in; }
 }
 
 @media (min-width: 1200px) {
-  .fun-grid { --row-h: 320px; }
+  .fun-grid { --row-height: 320px; }
 }
 
 /* Phones: one photo per line, full width */
@@ -163,25 +163,25 @@
 /* ---------- 4. Autofocus frame (mouse only, positioned by fun.js) ---------- */
 
 .fun-af {
-  --af-w: 48px;
-  --af-h: 32px;
-  --af-color: #fff;
+  --autofocus-width: 48px;
+  --autofocus-height: 32px;
+  --autofocus-color: #fff;
   position: fixed;
   top: 0;
   left: 0;
   z-index: 20;
-  width: var(--af-w);
-  height: var(--af-h);
-  margin: calc(var(--af-h) / -2) 0 0 calc(var(--af-w) / -2);
+  width: var(--autofocus-width);
+  height: var(--autofocus-height);
+  margin: calc(var(--autofocus-height) / -2) 0 0 calc(var(--autofocus-width) / -2);
   opacity: 0;
   pointer-events: none;
 }
 
 .fun-af span {
   position: absolute;
-  width: var(--s1);
-  height: var(--s1);
-  border: 1.5px solid var(--af-color);
+  width: var(--space-1);
+  height: var(--space-1);
+  border: 1.5px solid var(--autofocus-color);
 }
 
 .fun-af span:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; }
@@ -190,7 +190,7 @@
 .fun-af span:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; }
 
 .fun-af.is-visible { opacity: 1; }
-.fun-af.is-locked { --af-color: #7cff9a; }
+.fun-af.is-locked { --autofocus-color: #7cff9a; }
 
 /* While the frame is active, it is the cursor */
 .fun-page.has-af .fun-photo img { cursor: none; }
@@ -222,8 +222,8 @@
   .fun-af span { transition: border-color 0.2s ease; }
 
   .fun-af.is-hunting {
-    --af-w: 68px;
-    --af-h: 46px;
+    --autofocus-width: 68px;
+    --autofocus-height: 46px;
   }
 
   .fun-filter-option {

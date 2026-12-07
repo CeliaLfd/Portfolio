@@ -15,12 +15,12 @@
      .cs-img-grid { display: grid }, which would win at equal specificity
 ============================================ */
 
-/* 749px = --bp-mobile - 1 */
+/* 749px = --breakpoint-mobile - 1 */
 @media (max-width: 749px) {
   @supports (scroll-snap-type: x mandatory) and (scroll-snap-align: start) {
     .cs-img-grid[data-slider-mobile] {
       --slider-gutter: var(--layout-gutter); /* = .cs-page horizontal padding */
-      --slider-gap: var(--s1);
+      --slider-gap: var(--space-1);
 
       display: -webkit-box;
       display: -ms-flexbox;

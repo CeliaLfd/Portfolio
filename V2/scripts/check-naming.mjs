@@ -35,13 +35,16 @@ function report(rule, where, message) {
 
 // ---------- Words: abbreviations, lexicon, preferred element words
 
-const suggestions = new Map(); // forbidden word -> Set of preferred terms
-const suggest = (word, term) => {
-  if (!suggestions.has(word)) suggestions.set(word, new Set());
-  suggestions.get(word).add(term);
+// Forbidden word -> Set of preferred terms. The lexicon applies to every name;
+// element words only to classes (in a token, "top" is the CSS property)
+const lexiconWords = new Map();
+const elementWords = new Map();
+const suggest = (map, word, term) => {
+  if (!map.has(word)) map.set(word, new Set());
+  map.get(word).add(term);
 };
-for (const [term, words] of Object.entries(config.lexicon)) words.forEach((w) => suggest(w, term));
-for (const [term, words] of Object.entries(config.elements)) words.forEach((w) => suggest(w, term));
+for (const [term, words] of Object.entries(config.lexicon)) words.forEach((w) => suggest(lexiconWords, w, term));
+for (const [term, words] of Object.entries(config.elements)) words.forEach((w) => suggest(elementWords, w, term));
 
 function checkName(name, where, kind) {
   if (/__|--|_|[A-Z]/.test(kind === 'token' ? name.replace(/^--/, '') : name)) {
@@ -54,8 +57,9 @@ function checkName(name, where, kind) {
       report('abbreviation', where, `${name}: "${word}" → ${config.abbreviations[word]}`);
     } else if (/^[a-z]{1,2}\d+$/.test(word)) {
       report('abbreviation', where, `${name}: "${word}" is an abbreviation`);
-    } else if (suggestions.has(word)) {
-      report('vocabulary', where, `${name}: "${word}" → ${[...suggestions.get(word)].join(' or ')}`);
+    } else {
+      const preferred = lexiconWords.get(word) ?? (kind === 'class' ? elementWords.get(word) : undefined);
+      if (preferred) report('vocabulary', where, `${name}: "${word}" → ${[...preferred].join(' or ')}`);
     }
   }
 }

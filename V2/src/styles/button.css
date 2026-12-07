@@ -7,22 +7,22 @@
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: var(--s1);
-  padding: var(--s1) var(--s2);
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--ink);
-  color: var(--bg);
+  color: var(--background);
   font: inherit;
-  font-size: var(--fs-16);
+  font-size: var(--font-size-16);
   text-decoration: none;
   cursor: pointer;
   transition: background-color var(--duration) ease, color var(--duration) ease, box-shadow var(--duration) ease;
 }
 
 .btn svg {
-  width: var(--s2);
-  height: var(--s2);
+  width: var(--space-3);
+  height: var(--space-3);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
@@ -45,7 +45,7 @@
 
 .btn:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: var(--s0);
+  outline-offset: var(--space-0);
 }
 
 @media (prefers-reduced-motion: reduce) {

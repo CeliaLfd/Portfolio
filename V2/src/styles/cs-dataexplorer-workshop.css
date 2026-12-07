@@ -4,16 +4,16 @@
 
 .cs-de-workshop {
   display: grid;
-  gap: var(--s2);
+  gap: var(--space-3);
 }
 
 /* ---------- Sticky notes ---------- */
 
 .cs-de-notes {
-  --note-gap: var(--s3);
+  --note-gap: var(--space-4);
   display: grid;
   gap: var(--note-gap);
-  margin: var(--s3) 0 var(--s2);
+  margin: var(--space-4) 0 var(--space-3);
   padding: 0;
   list-style: none;
 }
@@ -27,22 +27,22 @@
 
 .cs-de-note {
   /* Sticky colors from the workshop board */
-  --note-bg: #ffd3a8;
+  --note-background: #ffd3a8;
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--s1);
+  gap: var(--space-1);
   min-height: 220px;
-  padding: var(--s3) var(--s3) var(--s4);
-  background: var(--note-bg);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  background: var(--note-background);
   color: #1f1b16;
   border-radius: var(--radius);
-  transform: rotate(var(--r, 0deg));
+  transform: rotate(var(--rotation, 0deg));
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.cs-de-note[data-color="blue"] { --note-bg: #a8daff; }
-.cs-de-note[data-color="green"] { --note-bg: #b3efbd; }
+.cs-de-note[data-color="blue"] { --note-background: #a8daff; }
+.cs-de-note[data-color="green"] { --note-background: #b3efbd; }
 
 /* Folded corner */
 .cs-de-note::after {
@@ -50,9 +50,9 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  width: var(--s3);
-  height: var(--s3);
-  background: linear-gradient(135deg, var(--bg) 50%, hsl(0 0% 0% / 0.12) 50%);
+  width: var(--space-4);
+  height: var(--space-4);
+  background: linear-gradient(135deg, var(--background) 50%, hsl(0 0% 0% / 0.12) 50%);
   border-radius: var(--radius) 0 var(--radius);
 }
 
@@ -62,8 +62,8 @@
 
 
 .cs-de-note-question {
-  margin: 0 0 var(--s1);
-  font-size: var(--fs-20);
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-20);
   font-weight: 600;
   line-height: 1.25;
 }
@@ -74,15 +74,15 @@
 @media (prefers-reduced-motion: no-preference) {
   .js .cs-de-notes .cs-de-note {
     opacity: 0;
-    transform: translateY(-16px) rotate(var(--r, 0deg)) scale(1.04);
+    transform: translateY(-16px) rotate(var(--rotation, 0deg)) scale(1.04);
     transition: opacity 0.3s ease-out,
       transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-    transition-delay: calc(var(--i, 0) * 140ms);
+    transition-delay: calc(var(--index, 0) * 140ms);
   }
 
   .js .cs-de-notes.is-in .cs-de-note {
     opacity: 1;
-    transform: rotate(var(--r, 0deg));
+    transform: rotate(var(--rotation, 0deg));
   }
 
   .js .cs-de-notes.is-in .cs-de-note:hover {

@@ -3,8 +3,8 @@
 ============================================ */
 
 .site-footer {
-  padding: var(--s4) 0;
-  margin-top: var(--s7);
+  padding: var(--space-5) 0;
+  margin-top: var(--space-8);
 }
 
 .site-footer .container {
@@ -15,11 +15,11 @@
 
 .footer-links {
   display: flex;
-  gap: var(--s3);
+  gap: var(--space-4);
 }
 
 .footer-links a {
-  font-size: var(--fs-14);
+  font-size: var(--font-size-14);
   color: var(--muted);
   transition: color 0.15s;
 }
@@ -28,7 +28,7 @@
 
 .footer-keys {
   font-family: var(--mono);
-  font-size: var(--fs-12);
+  font-size: var(--font-size-12);
   color: var(--muted);
 }
 
@@ -40,7 +40,7 @@
 @media (max-width: 720px) {
   .site-footer .container {
     flex-direction: column;
-    gap: var(--s2);
+    gap: var(--space-3);
     text-align: center;
   }
 

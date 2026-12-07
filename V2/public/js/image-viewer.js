@@ -122,11 +122,11 @@ export function initViewers() {
     if (dlg && dlg.openViewer) trigger.addEventListener('click', () => dlg.openViewer());
   });
 
-  // Case study images open the shared lightbox, above the mobile breakpoint (--bp-mobile)
+  // Case study images open the shared lightbox, above the mobile breakpoint (--breakpoint-mobile)
   const lightbox = document.getElementById('imgModal');
   if (!lightbox || !lightbox.openViewer) return;
   const bpMobile = getComputedStyle(document.documentElement)
-    .getPropertyValue('--bp-mobile').trim() || '750px';
+    .getPropertyValue('--breakpoint-mobile').trim() || '750px';
   const desktop = window.matchMedia('(min-width: ' + bpMobile + ')');
   // [data-lightbox] images (e.g. /fun photos) too; data-full = larger version for the lightbox.
   // Each image sits in a <button> on desktop so it can be opened with the keyboard

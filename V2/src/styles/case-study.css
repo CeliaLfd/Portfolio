@@ -9,15 +9,15 @@
 .cs-page {
   display: flex;
   flex-direction: column;
-  gap: var(--s6);
-  margin-top: var(--s4);
-  margin-bottom: var(--s4);
+  gap: var(--space-7);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-5);
 }
 
 @media (min-width: 720px) {
   .cs-page {
-    gap: var(--s8);
-    margin-top: var(--s5);
+    gap: var(--space-9);
+    margin-top: var(--space-6);
     margin-bottom: 40vh;
   }
 }
@@ -34,35 +34,35 @@
   max-width: var(--content);
   margin-left: auto;
   margin-right: auto;
-  gap: var(--s6);
+  gap: var(--space-7);
 }
 @media (min-width: 720px) {
   .cs-main {
-    gap: calc(var(--s6) * 2);
+    gap: calc(var(--space-7) * 2);
   }
 }
 
 .cs-back {
   display: inline-flex;
   align-items: center;
-  gap: var(--s0);
-  font-size: var(--fs-14);
+  gap: var(--space-0);
+  font-size: var(--font-size-14);
   color: var(--muted);
-  margin-bottom: var(--s2);
+  margin-bottom: var(--space-3);
   transition: color 0.15s;
 }
 
 @media (min-width: 720px) {
   .cs-back {
-     margin-bottom: var(--s4);
+     margin-bottom: var(--space-5);
   }
 }
 
 .cs-back:hover { color: var(--ink); }
 
 .cs-back svg {
-  width: var(--s2);
-  height: var(--s2);
+  width: var(--space-3);
+  height: var(--space-3);
   stroke: currentColor;
   fill: none;
   stroke-width: 2;
@@ -72,20 +72,20 @@
 
 .cs-page-title {
   font-family: var(--serif);
-  font-size: clamp(var(--fs-24), 4vw, var(--fs-48));
+  font-size: clamp(var(--font-size-24), 4vw, var(--font-size-48));
   font-weight: 500;
   line-height: 1.20;
-  letter-spacing: var(--ls-serif);
-  margin:0 auto  var(--s2) auto;
+  letter-spacing: var(--letter-spacing-serif);
+  margin:0 auto  var(--space-3) auto;
   text-align: center;
   text-wrap: balance;
   width: 95%;
 }
 
 .cs-page-company {
-  font-size: var(--fs-16);
+  font-size: var(--font-size-16);
   color: var(--muted);
-  margin-bottom: var(--s4);
+  margin-bottom: var(--space-5);
   text-align: center;
 }
 
@@ -96,7 +96,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-14);
+  font-size: var(--font-size-14);
   color: var(--muted);
 }
 
@@ -107,7 +107,7 @@
 .cs-hero-image {
   width: 100%;
   aspect-ratio: 3 / 2;
-  background: var(--bg-image);
+  background: var(--background-image);
   border-radius: var(--radius);
   overflow: hidden;
 }
@@ -122,8 +122,8 @@
 .cs-hero-summary {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--s0);
-  margin-top: var(--s5);
+  gap: var(--space-0);
+  margin-top: var(--space-6);
 }
 
 @media (min-width: 720px) {
@@ -135,7 +135,7 @@
 .cs-summary-col {
   display: flex;
   flex-direction: column;
-  gap: var(--s0);
+  gap: var(--space-0);
 }
 
 .cs-summary-col > .card:last-child {
@@ -150,22 +150,22 @@
 
 @media (min-width: 980px) {
   .cs-section {
-    --img-offsite: var(--s5);
-    margin-left: var(--img-offsite);
-    margin-right: var(--img-offsite);
+    --image-offset: var(--space-6);
+    margin-left: var(--image-offset);
+    margin-right: var(--image-offset);
   }
 }
 
 @media (min-width: 1300px) {
   .cs-section {
-    --img-offsite: var(--s5);
+    --image-offset: var(--space-6);
   }
 }
 
 .cs-section-content {
   display: flex;
   flex-direction: column;
-  gap: var(--s4);
+  gap: var(--space-5);
 }
 
 
@@ -174,7 +174,7 @@
 }
 
 .cs-list li:not(:last-child) {
-  margin-bottom: var(--s2);
+  margin-bottom: var(--space-3);
 }
 
 
@@ -186,23 +186,23 @@
 .cs-subsections { 
   display: flex;
   flex-direction: column; 
-  gap: var(--s5) 
+  gap: var(--space-6) 
 }
 
 @media (min-width: 720px) {
   .cs-subsections { 
-    gap: var(--s7) 
+    gap: var(--space-8) 
   }
 }
 
 .cs-subsection {
   display: inline-grid;
-  gap: var(--s3) var(--s4);
+  gap: var(--space-4) var(--space-5);
 }
 
 .cs-subsection-grid {
   display: inline-grid;
-  gap: var(--s3) var(--s4);
+  gap: var(--space-4) var(--space-5);
   grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
 }
 
@@ -213,7 +213,7 @@
    left cap · stretched arc · right cap. Colour: --underline-background at 30%.
    The layers are gradients, not data-URI SVGs, because an SVG in url()
    cannot read CSS variables. */
-@property --hl-p {
+@property --highlight-progress {
   syntax: "<number>";
   inherits: false;
   initial-value: 1;
@@ -221,34 +221,34 @@
 
 .cs-subsection-subheading {
   --underline-background: var(--accent);
-  --hl-color: color-mix(in srgb, var(--underline-background) 30%, transparent);
+  --highlight-color: color-mix(in srgb, var(--underline-background) 30%, transparent);
 
-  --hl-cap-l: radial-gradient(circle 6px at 100% 9px, var(--hl-color) 5.5px, transparent 6px);
-  --hl-cap-r: radial-gradient(circle 6px at 0 9px, var(--hl-color) 5.5px, transparent 6px);
+  --highlight-cap-left: radial-gradient(circle 6px at 100% 9px, var(--highlight-color) 5.5px, transparent 6px);
+  --highlight-cap-right: radial-gradient(circle 6px at 0 9px, var(--highlight-color) 5.5px, transparent 6px);
   /* Slice of a large elliptical ring: outer edge 0 → 3px, inner edge 12 → 15px */
-  --hl-mid: radial-gradient(ellipse 354.4% 300px at 50% 300px,
-    transparent 95.9%, var(--hl-color) 96.1%, var(--hl-color) 99.9%, transparent 100.1%);
+  --highlight-middle: radial-gradient(ellipse 354.4% 300px at 50% 300px,
+    transparent 95.9%, var(--highlight-color) 96.1%, var(--highlight-color) 99.9%, transparent 100.1%);
   display: block;
-  font-size: var(--fs-18);
+  font-size: var(--font-size-18);
   font-weight: 500;
   line-height: 1.4;
 }
 
 .cs-subsection-subheading.uppercase {
   text-transform: uppercase;
-  font-size: var(--fs-14);
+  font-size: var(--font-size-14);
 }
 
 .cs-subsection-subheading > span {
-  --hl-p: 1;
-  padding: 0 var(--s0);
-  background-image: var(--hl-cap-l), var(--hl-mid), var(--hl-cap-r);
+  --highlight-progress: 1;
+  padding: 0 var(--space-0);
+  background-image: var(--highlight-cap-left), var(--highlight-middle), var(--highlight-cap-right);
   background-repeat: no-repeat;
-  background-size: 6px 15px, calc((100% - 12px) * var(--hl-p)) 15px, 6px 15px;
+  background-size: 6px 15px, calc((100% - 12px) * var(--highlight-progress)) 15px, 6px 15px;
   background-position:
     left 0 bottom 1px,
     left 6px bottom 1px,
-    left calc(6px + (100% - 6px) * var(--hl-p)) bottom 1px;
+    left calc(6px + (100% - 6px) * var(--highlight-progress)) bottom 1px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -256,31 +256,31 @@
 /* Marker drawn left to right when the title enters view (guard: see global.css) */
 @media (prefers-reduced-motion: no-preference) {
   .js .cs-subsection-subheading > span {
-    --hl-p: 0;
+    --highlight-progress: 0;
     background-image: none;
-    transition: --hl-p 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    transition: --highlight-progress 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
   }
 
   .js .cs-subsection-subheading.is-lit > span {
-    --hl-p: 1;
-    background-image: var(--hl-cap-l), var(--hl-mid), var(--hl-cap-r);
+    --highlight-progress: 1;
+    background-image: var(--highlight-cap-left), var(--highlight-middle), var(--highlight-cap-right);
   }
 }
 
 
 
 .cs-pullquote {
-  padding: var(--s3) var(--s3);
+  padding: var(--space-4) var(--space-4);
   background: var(--surface);
   border-radius: var(--radius);
 }
 
 .cs-pullquote .cs-pullquote-heading {
-  font-size: var(--fs-22);
+  font-size: var(--font-size-22);
   color: var(--ink);
   margin-bottom: 0;
   font-family: var(--serif);
-  letter-spacing: var(--ls-serif);
+  letter-spacing: var(--letter-spacing-serif);
 }
 
 
@@ -289,7 +289,7 @@
   width: 100%;
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--bg-image);
+  background: var(--background-image);
 }
 .cs-img.hollow {
   border: 1px solid var(--border);
@@ -298,7 +298,7 @@
   background: transparent;
 }
 
-.cs-img-legend {text-align: center; font-size: var(--fs-14); color: var(--muted); margin-top: var(--s1);}
+.cs-img-legend {text-align: center; font-size: var(--font-size-14); color: var(--muted); margin-top: var(--space-1);}
 
 .cs-img img { width: 100%; height: auto; display: block; }
 
@@ -318,17 +318,17 @@
 
 .video-control {
   position: absolute;
-  right: var(--s1);
-  bottom: var(--s1);
+  right: var(--space-1);
+  bottom: var(--space-1);
   z-index: 1;
   display: grid;
   place-items: center;
-  width: var(--s4);
-  height: var(--s4);
+  width: var(--space-5);
+  height: var(--space-5);
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: var(--bg);
+  background: var(--background);
   color: var(--ink);
   cursor: pointer;
   opacity: 0.85;
@@ -338,8 +338,8 @@
 .video-control:hover { opacity: 1; }
 
 .video-control svg {
-  width: var(--s2);
-  height: var(--s2);
+  width: var(--space-3);
+  height: var(--space-3);
   fill: currentColor;
 }
 
@@ -348,7 +348,7 @@
 
 .cs-img-grid {
   display: grid;
-  gap: var(--s1);
+  gap: var(--space-1);
 }
 
 .cs-img-grid-2 { grid-template-columns: repeat(2, 1fr); }
@@ -365,7 +365,7 @@
    IMAGE LIGHTBOX (the viewer itself: viewer.css)
 ============================================ */
 
-/* 750px = --bp-mobile */
+/* 750px = --breakpoint-mobile */
 @media (min-width: 750px) {
   .cs-img img { cursor: zoom-in; }
 }
@@ -376,7 +376,7 @@
 
 .cs-cards {
   display: grid;
-  gap: var(--s2);
+  gap: var(--space-3);
 }
 
 .cs-cards-2 {

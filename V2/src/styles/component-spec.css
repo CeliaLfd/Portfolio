@@ -16,7 +16,7 @@
   display: grid;
   grid-template-columns: max-content max-content;
   justify-content: center;
-  column-gap: var(--s4);
+  column-gap: var(--space-5);
 }
 
 .component-spec-tags {
@@ -109,7 +109,7 @@
 @media (max-width: 599px) {
   .component-spec {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--s3);
+    row-gap: var(--space-4);
     justify-items: center;
   }
 

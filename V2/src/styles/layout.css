@@ -8,7 +8,7 @@
 }
 
 .container-lg {
-  max-width: var(--container-lg);
+  max-width: var(--container-large);
 }
 
 .page {

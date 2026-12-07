@@ -12,9 +12,9 @@
 .postcard {
   display: grid;
   grid-template-areas: "franking" "message" "address";
-  gap: var(--s4);
-  margin-top: var(--s4);
-  padding: var(--s4) var(--s3);
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  padding: var(--space-5) var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--card);
@@ -28,14 +28,14 @@
     grid-template-areas:
       "message franking"
       "message address";
-    gap: 0 var(--s5);
-    padding: var(--s5);
+    gap: 0 var(--space-6);
+    padding: var(--space-6);
   }
 
   /* The line down the middle of a postcard back */
   .postcard-franking,
   .postcard-address {
-    padding-left: var(--s5);
+    padding-left: var(--space-6);
     border-left: 1px solid var(--border);
   }
 }
@@ -47,9 +47,9 @@
 
 .postcard-signature {
   width: fit-content;
-  margin-top: var(--s3);
+  margin-top: var(--space-4);
   font-family: var(--hand);
-  font-size: var(--fs-40);
+  font-size: var(--font-size-40);
   font-weight: 500;
   line-height: 1;
   color: var(--accent);
@@ -68,7 +68,7 @@
 }
 
 @media (min-width: 750px) {
-  .postcard-address { padding-top: var(--s3); }
+  .postcard-address { padding-top: var(--space-4); }
 }
 
 /* ---------- 2. Stamp ---------- */
@@ -102,7 +102,7 @@
   display: block;
   padding-top: 3px;
   font-family: var(--mono);
-  font-size: var(--fs-10);
+  font-size: var(--font-size-10);
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.1em;
@@ -112,7 +112,7 @@
 
 .postcard-stamp-scene .is-sky { fill: var(--surface); }
 .postcard-stamp-scene .is-film { fill: var(--ink); }
-.postcard-stamp-scene .is-frame { fill: var(--bg); }
+.postcard-stamp-scene .is-frame { fill: var(--background); }
 .postcard-stamp-scene .is-sun { fill: var(--accent); }
 .postcard-stamp-scene .is-holes { fill: none; stroke: var(--accent-film); stroke-width: 2; stroke-dasharray: 3 3; }
 
@@ -133,7 +133,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--s0);
+  gap: var(--space-0);
   width: 104px;
   height: 104px;
   white-space: nowrap;
@@ -148,7 +148,7 @@
 }
 
 .postcard-postmark-place {
-  font-size: var(--fs-10);
+  font-size: var(--font-size-10);
   font-weight: 500;
   letter-spacing: 0.06em;
 }
@@ -189,8 +189,8 @@
 
 .postcard-lines a {
   display: block;
-  padding: var(--s2) 0 var(--s0);
-  font-size: var(--fs-20);
+  padding: var(--space-3) 0 var(--space-0);
+  font-size: var(--font-size-20);
   font-weight: 500;
 }
 

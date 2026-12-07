@@ -27,10 +27,7 @@
   --color-action-on-inverse: #FAFAFA;
   --color-text-on-action: #18181B;
 
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
+  /* Spacing: the global scale (--space-0 → --space-3: 4, 8, 12, 16) */
 
   --size-panel: 300px;
   --size-icon: 18px;
@@ -50,12 +47,12 @@
   --radius-item: 8px;
   --radius-full: 999px;
   --radius-surface-closed: 22.5px; /* half the bar: a pill around pills */
-  --radius-surface-open: calc(var(--radius-item) + var(--space-3)); /* 20, around close and Send */
-  --radius-control: calc(var(--radius-item) + var(--space-1)); /* 12, around Copy */
+  --radius-surface-open: calc(var(--radius-item) + var(--space-2)); /* 20, around close and Send */
+  --radius-control: calc(var(--radius-item) + var(--space-0)); /* 12, around Copy */
 
-  --font-size-xs: 12px;
-  --font-size-sm: 13px;
-  --font-size-md: 14px;
+  --font-size-extra-small: 12px;
+  --font-size-small: 13px;
+  --font-size-medium: 14px;
 
   --duration-fast: 150ms;
   --duration-morph: 420ms;
@@ -71,7 +68,7 @@
   position: absolute;
   inset: 0;
   font-family: var(--sans);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-medium);
   line-height: 1.5;
 }
 
@@ -143,7 +140,7 @@
   display: flex;
   gap: 2px;
   width: max-content;
-  padding: var(--space-1);
+  padding: var(--space-0);
 }
 
 /* Optical padding: the icon has air inside its box, so the icon side gets
@@ -151,12 +148,12 @@
 .photo-actions-action {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3) var(--space-2) calc(var(--space-3) - 2px);
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2) var(--space-1) calc(var(--space-2) - 2px);
   border: 0;
   border-radius: var(--radius-full);
   background: none;
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-medium);
   font-weight: 500;
   cursor: pointer;
   transition: background-color var(--duration-fast) ease-out, scale var(--duration-fast) ease-out;
@@ -171,9 +168,9 @@
    as from the right, Send as far from the bottom as from the right */
 .photo-actions-panel {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-2);
   width: var(--size-panel);
-  padding: var(--space-3);
+  padding: var(--space-2);
 }
 
 .photo-actions-panel:focus { outline: none; }
@@ -188,7 +185,7 @@
 
 .photo-actions-photo {
   margin: 0 auto 0 var(--inset-text);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-medium);
   font-weight: 600;
   line-height: 1.25;
 }
@@ -200,7 +197,7 @@
 .photo-actions-tabs {
   display: flex;
   gap: 2px;
-  margin-right: var(--space-2);
+  margin-right: var(--space-1);
   padding: var(--inset-segment);
   border-radius: var(--radius-item);
   background: var(--color-surface-inverse-field);
@@ -250,8 +247,8 @@
 .photo-actions-link {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-1) var(--space-1) var(--inset-text);
+  gap: var(--space-1);
+  padding: var(--space-0) var(--space-0) var(--space-0) var(--inset-text);
   border-radius: var(--radius-control);
   background: var(--color-surface-inverse-field);
 }
@@ -260,7 +257,7 @@
   flex: 1;
   overflow: hidden;
   font-family: var(--mono);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-extra-small);
   color: var(--color-text-on-inverse-muted);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -271,12 +268,12 @@
 .photo-actions-send {
   display: inline-grid;
   place-items: center;
-  padding: 6px var(--space-3);
+  padding: 6px var(--space-2);
   border: 0;
   border-radius: var(--radius-item);
   background: var(--color-action-on-inverse);
   color: var(--color-text-on-action);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-small);
   font-weight: 600;
   line-height: 20px; /* whole pixels: 32 px tall, no half-pixel blur */
   cursor: pointer;
@@ -288,7 +285,7 @@
   grid-area: 1 / 1;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-0);
   transition: opacity var(--duration-fast) ease-out, translate 200ms var(--ease-out);
 }
 
@@ -315,13 +312,13 @@
 .photo-actions-item {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   width: 100%;
-  padding: var(--space-2) var(--inset-text);
+  padding: var(--space-1) var(--inset-text);
   border: 0;
   border-radius: var(--radius-item);
   background: none;
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-medium);
   text-align: left;
   cursor: pointer;
   transition: background-color 120ms ease-out;
@@ -365,11 +362,11 @@
 
 .photo-actions-textarea {
   width: 100%;
-  padding: var(--space-2) calc(var(--inset-text) - 1px); /* - the border: text on the text line */
+  padding: var(--space-1) calc(var(--inset-text) - 1px); /* - the border: text on the text line */
   border: 1px solid var(--color-border-inverse);
   border-radius: var(--radius-control);
   background: var(--color-surface-inverse-field);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-medium);
   resize: none;
   transition: border-color var(--duration-fast) ease-out;
 }
@@ -380,7 +377,7 @@
 /* Last line of the panel: text, so it sits on the text line at the bottom too */
 .photo-actions-note {
   margin: 0 var(--inset-text) var(--inset-text);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-extra-small);
   color: var(--color-text-on-inverse-muted);
 }
 
@@ -412,9 +409,9 @@
 .photo-actions-sent {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   margin: 0;
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-medium);
   font-weight: 500;
 }
 

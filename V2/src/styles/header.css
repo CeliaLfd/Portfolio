@@ -18,9 +18,9 @@
     "nav nav";
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: var(--s1) var(--s3);
-  padding: var(--s1) var(--layout-gutter);
-  background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-1) var(--layout-gutter);
+  background-color: color-mix(in srgb, var(--background) 90%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -29,7 +29,7 @@
   .site-header {
     grid-template-areas: "logo nav tools";
     grid-template-columns: 1fr auto 1fr;
-    min-height: var(--header-h);
+    min-height: var(--header-height);
   }
 }
 
@@ -38,10 +38,10 @@
 .site-logo {
   grid-area: logo;
   justify-self: start;
-  padding: var(--s1) var(--s1) var(--s1) 0;
+  padding: var(--space-1) var(--space-1) var(--space-1) 0;
   font-family: var(--serif);
-  font-size: var(--fs-24);
-  letter-spacing: var(--ls-serif);
+  font-size: var(--font-size-24);
+  letter-spacing: var(--letter-spacing-serif);
   color: var(--ink);
 }
 
@@ -65,8 +65,8 @@
 
 .site-logo-crop i {
   position: absolute;
-  width: var(--s1);
-  height: var(--s1);
+  width: var(--space-1);
+  height: var(--space-1);
   border: 0 solid var(--accent);
 }
 
@@ -94,11 +94,11 @@
 /* Corner handles, centered on the frame line */
 .site-logo-select i {
   /* centered on the 1.5px frame line: -(size + line) / 2 */
-  --handle-offset: calc((var(--s1) + 1.5px) / -2);
+  --handle-offset: calc((var(--space-1) + 1.5px) / -2);
   position: absolute;
-  width: var(--s1);
-  height: var(--s1);
-  background: var(--bg);
+  width: var(--space-1);
+  height: var(--space-1);
+  background: var(--background);
   border: 1.5px solid var(--accent);
 }
 
@@ -111,13 +111,13 @@
 .site-logo-tag {
   position: absolute;
   left: calc(50% - var(--frame) / 2);
-  top: calc(50% + var(--frame) / 2 + var(--s1));
-  padding: 0 var(--s0);
+  top: calc(50% + var(--frame) / 2 + var(--space-1));
+  padding: 0 var(--space-0);
   border-radius: 3px;
   background: var(--accent);
   color: var(--on-accent);
   font-family: var(--mono);
-  font-size: var(--fs-10);
+  font-size: var(--font-size-10);
   line-height: 1.5;
   letter-spacing: 0;
   white-space: nowrap;
@@ -152,24 +152,24 @@
 /* ---------- 3. Nav: active bar + travelling drop (header.js) ---------- */
 
 .site-nav {
-  --bar-h: 1.5px;        /* active bar thickness */
-  --bar-y: var(--s0);    /* bar distance from the bottom of the link */
-  --dot: var(--s0);      /* drop diameter */
+  --bar-height: 1.5px;        /* active bar thickness */
+  --bar-y: var(--space-0);    /* bar distance from the bottom of the link */
+  --dot: var(--space-0);      /* drop diameter */
   grid-area: nav;
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--s2);
+  gap: var(--space-3);
 }
 
 @media (min-width: 750px) {
-  .site-nav { gap: var(--s3); }
+  .site-nav { gap: var(--space-4); }
 }
 
 .site-nav a {
   position: relative;
-  padding: var(--s1) 0;
-  font-size: var(--fs-14);
+  padding: var(--space-1) 0;
+  font-size: var(--font-size-14);
   font-weight: 500;
   color: var(--muted);
   transition: color var(--duration) ease;
@@ -186,14 +186,14 @@
   left: 0;
   right: 0;
   bottom: var(--bar-y);
-  height: var(--bar-h);
+  height: var(--bar-height);
   border-radius: 1px;
   background: currentColor;
 }
 
 /* The drop (header.js): pulls away from the bar like water, travels to the
    hovered or focused link, and merges back when the pointer leaves the nav.
-   --t goes from 0 (still water) to 1 (free drop, in accent). */
+   --progress goes from 0 (still water) to 1 (free drop, in accent). */
 .site-nav-drop {
   --water: var(--ink);
   position: absolute;
@@ -210,7 +210,7 @@
 .site-nav-drop-water { fill: var(--water); }
 
 .site-nav-drop-dot {
-  fill: color-mix(in oklab, var(--accent) calc(var(--t, 0) * 100%), var(--water));
+  fill: color-mix(in oklab, var(--accent) calc(var(--progress, 0) * 100%), var(--water));
 }
 
 /* ---------- 4. Tools ---------- */
@@ -220,24 +220,24 @@
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: var(--s2);
+  gap: var(--space-3);
 }
 
 .frame-counter {
   display: none;
   align-items: center;
-  gap: var(--s0);
-  padding: var(--s0) var(--s1);
+  gap: var(--space-0);
+  padding: var(--space-0) var(--space-1);
   border: 1px solid var(--ink);
   border-radius: 2px;
   font-family: var(--mono);
-  font-size: var(--fs-12);
+  font-size: var(--font-size-12);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .frame-counter-value {
-  --odo-duration: 0.4s; /* odometer.css */
+  --odometer-duration: 0.4s; /* odometer.css */
   color: var(--accent-darker);
 }
 
@@ -256,11 +256,11 @@
 }
 
 .lang-toggle button {
-  padding: var(--s1);
+  padding: var(--space-1);
   border: none;
   background: none;
   cursor: pointer;
-  font-size: var(--fs-12);
+  font-size: var(--font-size-12);
   font-weight: 500;
   letter-spacing: 0.05em;
   color: var(--muted);
@@ -274,7 +274,7 @@ body.lang-en .lang-toggle button[data-lang="en"],
 body.lang-fr .lang-toggle button[data-lang="fr"] { color: var(--ink); font-weight: 600; }
 
 .lang-sep {
-  font-size: var(--fs-12);
+  font-size: var(--font-size-12);
   color: var(--border);
   user-select: none;
 }

@@ -2,7 +2,7 @@
    DEVELOP PRINTS — used by the home print table (print-table.js)
    - createDevelop: a set of blank prints; shoot() develops the next one
      (class is-out), renderCount() writes how many are left
-   - makeDraggable: a print follows the pointer; offset kept in --dx / --dy
+   - makeDraggable: a print follows the pointer; offset kept in --offset-x / --offset-y
 ============================================ */
 
 export function createDevelop({ prints, count, onLast }) {
@@ -40,16 +40,16 @@ export function makeDraggable(el, toFront, canDrag = () => true) {
   el.addEventListener('pointerdown', (e) => {
     if (!canDrag()) return;
     el.setPointerCapture(e.pointerId);
-    const dx = parseFloat(el.style.getPropertyValue('--dx')) || 0;
-    const dy = parseFloat(el.style.getPropertyValue('--dy')) || 0;
+    const dx = parseFloat(el.style.getPropertyValue('--offset-x')) || 0;
+    const dy = parseFloat(el.style.getPropertyValue('--offset-y')) || 0;
     start = { x: e.clientX - dx, y: e.clientY - dy };
     toFront(el);
   });
 
   el.addEventListener('pointermove', (e) => {
     if (!start) return;
-    el.style.setProperty('--dx', `${e.clientX - start.x}px`);
-    el.style.setProperty('--dy', `${e.clientY - start.y}px`);
+    el.style.setProperty('--offset-x', `${e.clientX - start.x}px`);
+    el.style.setProperty('--offset-y', `${e.clientY - start.y}px`);
   });
 
   const end = () => (start = null);

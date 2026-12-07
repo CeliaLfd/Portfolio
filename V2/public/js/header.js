@@ -69,9 +69,9 @@ function initNavDrop() {
   svg.append(neck, swell, drop);
   nav.append(svg);
 
-  /* Sizes come from header.css (--bar-h, --dot) */
+  /* Sizes come from header.css (--bar-height, --dot) */
   const css = getComputedStyle(nav);
-  const BAR = parseFloat(css.getPropertyValue('--bar-h')) / 2; // bar half thickness
+  const BAR = parseFloat(css.getPropertyValue('--bar-height')) / 2; // bar half thickness
   const R = parseFloat(css.getPropertyValue('--dot')) / 2; // drop radius
   const SWELL = BAR * 2.4; // the surface rises as the drop pulls away
   const SNAP = SWELL + R * 2.5; // the neck breaks past this distance
@@ -111,7 +111,7 @@ function initNavDrop() {
     swell.setAttribute('r', path || s.r1 > BAR + 0.05 ? Math.max(s.r1, BAR) : 0);
 
     // Water colored while it touches the bar, accent once free
-    svg.style.setProperty('--t', clamp((out - SNAP + 1) / 6, 0, 1).toFixed(3));
+    svg.style.setProperty('--progress', clamp((out - SNAP + 1) / 6, 0, 1).toFixed(3));
   };
 
   /* ---------- Tweens ---------- */

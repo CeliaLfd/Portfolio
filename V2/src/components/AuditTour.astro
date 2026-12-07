@@ -44,7 +44,7 @@ const themes: Record<Theme, { en: string; fr: string }> = {
 };
 
 const spotVars = ([l, t, w, h]: Note["spot"]) =>
-  `--spot-l:${l}%;--spot-t:${t}%;--spot-w:${w}%;--spot-h:${h}%`;
+  `--spot-left:${l}%;--spot-top:${t}%;--spot-width:${w}%;--spot-height:${h}%`;
 ---
 
 <div class="cs-ds-tour" data-tour data-component="AuditTour">
@@ -142,7 +142,7 @@ const spotVars = ([l, t, w, h]: Note["spot"]) =>
             </div>
           </div>
 
-          <div class="flex flex-col gap-2">
+          <div class="flex flex-col gap-3">
             <div class="flex flex-row gap-0 items-baseline justify-between">
               <h4 class="cs-ds-tour-title">
                 <span class="en">{screen.titleEn}</span>
@@ -166,7 +166,7 @@ const spotVars = ([l, t, w, h]: Note["spot"]) =>
                       {k + 1}
                     </span>
                     <div class="flex flex-col gap-1">
-                      <div class="flex flex-row items-baseline justify-between gap-2">
+                      <div class="flex flex-row items-baseline justify-between gap-3">
                         <p class="cs-ds-tour-note-title">
                           <span class="en">{note.titleEn}</span>
                           <span class="fr">{note.titleFr}</span>

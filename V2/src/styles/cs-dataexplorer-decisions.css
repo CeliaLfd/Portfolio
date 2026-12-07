@@ -5,7 +5,7 @@
 ============================================ */
 
 .cs-de-decision {
-  row-gap: var(--s3);
+  row-gap: var(--space-4);
 }
 
 
@@ -14,15 +14,15 @@
   display: flex;
   flex-direction: column;
   width: fit-content;
-  gap: var(--s0);
+  gap: var(--space-0);
   margin: 0;
-  padding: var(--s1) var(--s2);
+  padding: var(--space-1) var(--space-3);
   background: var(--surface);
-  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) 0;
+  border-radius: var(--radius-large) var(--radius-large) var(--radius-large) 0;
 }
 
 .cs-de-answers-label {
-  font-size: var(--fs-14);
+  font-size: var(--font-size-14);
   color: var(--muted);
 }
 
@@ -33,8 +33,8 @@
 
 .cs-de-answers-text {
   font-family: var(--serif);
-  letter-spacing: var(--ls-serif);
-  font-size: var(--fs-16);
+  letter-spacing: var(--letter-spacing-serif);
+  font-size: var(--font-size-16);
   line-height: 1.35;
 }
 
@@ -45,9 +45,9 @@
 /* Status tags quoted in decision 01, like the product UI */
 .cs-de-tag {
   display: inline-block;
-  padding: 0 var(--s1);
+  padding: 0 var(--space-1);
   border-radius: var(--radius-pill);
-  font-size: var(--fs-16);
+  font-size: var(--font-size-16);
   line-height: 1.5;
   vertical-align: 0.05em;
 }
@@ -66,8 +66,8 @@
 
 .cs-de-levels {
   display: grid;
-  gap: var(--s2);
-  margin: var(--s4) 0 0;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -75,33 +75,33 @@
 @media (min-width: 900px) {
   .cs-de-levels {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s3);
+    gap: var(--space-4);
   }
 }
 
 .cs-de-level {
   display: flex;
   flex-direction: column;
-  gap: var(--s1);
-  padding: var(--s3);
+  gap: var(--space-1);
+  padding: var(--space-4);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-large);
 }
 
 .cs-de-level-title {
   margin: 0;
-  font-size: var(--fs-18);
+  font-size: var(--font-size-18);
   font-weight: 500;
   line-height: 1.25;
 }
 
 .cs-de-level-quote {
-  margin: var(--s0) 0 var(--s1);
-  padding-left: var(--s2);
+  margin: var(--space-0) 0 var(--space-1);
+  padding-left: var(--space-3);
   border-left: 2px solid var(--accent);
   font-family: var(--serif);
-  letter-spacing: var(--ls-serif);
-  font-size: var(--fs-16);
+  letter-spacing: var(--letter-spacing-serif);
+  font-size: var(--font-size-16);
   line-height: 1.4;
   color: var(--muted);
 }
@@ -111,18 +111,18 @@
 
 .cs-de-next {
   display: grid;
-  gap: var(--s4);
+  gap: var(--space-5);
   align-items: center;
-  padding: var(--s3);
+  padding: var(--space-4);
   background: var(--surface);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-large);
 }
 
 @media (min-width: 900px) {
   .cs-de-next {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: var(--s5);
-    padding: var(--s4);
+    gap: var(--space-6);
+    padding: var(--space-5);
   }
 }
 
@@ -130,18 +130,18 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--s2);
+  gap: var(--space-3);
 }
 
 
 .cs-de-next-pill {
   display: inline-flex;
   align-items: center;
-  gap: var(--s1);
-  padding: var(--s0) var(--s2);
+  gap: var(--space-1);
+  padding: var(--space-0) var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  font-size: var(--fs-14);
+  font-size: var(--font-size-14);
   color: var(--muted);
 }
 

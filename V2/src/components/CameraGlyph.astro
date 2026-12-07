@@ -39,7 +39,7 @@ const bladeLines = (r: number, phi: number) => {
 
 const blades = bladeLines(APERTURE.open, 0);
 
-// Flash rays: short strokes around the flash window, pushed outward by --dx/--dy
+// Flash rays: short strokes around the flash window, pushed outward by --offset-x/--offset-y
 const rays = [-205, -180, -150, -120, -90, -60, -30].map((deg) => {
   const a = (deg * Math.PI) / 180;
   return {
@@ -73,7 +73,7 @@ const rays = [-205, -180, -150, -120, -90, -60, -30].map((deg) => {
         y1={r.y1}
         x2={r.x2}
         y2={r.y2}
-        style={`--dx:${r.dx}px;--dy:${r.dy}px`}
+        style={`--offset-x:${r.dx}px;--offset-y:${r.dy}px`}
       />
     ))
   }

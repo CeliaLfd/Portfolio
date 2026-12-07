@@ -5,10 +5,10 @@
 ============================================ */
 
 :root {
-  --bg:            hsl(34 47% 97%);
+  --background:            hsl(34 47% 97%);
   --surface:       hsl(34 21% 94%);
   --border:        hsl(0 0% 87.8%);
-  --card:          var(--bg);
+  --card:          var(--background);
   --ink:           hsl(53 100% 6.7%);
   --muted:         hsl(20 4.1% 42%);
   --accent:        hsl(13 100% 56%);
@@ -22,8 +22,8 @@
   /* Aliases kept for existing components */
   --selected: var(--accent);
   --black: var(--ink);
-  --bg-image: var(--surface);
-  --bg-card: var(--card);
+  --background-image: var(--surface);
+  --background-card: var(--card);
 }
 
 :root {
@@ -38,58 +38,59 @@
   --hand:    'Caveat', 'Bradley Hand', cursive;
 
   /* Letter spacing shared by every text set in --serif */
-  --ls-serif: -0.03em;
+  --letter-spacing-serif: -0.03em;
 
   /* Breakpoints — read by JS (main.js).
      var() is not allowed in @media: keep CSS media queries in sync by hand. */
-  --bp-mobile: 750px;
+  --breakpoint-mobile: 750px;
 
   /* Spacing */
-  --s0:  4px;
-  --s1:  8px;
-  --s2:  16px;
-  --s3:  24px;
-  --s4:  40px;
-  --s5:  56px;
-  --s6:  80px;
-  --s7:  112px;
-  --s8:  120px;
-  --s9:  168px;
-  --s10:  180px;
+  --space-0:  4px;
+  --space-1:  8px;
+  --space-2:  12px;
+  --space-3:  16px;
+  --space-4:  24px;
+  --space-5:  40px;
+  --space-6:  56px;
+  --space-7:  80px;
+  --space-8:  112px;
+  --space-9:  120px;
+  --space-10:  168px;
+  --space-11:  180px;
 
   /* Radius */
   --radius: 8px;
-  --radius-lg: 16px;
+  --radius-large: 16px;
   --radius-pill: 100px;
 
   /* Font size */
-  --fs-10: 0.625rem;
-  --fs-12: 0.75rem;
-  --fs-14: 0.875rem;
-  --fs-16: 1rem;
-  --fs-18: 1.125rem;
-  --fs-20: 1.25rem;
-  --fs-22: 1.375rem;
-  --fs-24: 1.5rem;
-  --fs-32: 2rem;
+  --font-size-10: 0.625rem;
+  --font-size-12: 0.75rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-22: 1.375rem;
+  --font-size-24: 1.5rem;
+  --font-size-32: 2rem;
   /* Display sizes: max (or min) bounds of the fluid clamp() titles */
-  --fs-40: 2.5rem;
-  --fs-48: 3rem;
-  --fs-64: 4rem;
-  --fs-96: 6rem;
-  --fs-128: 8rem;
+  --font-size-40: 2.5rem;
+  --font-size-48: 3rem;
+  --font-size-64: 4rem;
+  --font-size-96: 6rem;
+  --font-size-128: 8rem;
 
   /* Layout */
   --container:  1550px;
   --content: 1400px;
-  --container-lg:  1480px;
-  --layout-gutter: var(--s2);
-  --layout-spacing-top: var(--s7);
-  --header-h:   64px;
+  --container-large:  1480px;
+  --layout-gutter: var(--space-3);
+  --layout-spacing-top: var(--space-8);
+  --header-height:   64px;
 
   @media (min-width: 750px) {
-    --layout-gutter: var(--s3);
-    --layout-spacing-top: var(--s9);
+    --layout-gutter: var(--space-4);
+    --layout-spacing-top: var(--space-10);
   }
 }
 
@@ -103,15 +104,15 @@
 
 html {
   font-size: 16px;
-  scroll-padding-top: calc(var(--header-h) + var(--s3));
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
   margin:0;
 }
 
 body {
-  background: var(--bg);
+  background: var(--background);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: var(--fs-18);
+  font-size: var(--font-size-18);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   margin:0;

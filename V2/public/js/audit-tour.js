@@ -22,10 +22,10 @@ export function initAuditTour() {
       if (!shot || !note) return;
 
       const [l, t, w, h] = note.dataset.spot.split(' ');
-      shot.style.setProperty('--spot-l', `${l}%`);
-      shot.style.setProperty('--spot-t', `${t}%`);
-      shot.style.setProperty('--spot-w', `${w}%`);
-      shot.style.setProperty('--spot-h', `${h}%`);
+      shot.style.setProperty('--spot-left', `${l}%`);
+      shot.style.setProperty('--spot-top', `${t}%`);
+      shot.style.setProperty('--spot-width', `${w}%`);
+      shot.style.setProperty('--spot-height', `${h}%`);
       shot.dataset.active = k;
 
       notes.forEach((n, j) => {

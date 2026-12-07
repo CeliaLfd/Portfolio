@@ -2,7 +2,7 @@
    PRINT TABLE (src/components/PrintTable.astro, public/js/print-table.js)
    1. Layout: camera (develop mode) + table
    2. Table: a centered row with the same space above and below the prints
-   3. Prints: --rot tilt, --lift offset (symmetric), --dx / --dy drag.
+   3. Prints: --rotation tilt, --lift offset (symmetric), --offset-x / --offset-y drag.
    4. Develop: blank papers until a shot develops them
 ============================================ */
 
@@ -11,7 +11,7 @@
 .print-table {
   --develop-duration: 300ms; /* paper turning white + blur clearing */
   display: grid;
-  gap: var(--s3);
+  gap: var(--space-4);
 }
 
 @media (min-width: 750px) {
@@ -25,7 +25,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--s1);
+  gap: var(--space-1);
 }
 
 .print-table-trigger {
@@ -37,9 +37,9 @@
 .print-table-hint {
   display: flex;
   align-items: flex-start;
-  gap: var(--s0);
+  gap: var(--space-0);
   margin-left: 40px;
-  margin-bottom: calc(-1 * var(--s0));
+  margin-bottom: calc(-1 * var(--space-0));
   color: var(--accent);
   pointer-events: none;
 }
@@ -48,7 +48,7 @@
   flex: none;
   width: 44px;
   height: 48px;
-  margin-top: var(--s0);
+  margin-top: var(--space-0);
   fill: none;
   stroke: currentColor;
   stroke-width: 2.4;
@@ -59,7 +59,7 @@
 .print-table-hint-text {
   max-width: 6.5em;
   font-family: var(--hand);
-  font-size: var(--fs-24);
+  font-size: var(--font-size-24);
   font-weight: 500;
   line-height: 1;
   rotate: -4deg;
@@ -94,7 +94,7 @@
 .print-table-count {
   min-height: 1lh;
   font-family: var(--mono);
-  font-size: var(--fs-12);
+  font-size: var(--font-size-12);
   color: var(--muted);
 }
 
@@ -105,9 +105,9 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: var(--s2) 0;
+  gap: var(--space-3) 0;
   margin: 0;
-  padding: var(--s4) var(--s3);
+  padding: var(--space-5) var(--space-4);
   list-style: none;
   border-radius: var(--radius);
   background: var(--surface);
@@ -124,7 +124,7 @@
   padding: 1.1% 1.1% 5%;
   background: #fff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 14px 30px rgb(0 0 0 / 0.2);
-  transform: translate(var(--dx, 0px), calc(var(--dy, 0px) + var(--lift, 0px))) rotate(var(--rot, 0deg));
+  transform: translate(var(--offset-x, 0px), calc(var(--offset-y, 0px) + var(--lift, 0px))) rotate(var(--rotation, 0deg));
   cursor: grab;
   touch-action: none; /* dragging a print doesn't scroll the page */
   user-select: none;

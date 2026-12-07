@@ -8,9 +8,9 @@
   position: relative;
   /* Same margin above the title and below the scrubber: the perforations
      sit in it, the content keeps its distance from both edges */
-  padding: var(--s6) 0;
+  padding: var(--space-7) 0;
   background: var(--ink);
-  color: var(--bg);
+  color: var(--background);
 }
 
 /* Perforations: holes show the page color */
@@ -21,26 +21,26 @@
   left: 0;
   right: 0;
   height: 12px;
-  background: var(--bg);
+  background: var(--background);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12'%3E%3Crect x='5' y='2' width='12' height='8' rx='2'/%3E%3C/svg%3E") repeat-x;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12'%3E%3Crect x='5' y='2' width='12' height='8' rx='2'/%3E%3C/svg%3E") repeat-x;
 }
 
-.film-strip::before { top: var(--s1); }
-.film-strip::after { bottom: var(--s1); }
+.film-strip::before { top: var(--space-1); }
+.film-strip::after { bottom: var(--space-1); }
 
 .film-strip .section-head-number { color: var(--accent-film); }
 .film-strip .section-head-count { color: var(--border); }
 
 /* The title stays closer to its frames than to the edge */
-.film-strip .section-head { margin-bottom: var(--s3); }
+.film-strip .section-head { margin-bottom: var(--space-4); }
 
 .film-strip-track {
   display: flex;
-  gap: var(--s3);
+  gap: var(--space-4);
   margin: 0;
   /* Below: the scrubber belongs to the strip, not to the last caption */
-  padding: var(--s1) var(--layout-gutter) var(--s4);
+  padding: var(--space-1) var(--layout-gutter) var(--space-5);
   list-style: none;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -52,14 +52,14 @@
 /* Frames further apart than a photo and its caption (mobile keeps a peek
    of the next frame) */
 @media (min-width: 750px) {
-  .film-strip-track { gap: var(--s4); }
+  .film-strip-track { gap: var(--space-5); }
 }
 
 .film-strip-track::-webkit-scrollbar { display: none; }
 
 .film-strip-track:focus-visible {
   outline: 2px solid var(--accent-film);
-  outline-offset: calc(var(--s0) * -1);
+  outline-offset: calc(var(--space-0) * -1);
 }
 
 .film-strip-track.is-dragging {
@@ -77,18 +77,18 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: var(--s0);
+  gap: var(--space-0);
 }
 
 .film-strip-scrubber i {
   width: 1px;
-  height: var(--s1);
+  height: var(--space-1);
   background: var(--muted);
 }
 
 .film-strip-scrubber i.is-current {
   width: 2px;
-  height: var(--s2);
+  height: var(--space-3);
   background: var(--accent-film);
 }
 

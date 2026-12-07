@@ -8,7 +8,7 @@
 .card {
   border: 1px solid transparent;
   border-radius: var(--radius);
-  padding: var(--s3);
+  padding: var(--space-4);
 }
 
 .card.filled {
@@ -16,24 +16,24 @@
 }
 
 .card.hollow {
-  background: var(--bg-card);
+  background: var(--background-card);
   border-color: var(--border);
 }
 
 .card.accent {
-  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  background: color-mix(in srgb, var(--accent) 7%, var(--background));
 }
 
 .card-heading-legend {
   color: var(--muted);
   font-style: italic;
-  margin-left: var(--s1);
+  margin-left: var(--space-1);
 }
 
 .card-section + .card-section {
-  border-top: 1px solid var(--bg);
-  margin-top: var(--s2);
-  padding-top: var(--s2);
+  border-top: 1px solid var(--background);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
 }
 
 .card.hollow .card-section + .card-section {
@@ -41,5 +41,5 @@
 }
 
 .card-section > .heading-label {
-  margin-top: var(--s0);
+  margin-top: var(--space-0);
 }

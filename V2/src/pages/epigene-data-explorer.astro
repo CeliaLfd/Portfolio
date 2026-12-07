@@ -163,7 +163,7 @@ const steps: {
           <span class="fr">Contexte</span>
         </h2>
         <div class="cs-subsections">
-          <div class="flex flex-col gap-y-2">
+          <div class="flex flex-col gap-y-3">
             <p class="cs-section-heading-legend">
               <span class="en">
                 Epigene Labs had over <span class="text-accent"
@@ -307,7 +307,7 @@ const steps: {
             <ol class="cs-de-timeline-cards">
               {
                 steps.map((s, i) => (
-                  <li class="cs-de-timeline-card" style={`--i:${i}`}>
+                  <li class="cs-de-timeline-card" style={`--index:${i}`}>
                     <div class="cs-de-timeline-card-top">
                       <span class="cs-de-timeline-icon" aria-hidden="true">
                         <Icon name={s.icon} />
@@ -364,8 +364,8 @@ const steps: {
               </p>
             </div>
           </div>
-          <div class="flex flex-col gap-4">
-            <div class="flex flex-col gap-2">
+          <div class="flex flex-col gap-5">
+            <div class="flex flex-col gap-3">
               <h3 class="cs-subsection-subheading text-align-center">
                 <span class="en">The need for a redesign</span>
                 <span class="fr">la nécessité d'une refonte</span>
@@ -474,8 +474,8 @@ const steps: {
               </div>
             </div>
           </div>
-          <div class="flex flex-col gap-4">
-            <div class="flex flex-col gap-2">
+          <div class="flex flex-col gap-5">
+            <div class="flex flex-col gap-3">
               <h3 class="cs-subsection-subheading text-align-center">
                 <span class="en">User interviews</span>
                 <span class="fr">Interviews utilisateurs</span>
@@ -742,7 +742,7 @@ const steps: {
               <li
                 class="cs-de-note"
                 data-color="orange"
-                style="--r:-1.2deg;--i:0"
+                style="--rotation:-1.2deg;--index:0"
               >
                 <p class="heading-label">
                   <span class="en">Question 1</span>
@@ -768,7 +768,7 @@ const steps: {
                   >
                 </p>
               </li>
-              <li class="cs-de-note" data-color="blue" style="--r:0.8deg;--i:1">
+              <li class="cs-de-note" data-color="blue" style="--rotation:0.8deg;--index:1">
                 <p class="heading-label">
                   <span class="en">Question 2</span>
                   <span class="fr">Question 2</span>
@@ -796,7 +796,7 @@ const steps: {
               <li
                 class="cs-de-note"
                 data-color="green"
-                style="--r:-0.6deg;--i:2"
+                style="--rotation:-0.6deg;--index:2"
               >
                 <p class="heading-label">
                   <span class="en">Then</span>

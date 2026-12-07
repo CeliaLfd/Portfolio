@@ -16,7 +16,7 @@
 
 .camera-trigger:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: var(--s0);
+  outline-offset: var(--space-0);
   border-radius: var(--radius);
 }
 
@@ -83,7 +83,7 @@
 
 @keyframes camera-ray {
   0% { opacity: 1; transform: translate(0, 0) scale(0.4); }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--offset-x), var(--offset-y)) scale(1); }
 }
 
 @keyframes camera-glow {
