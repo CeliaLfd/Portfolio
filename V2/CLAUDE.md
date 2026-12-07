@@ -1,12 +1,29 @@
 # V2: technical stack
 
-Same stack as V1. Standalone Astro project: run commands from `V2/`. Not versioned or deployed yet.
+Same stack as V1. Standalone Astro project: run commands from `V2/`. Not deployed yet.
 
 ## Palette and views
 
 - One palette, the V1's: the semantic tokens of `src/styles/global.css` (`--bg`, `--ink`, `--accent`…). Components only use these names. Light only.
 - Two reading views on `html[data-reading]`: `designer` (default) and `engineer`. Switch in the header (`ViewSwitch`), E to toggle, Esc to leave; kept for the visit (sessionStorage), set before the first paint by the inline script in `src/layouts/Layout.astro`.
 - Engineer view (`public/js/engineer.js`, `src/styles/engineer.css`, `EngineerView.astro`), colors of the V1 Inspect mode. Always on: the grid, the names of the outermost `data-component` (atoms listed in `ATOMS` excluded), the distances between the children of each section's `.container`. On mouse hover only: the inspector (size, font, color, background, padding, gap, radius, with their tokens). Never show contrast ratios or WCAG levels.
+
+## CSS naming
+
+Closed lists (lexicon, abbreviations, element words, variants, composition, utilities, text roles): `naming.json`. `npm run build` runs `scripts/check-naming.mjs` first; `npm run check:naming` lists every issue. Warning mode while the migration runs, then strict.
+
+- Name the content and its format, never the look nor the art direction. Test: if the art direction changed, would the name still be true?
+- One term per concept, from the lexicon: `case-study` (never project, frame, cs), `photo`, `screenshot`, `cover`. UI copy may use other words.
+- No abbreviations, in classes, tokens, data attributes and file names: `button`, `--space-1`, `visually-hidden`.
+- Single hyphens only: no `__`, no `--` in a class name.
+- Layers in `src/styles/`: `tokens.css`, `base.css`, `composition.css` (`stack`, `cluster`, `grid`, `split`), `utilities.css` (property and token: `gap-1`, `align-center`), `text.css` (text roles `text-*`), `components/` (blocks of one case study in `components/<case-study>/`), `pages/`.
+- A component has one name everywhere: `Name.astro`, `components/name.css`, `public/js/name.js`, `.name`, `data-component="Name"`.
+- Classes: `.name`, `.name-element` (one word), `.name-variant` (closed list, always next to `.name`). States: `is-*`, `has-*`.
+- No component name starts with another component name followed by a hyphen.
+- Element words: one per role (`title`, never heading; `tag`, never pill…). Illustration elements may name what they depict (`contact-card-stamp`).
+- A component styles only its own classes, never its own outer margin, width or position: its parent places it (composition and `gap-*`).
+- Typography: a text role in the markup (`class="need-card-title text-title-small"`); component CSS declares no font property, except the components listed in `ownTypography`.
+- JS finds elements through `data-*` attributes only (`data-carousel-list`, `data-reveal`), never through classes; it toggles only `is-*` and `has-*`.
 
 ## Component tokens
 

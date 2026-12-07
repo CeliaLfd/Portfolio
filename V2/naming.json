@@ -1,0 +1,91 @@
+{
+  "$comment": "Closed lists of the CSS naming rules (CLAUDE.md, CSS naming). Read by scripts/check-naming.mjs. mode: warn reports without failing the build, strict fails it.",
+  "mode": "warn",
+
+  "lexicon": {
+    "case-study": ["project", "projects", "frame", "frames", "film"],
+    "photo": ["frame", "frames", "print", "prints", "shot", "shots"],
+    "screenshot": ["shot", "shots", "screen", "screens", "img"],
+    "cover": ["hero", "thumbnail", "thumb"]
+  },
+
+  "abbreviations": {
+    "btn": "button",
+    "cs": "case-study",
+    "de": "data-explorer",
+    "ds": "design-system",
+    "ba": "before-after",
+    "eng": "engineer",
+    "odo": "odometer",
+    "img": "image",
+    "pic": "picture",
+    "xs": "extra-small",
+    "sm": "small",
+    "md": "medium",
+    "lg": "large",
+    "xl": "extra-large",
+    "col": "column",
+    "cols": "columns",
+    "num": "number",
+    "bg": "background",
+    "fs": "font-size",
+    "ls": "letter-spacing",
+    "bp": "breakpoint",
+    "sr": "visually-hidden",
+    "nav": "navigation",
+    "vt": "view-transition",
+    "af": "autofocus",
+    "cam": "camera",
+    "sep": "separator",
+    "msg": "message",
+    "desc": "description",
+    "w": "width",
+    "h": "height"
+  },
+
+  "elements": {
+    "title": ["heading", "head"],
+    "subtitle": ["subheading", "legend"],
+    "header": ["top"],
+    "footer": ["foot"],
+    "text": ["paragraph"],
+    "body": ["content", "main"],
+    "tag": ["pill", "badge", "chip"],
+    "caption": ["legend"],
+    "image": ["img", "picture", "pic"],
+    "button": ["trigger", "btn"],
+    "number": ["num"],
+    "icon": ["glyph"]
+  },
+
+  "variants": ["primary", "secondary", "quiet", "inverse", "small", "large", "compact", "wide"],
+
+  "statePrefixes": ["is-", "has-"],
+
+  "base": ["en", "fr"],
+
+  "composition": ["container", "page", "stack", "cluster", "grid", "split"],
+
+  "utilities": [
+    "gap-0", "gap-1", "gap-2", "gap-3", "gap-4", "gap-5", "gap-6", "gap-7", "gap-8", "gap-9", "gap-10",
+    "align-baseline", "align-center", "align-start",
+    "justify-between",
+    "text-align-center",
+    "visually-hidden"
+  ],
+
+  "textRoles": [
+    "text-display-large", "text-display",
+    "text-title-large", "text-title", "text-title-small",
+    "text-body", "text-body-small",
+    "text-label", "text-overline", "text-meta"
+  ],
+
+  "keptNames": ["camera-glyph"],
+
+  "ownTypography": ["photo-actions", "contact-card", "camera-glyph"],
+
+  "protected": ["double-exposure"],
+
+  "jsEntries": ["main", "lang"]
+}
