@@ -1,5 +1,5 @@
 /* ============================================
-   ODOMETER (src/styles/odometer.css)
+   ODOMETER (src/styles/components/odometer.css)
    createOdometer(el): el's content becomes a rolling counter.
    set(text) rolls each digit to its value in text; separators and signs
    (",", " ", "+") are shown as they are.
@@ -10,7 +10,7 @@
 
 export function createOdometer(el, { label } = {}) {
   const sr = document.createElement('span');
-  sr.className = 'sr-only';
+  sr.className = 'visually-hidden';
   if (label) sr.textContent = label;
   const odo = document.createElement('span');
   odo.className = 'odo';

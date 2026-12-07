@@ -1,0 +1,53 @@
+/* ============================================
+   COMPOSITION — layout of children, no look.
+   Closed list (naming.json "composition"): container, page, stack,
+   cluster, grid, split. Spacing between children: gap-* utilities.
+============================================ */
+
+/* Centred column with the side gutters of the layout */
+.container {
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--layout-gutter);
+  padding-right: var(--layout-gutter);
+}
+
+/* Main content of a page, below the fixed header */
+.page {
+  margin-top: var(--layout-spacing-top);
+}
+
+/* Children one below the other */
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Children side by side */
+.cluster {
+  display: flex;
+  flex-direction: row;
+}
+
+/* As many columns of at least 500px as fit */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr));
+  column-gap: var(--space-6);
+  row-gap: var(--space-3);
+}
+
+/* Two columns, 2/5 and 3/5, stacked on mobile */
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: var(--space-6);
+  row-gap: var(--space-3);
+}
+
+@media (min-width: 750px) {
+  .split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}

@@ -23,16 +23,11 @@
 /* Marking above a title, like the edge print of a film */
 .home-edge {
   margin-bottom: var(--space-5);
-  font-family: var(--mono);
-  font-size: var(--font-size-12);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--accent-darker);
 }
 
 .home-lead {
   margin-bottom: var(--space-5);
-  font-size: var(--font-size-20);
 }
 
 .text-link {
@@ -60,11 +55,6 @@
 
 .home-hero-title {
   max-width: 14ch;
-  font-family: var(--serif);
-  font-size: clamp(var(--font-size-40), 8.5vw, var(--font-size-128));
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: var(--letter-spacing-serif);
   margin-bottom: var(--space-6);
 }
 
@@ -72,14 +62,6 @@
   font-style: italic;
   color: var(--accent);
 }
-
-.home-hero-lead {
-  max-width: 46ch;
-  margin-top: var(--space-5);
-  font-size: var(--font-size-20);
-}
-
-.home-hero-lead strong { font-weight: 600; }
 
 .home-hero-actions {
   display: flex;
@@ -89,13 +71,6 @@
 }
 
 /* ---------- 3. Two hats ---------- */
-
-.home-hats-title {
-  font-family: var(--serif);
-  font-size: clamp(var(--font-size-40), 6vw, var(--font-size-64));
-  line-height: 1;
-  letter-spacing: var(--letter-spacing-serif);
-}
 
 .home-hats-title .is-code {
   font-family: var(--mono);
@@ -145,11 +120,6 @@
 /* The message of the postcard (Postcard.astro) */
 .home-contact-title {
   max-width: 14ch;
-  font-family: var(--serif);
-  font-size: clamp(var(--font-size-40), 5vw, var(--font-size-64));
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: var(--letter-spacing-serif);
 }
 
 .home-contact-title em { font-style: italic; }

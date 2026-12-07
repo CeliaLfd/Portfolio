@@ -1,5 +1,5 @@
 /* ============================================
-   FUN — "Through my lens" page (src/pages/fun.astro, src/styles/fun.css)
+   FUN — "Through my lens" page (src/pages/fun.astro, src/styles/pages/fun.css)
    1. Photos fade in over their dominant color once loaded
    2. Frame counter rolls like a camera counter when the filter changes
    3. Camera (camera.js): each shot triggers a focus pull on the photos

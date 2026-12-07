@@ -1,5 +1,5 @@
 /* ============================================
-   PHOTO ACTIONS (src/components/PhotoActions.astro, src/styles/photo-actions.css)
+   PHOTO ACTIONS (src/components/PhotoActions.astro, src/styles/components/photo-actions.css)
    One surface: its size follows the view it shows (measured), its content
    cross-fades a beat later. Focus goes into the panel and back to the
    button that opened it. Escape or a click outside closes.

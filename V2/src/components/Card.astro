@@ -24,10 +24,10 @@ const {
 ---
 
 <div class={`card ${variant}`} data-component="Card">
-  <div class="flex flex-col gap-1">
+  <div class="stack gap-1">
     {
       titleEn && (
-        <p class="card-heading">
+        <p class="text-title-small">
           <Bilingual en={titleEn} fr={titleFr} />
           {legendEn && (
             <span class="card-heading-legend">

@@ -63,13 +63,10 @@
 
 .cs-de-note-question {
   margin: 0 0 var(--space-1);
-  font-size: var(--font-size-20);
-  font-weight: 600;
-  line-height: 1.25;
 }
 
 
-/* ---------- Entrance: notes land one after the other (guard: see global.css) ---------- */
+/* ---------- Entrance: notes land one after the other (guard: see base.css) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
   .js .cs-de-notes .cs-de-note {

@@ -1,5 +1,5 @@
 /* ============================================
-   COMPONENT SPEC (src/components/ComponentSpec.astro, src/styles/component-spec.css)
+   COMPONENT SPEC (src/components/ComponentSpec.astro, src/styles/components/component-spec.css)
    - Callout lines: from each token chip to the point it styles, measured
      on screen, redrawn when the layout changes
    - The spacing chip also gets its measure: a bracket across the panel's

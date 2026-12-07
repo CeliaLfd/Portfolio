@@ -1,5 +1,5 @@
 /* ============================================
-   ENGINEER VIEW (ViewSwitch.astro, EngineerView.astro, src/styles/engineer.css)
+   ENGINEER VIEW (ViewSwitch.astro, EngineerView.astro, src/styles/components/engineer.css)
    The visitor reads the site as a designer or as an engineer.
    - Switch: buttons, E to toggle, Esc to leave; kept for the visit
      (sessionStorage, applied before the first paint by Layout.astro)

@@ -1,5 +1,5 @@
 /* ============================================
-   CAMERA GLYPH (src/components/CameraGlyph.astro, src/styles/camera.css)
+   CAMERA GLYPH (src/components/CameraGlyph.astro, src/styles/components/camera.css)
    setupCamera(button, { onShot }):
    hover half-closes the aperture; click presses the shutter, closes the
    aperture, fires the flash, calls onShot(), then reopens.

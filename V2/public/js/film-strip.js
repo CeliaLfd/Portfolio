@@ -1,5 +1,5 @@
 /* ============================================
-   FILM STRIP (src/components/FilmStrip.astro, src/styles/film-strip.css)
+   FILM STRIP (src/components/FilmStrip.astro, src/styles/components/film-strip.css)
    - Mouse: drag to advance the film (a drag doesn't open the project)
    - Scroll, swipe and arrow keys work natively, snapping on each frame
    - The scrubber below shows where we are on the strip

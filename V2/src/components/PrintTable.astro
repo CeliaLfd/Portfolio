@@ -4,7 +4,7 @@
    With `develop`, a camera sits next to the table
    and the prints wait as blank papers; each shot develops the next one
    (print-table.js). Without JS the prints are simply shown.
-   Styles: src/styles/print-table.css (+ camera.css for the camera)
+   Styles: src/styles/components/print-table.css (+ camera.css for the camera)
 ============================================ */
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
@@ -42,13 +42,13 @@ const LIFT = [-10, 10, -6, 6, 0];
           </span>
         </p>
         <button type="button" class="print-table-trigger camera-trigger" data-print-camera>
-          <span class="sr-only">
+          <span class="visually-hidden">
             <span class="en">Take a shot</span>
             <span class="fr">Prendre une photo</span>
           </span>
           <CameraGlyph />
         </button>
-        <p class="print-table-count" data-print-count />
+        <p class="print-table-count text-meta" data-print-count />
       </div>
     )
   }

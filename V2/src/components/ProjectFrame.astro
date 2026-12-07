@@ -5,7 +5,7 @@
      (card-cursor.js)
    - Page transition: the cover carries the same view-transition-name as the
      case study hero (transitions.css), and the page is prefetched
-   Styles: src/styles/project-frame.css
+   Styles: src/styles/components/project-frame.css
 ============================================ */
 interface Props {
   href: string;
@@ -67,16 +67,16 @@ const coverName = `cover-${href.replace(/^\/|\/$/g, "")}`;
       )
     }
   </div>
-  <p class="project-frame-meta">{meta}</p>
-  <h3 class="project-frame-title">
+  <p class="project-frame-meta text-meta-small">{meta}</p>
+  <h3 class="project-frame-title text-title">
     <span class="en">{titleEn}</span>
     <span class="fr">{titleFr}</span>
   </h3>
-  <p class="project-frame-context">
+  <p class="project-frame-context text-body-small">
     <span class="en">{contextEn}</span>
     <span class="fr">{contextFr}</span>
   </p>
-  <span class="cursor-label" aria-hidden="true">
+  <span class="cursor-label text-overline" aria-hidden="true">
     <span class="en">{preview ? "Sneak peek" : "View case study"}</span>
     <span class="fr">{preview ? "Aperçu" : "Voir le projet"}</span>
   </span>

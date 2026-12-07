@@ -22,7 +22,7 @@ const walk = (dir, ext) =>
     : [];
 const rel = (path) => relative(root, path);
 const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
-const isProtected = (name) => config.protected.some((p) => name === p || name.startsWith(p + '-'));
+const isProtected = (name) => (config.protected ?? []).some((p) => name === p || name.startsWith(p + '-'));
 
 // ---------- Report
 
@@ -156,7 +156,8 @@ for (const file of styleFiles) {
         }
       }
     }
-    if ((layer === 'component' || layer === 'page') && !config.ownTypography.includes(name) && TYPOGRAPHY.test(body)) {
+    const ownTypography = [name, ...classes].some((n) => config.ownTypography.includes(n));
+    if ((layer === 'component' || layer === 'page') && !ownTypography && TYPOGRAPHY.test(body)) {
       report('typography', where, `${classes.map((c) => '.' + c).join(' ') || 'rule'} declares typography: use a text role in the markup`);
     }
   }
@@ -186,7 +187,9 @@ for (const file of walk(join(root, 'src'), '.astro')) {
   const source = readFileSync(file, 'utf8');
   for (const cls of new Set(markupClasses(source))) {
     checkName(cls, where, 'class');
-    if (!definedClasses.has(cls) && !isState(cls)) {
+    // An element styled by its text role only keeps its component class, unstyled
+    const ownElement = [...componentNames].some((c) => cls.startsWith(c + '-'));
+    if (!definedClasses.has(cls) && !isState(cls) && !ownElement) {
       report('undefined class', where, `.${cls} is styled nowhere: a JS hook must be a data-* attribute`);
     }
   }

@@ -27,14 +27,14 @@ const writingFr = [
 >
   <main id="main" class="cs-page container">
     <div class="cs-page-hero">
-      <a href="/" class="cs-back">
+      <a href="/" class="cs-back text-caption">
         <svg viewBox="0 0 24 24"
           ><polyline points="15 18 9 12 15 6"></polyline></svg
         >
         <span class="en">Work</span>
         <span class="fr">Projets</span>
       </a>
-      <h1 class="cs-page-title reveal">
+      <h1 class="cs-page-title text-title-large reveal">
         <span class="en"
           >Speeding up dataset discovery with an AI filter assistant</span
         >
@@ -42,7 +42,7 @@ const writingFr = [
           >Accélérer la découverte de datasets avec un assistant IA</span
         >
       </h1>
-      <p class="cs-page-company reveal">Epigene Labs &middot; 2026</p>
+      <p class="cs-page-company text-body-small reveal">Epigene Labs &middot; 2026</p>
       <!-- Same transition name as the home card cover (transitions.css) -->
       <div id="cs-cover" class="cs-hero-image reveal" data-vt-cover style="view-transition-name: cover-epigene-ai-assistant">
         <video
@@ -121,12 +121,12 @@ const writingFr = [
 
     <div class="cs-main">
       <section class="cs-section reveal" id="in-progress">
-        <h2 class="cs-section-heading">
+        <h2 class="cs-section-heading text-overline">
           <span class="en">Case study in progress</span>
           <span class="fr">Case study en cours d'écriture</span>
         </h2>
-        <div class="grid-2 items-center cs-ai-progress">
-          <div class="flex flex-col gap-4 items-start">
+        <div class="grid align-center cs-ai-progress">
+          <div class="stack gap-4 align-start">
             <p class="en">
               I'm writing up this case study: the research, the workshop, the
               design decisions and the build. In the meantime, the Data Explorer
@@ -154,7 +154,7 @@ const writingFr = [
             data-phrases-fr={JSON.stringify(writingFr)}
             aria-hidden="true"
           >
-            <div class="cs-ai-writing-field">
+            <div class="cs-ai-writing-field text-body-small">
               <span class="cs-ai-writing-icon"><Icon name="sparkle" /></span>
               <span class="cs-ai-writing-text" data-ai-writing-text>
                 <span class="en">{writingEn[0]}…</span>

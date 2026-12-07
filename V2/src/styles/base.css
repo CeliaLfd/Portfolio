@@ -1,0 +1,73 @@
+/* ============================================
+   BASE — reset and defaults of HTML elements, no class
+   except the language switch (.en / .fr) and the scroll reveal
+============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  margin:0;
+}
+
+body {
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--font-size-18);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  margin:0;
+}
+
+img   { display: block; max-width: 100%; height: auto; }
+a     { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Default keyboard focus ring (WCAG 2.4.7). Components with their own
+   :focus-visible rule (button, viewer, audit tour...) override it. */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4, p {margin-top: 0; margin-bottom: 0;}
+
+ul {margin: 0;}
+
+
+
+/* ============================================
+   BILINGUAL
+============================================ */
+
+body.lang-en .fr { display: none; }
+body.lang-fr .en { display: none; }
+
+
+/* ============================================
+   SCROLL REVEAL
+============================================ */
+
+/* Animation guard, shared by every scroll animation:
+   - hidden states are scoped to .js (set in <head> by Layout.astro, removed
+     if main.js fails), so content stays visible without JS;
+   - motion-only hidden states also sit in (prefers-reduced-motion: no-preference),
+     where main.js skips the animation and content stays in its final state. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  }
+
+  .js .reveal.visible { opacity: 1; transform: none; }
+}

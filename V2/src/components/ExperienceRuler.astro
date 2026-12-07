@@ -2,7 +2,7 @@
 /* ============================================
    EXPERIENCE RULER — years as a Figma-like ruler, one segment per job,
    and the jobs below, each as wide as its time span.
-   Styles: src/styles/experience.css
+   Styles: src/styles/components/experience.css
 ============================================ */
 interface Job {
   company: string;
@@ -34,14 +34,14 @@ const columns = ordered.map((j) => `${j.end - j.start}fr`).join(" ");
     {
       ordered.map((job, i) => (
         <span
-          class:list={["experience-segment", { "is-latest": i === ordered.length - 1 }]}
+          class:list={["experience-segment text-meta-small", { "is-latest": i === ordered.length - 1 }]}
           style={`--from: ${at(job.start)}%; --to: ${at(job.end)}%`}
         >
           {job.company} · {job.start} – {job.end}
         </span>
       ))
     }
-    <ol class="experience-ticks" style={`--years: ${years.length}`}>
+    <ol class="experience-ticks text-meta-small" style={`--years: ${years.length}`}>
       {years.map((y) => <li>{y}</li>)}
     </ol>
   </div>
@@ -50,10 +50,10 @@ const columns = ordered.map((j) => `${j.end - j.start}fr`).join(" ");
     {
       ordered.map((job) => (
         <li class="experience-job">
-          <h3 class="experience-company">{job.company}</h3>
-          <p class="experience-role">{job.role}</p>
-          <p class="experience-years">{job.start} – {job.end}</p>
-          <p class="experience-text">
+          <h3 class="experience-company text-title">{job.company}</h3>
+          <p class="experience-role text-meta">{job.role}</p>
+          <p class="experience-years text-meta">{job.start} – {job.end}</p>
+          <p class="experience-text text-body-small">
             <span class="en">{job.textEn}</span>
             <span class="fr">{job.textFr}</span>
           </p>

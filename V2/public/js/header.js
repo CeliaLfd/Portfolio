@@ -1,5 +1,5 @@
 /* ============================================
-   HEADER (src/components/Header.astro, src/styles/header.css)
+   HEADER (src/components/Header.astro, src/styles/components/header.css)
    1. Logo: on hover / keyboard focus, the tag shows the selection's real size
       (Figma), then the element name (DevTools)
    2. Nav: a drop leaves the active bar for the hovered or focused link,

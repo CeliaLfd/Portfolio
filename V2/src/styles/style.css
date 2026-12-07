@@ -1,48 +1,43 @@
-/* Reset CSS, CSS variables, structure */
-@import './global.css';
-
-/* Utilities */
-@import './grid.css';
+/* Layers, in cascade order (CLAUDE.md, "CSS naming") */
+@import './tokens.css';
+@import './base.css';
+@import './composition.css';
+@import './utilities.css';
 @import './text.css';
 
-/* Components - Molecules */
-@import './button.css';
-@import './card.css';
-@import './viewer.css';
-@import './camera.css';
-@import './odometer.css';
-@import './engineer.css';
-@import './section-head.css';
-@import './pencil-loop.css';
-
-/* Components - organisms */
-@import './slider.css';
-@import './header.css';
-@import './footer.css';
-@import './film-strip.css';
-@import './project-frame.css';
-@import './double-exposure.css';
-@import './photo-actions.css';
-@import './component-spec.css';
-@import './two-hats.css';
-@import './experience.css';
-@import './print-table.css';
-@import './postcard.css';
-@import './before-after.css';
+/* Components */
+@import './components/button.css';
+@import './components/card.css';
+@import './components/viewer.css';
+@import './components/camera.css';
+@import './components/odometer.css';
+@import './components/engineer.css';
+@import './components/section-head.css';
+@import './components/pencil-loop.css';
+@import './components/slider.css';
+@import './components/header.css';
+@import './components/footer.css';
+@import './components/film-strip.css';
+@import './components/project-frame.css';
+@import './components/photo-actions.css';
+@import './components/component-spec.css';
+@import './components/two-hats.css';
+@import './components/experience.css';
+@import './components/print-table.css';
+@import './components/postcard.css';
+@import './components/before-after.css';
 
 /* Pages */
-@import './layout.css';
-@import './transitions.css';
-@import './home.css';
-@import './case-study.css';
-@import './fun.css';
+@import './pages/transitions.css';
+@import './pages/home.css';
+@import './pages/case-study.css';
+@import './pages/fun.css';
 
-/* Page - organisms */
-@import './cs-dataexplorer-scale.css';
-@import './cs-dataexplorer-needs.css';
-@import './cs-dataexplorer-interviews.css';
-@import './cs-dataexplorer-workshop.css';
-@import './cs-dataexplorer-decisions.css';
-@import './cs-designsystem-audit.css';
-@import './cs-aiassistant.css';
-
+/* Blocks of one case study */
+@import './components/data-explorer/cs-dataexplorer-scale.css';
+@import './components/data-explorer/cs-dataexplorer-needs.css';
+@import './components/data-explorer/cs-dataexplorer-interviews.css';
+@import './components/data-explorer/cs-dataexplorer-workshop.css';
+@import './components/data-explorer/cs-dataexplorer-decisions.css';
+@import './components/design-system/cs-designsystem-audit.css';
+@import './components/ai-assistant/cs-aiassistant.css';

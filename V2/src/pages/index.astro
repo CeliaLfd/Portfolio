@@ -3,7 +3,7 @@
    HOME — one page, six frames (data-frame, read by the header counter)
    01 Intro · 02 Selected work · 03 Two hats · 04 Experience
    05 Off frame · 06 Contact
-   Styles: src/styles/home.css + one file per component
+   Styles: src/styles/pages/home.css + one file per component
 ============================================ */
 import Button from "../components/Button.astro";
 import ExperienceRuler from "../components/ExperienceRuler.astro";
@@ -61,10 +61,10 @@ const jobs = [
     <!-- 01 · Intro -->
     <section class="home-hero" id="intro" data-frame="01">
       <div class="container">
-        <p class="home-edge">
+        <p class="home-edge text-meta">
           ▸ 01A&ensp;<span class="en">Product design × front-end</span><span class="fr">Design produit × front-end</span>
         </p>
-        <h1 class="home-hero-title">
+        <h1 class="home-hero-title text-display-large">
           <span class="en">I'm Célia, a<br />Product&nbsp;Designer <em>who engineers.</em></span>
           <span class="fr">Je suis Célia,<br />product&nbsp;designer <em>qui code.</em></span>
         </h1>
@@ -75,10 +75,10 @@ const jobs = [
             <span class="fr">Voir les projets ↓</span>
           </Button>
           <Button href="/assets/CeliaLafond_CV_EN.pdf?v=2" class="btn-ghost en" target="_blank" rel="noopener">
-            Resume ↗<span class="sr-only"> (PDF, opens in a new tab)</span>
+            Resume ↗<span class="visually-hidden"> (PDF, opens in a new tab)</span>
           </Button>
           <Button href="/assets/CeliaLafond_CV_FR.pdf?v=2" class="btn-ghost fr" target="_blank" rel="noopener">
-            CV ↗<span class="sr-only"> (PDF, nouvel onglet)</span>
+            CV ↗<span class="visually-hidden"> (PDF, nouvel onglet)</span>
           </Button>
         </div>
       </div>
@@ -144,7 +144,7 @@ const jobs = [
     <section class="home-section" id="hats" data-frame="03">
       <div class="container">
         <SectionHead number="03A" titleEn="Two hats" titleFr="Deux casquettes" />
-        <p class="home-hats-title">
+        <p class="home-hats-title text-display">
           <span class="en">I design it. <span class="is-code">I build it.</span></span>
           <span class="fr">Je le conçois. <span class="is-code">Je le code.</span></span>
         </p>
@@ -179,7 +179,7 @@ const jobs = [
     <section class="home-section" id="off" data-frame="05">
       <div class="container">
         <SectionHead number="05A" titleEn="Off frame" titleFr="Hors cadre" />
-        <p class="home-lead">
+        <p class="home-lead text-body-large">
           <span class="en">When I'm not designing, I'm behind a camera. Take a shot to develop a print.</span>
           <span class="fr">Quand je ne conçois pas, je suis derrière un appareil photo. Déclenchez pour développer un tirage.</span>
         </p>
@@ -196,9 +196,9 @@ const jobs = [
     <!-- 06 · Contact -->
     <section class="home-contact" id="contact" data-frame="06">
       <div class="container">
-        <p class="home-edge">▸ 06A&ensp;<span class="en">Next frame</span><span class="fr">Vue suivante</span></p>
+        <p class="home-edge text-meta">▸ 06A&ensp;<span class="en">Next frame</span><span class="fr">Vue suivante</span></p>
         <Postcard>
-          <h2 class="home-contact-title">
+          <h2 class="home-contact-title text-display">
             <span class="en">Based in Lyon, open to remote. <PencilLoop><em>Let's talk.</em></PencilLoop></span>
             <span class="fr">Basée à Lyon, ouverte au remote. <PencilLoop><em>Parlons-en.</em></PencilLoop></span>
           </h2>
@@ -207,27 +207,27 @@ const jobs = [
           <ul slot="address" class="postcard-lines">
             <li>
               <a href="https://linkedin.com/in/lafondcelia" target="_blank" rel="noopener">
-                LinkedIn ↗<span class="sr-only"><span class="en"> (opens in a new tab)</span><span class="fr"> (nouvel onglet)</span></span>
+                LinkedIn ↗<span class="visually-hidden"><span class="en"> (opens in a new tab)</span><span class="fr"> (nouvel onglet)</span></span>
               </a>
             </li>
             <li class="en">
               <a href="/assets/CeliaLafond_CV_EN.pdf?v=2" target="_blank" rel="noopener">
-                Resume ↗<span class="sr-only"> (PDF, opens in a new tab)</span>
+                Resume ↗<span class="visually-hidden"> (PDF, opens in a new tab)</span>
               </a>
             </li>
             <li class="fr">
               <a href="/assets/CeliaLafond_CV_FR.pdf?v=2" target="_blank" rel="noopener">
-                CV ↗<span class="sr-only"> (PDF, nouvel onglet)</span>
+                CV ↗<span class="visually-hidden"> (PDF, nouvel onglet)</span>
               </a>
             </li>
             <li>
               <a href="https://github.com/CeliaLfd" target="_blank" rel="noopener">
-                GitHub ↗<span class="sr-only"><span class="en"> (opens in a new tab)</span><span class="fr"> (nouvel onglet)</span></span>
+                GitHub ↗<span class="visually-hidden"><span class="en"> (opens in a new tab)</span><span class="fr"> (nouvel onglet)</span></span>
               </a>
             </li>
             <li>
               <a href="https://dribbble.com/Celia_Lafond" target="_blank" rel="noopener">
-                Dribbble ↗<span class="sr-only"><span class="en"> (opens in a new tab)</span><span class="fr"> (nouvel onglet)</span></span>
+                Dribbble ↗<span class="visually-hidden"><span class="en"> (opens in a new tab)</span><span class="fr"> (nouvel onglet)</span></span>
               </a>
             </li>
           </ul>

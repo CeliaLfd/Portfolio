@@ -136,7 +136,7 @@ export function initViewers() {
     btn.type = 'button';
     btn.className = 'zoom-trigger';
     btn.setAttribute('aria-haspopup', 'dialog');
-    btn.innerHTML = '<span class="sr-only"><span class="en">Enlarge: </span><span class="fr">Agrandir&nbsp;: </span></span>';
+    btn.innerHTML = '<span class="visually-hidden"><span class="en">Enlarge: </span><span class="fr">Agrandir&nbsp;: </span></span>';
     btn.addEventListener('click', () => {
       lightbox.openViewer({ src: img.dataset.full || img.currentSrc || img.src, alt: img.alt });
     });

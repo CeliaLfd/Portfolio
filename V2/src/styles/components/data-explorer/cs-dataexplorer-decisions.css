@@ -22,20 +22,12 @@
 }
 
 .cs-de-answers-label {
-  font-size: var(--font-size-14);
   color: var(--muted);
 }
 
 .cs-de-answers-label::before {
   content: "\2192\00a0";
   color: var(--accent);
-}
-
-.cs-de-answers-text {
-  font-family: var(--serif);
-  letter-spacing: var(--letter-spacing-serif);
-  font-size: var(--font-size-16);
-  line-height: 1.35;
 }
 
 .cs-de-decision-body p {
@@ -47,8 +39,6 @@
   display: inline-block;
   padding: 0 var(--space-1);
   border-radius: var(--radius-pill);
-  font-size: var(--font-size-16);
-  line-height: 1.5;
   vertical-align: 0.05em;
 }
 
@@ -90,19 +80,12 @@
 
 .cs-de-level-title {
   margin: 0;
-  font-size: var(--font-size-18);
-  font-weight: 500;
-  line-height: 1.25;
 }
 
 .cs-de-level-quote {
   margin: var(--space-0) 0 var(--space-1);
   padding-left: var(--space-3);
   border-left: 2px solid var(--accent);
-  font-family: var(--serif);
-  letter-spacing: var(--letter-spacing-serif);
-  font-size: var(--font-size-16);
-  line-height: 1.4;
   color: var(--muted);
 }
 
@@ -141,7 +124,6 @@
   padding: var(--space-0) var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  font-size: var(--font-size-14);
   color: var(--muted);
 }
 

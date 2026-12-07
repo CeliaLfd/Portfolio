@@ -70,14 +70,14 @@ const steps: {
 >
   <main id="main" class="cs-page container">
     <div class="cs-page-hero">
-      <a href="/" class="cs-back">
+      <a href="/" class="cs-back text-caption">
         <svg viewBox="0 0 24 24"
           ><polyline points="15 18 9 12 15 6"></polyline></svg
         >
         <span class="en">Work</span>
         <span class="fr">Projets</span>
       </a>
-      <h1 class="cs-page-title reveal">
+      <h1 class="cs-page-title text-title-large reveal">
         <span class="en"
           >Redesigning the Data Explorer to handle 10× more datasets, from 2,000
           to 20,000+</span
@@ -87,7 +87,7 @@ const steps: {
           de 2&nbsp;000 à plus de 20&nbsp;000</span
         >
       </h1>
-      <p class="cs-page-company reveal">Epigene Labs &middot; 2025</p>
+      <p class="cs-page-company text-body-small reveal">Epigene Labs &middot; 2025</p>
       <!-- Same transition name as the home card cover (transitions.css) -->
       <div id="cs-cover" class="cs-hero-image reveal" data-vt-cover style="view-transition-name: cover-epigene-data-explorer">
         <img
@@ -158,13 +158,13 @@ const steps: {
     </div>
     <div class="cs-main">
       <section class="cs-section reveal" id="context">
-        <h2 class="cs-section-heading">
+        <h2 class="cs-section-heading text-overline">
           <span class="en">Context</span>
           <span class="fr">Contexte</span>
         </h2>
         <div class="cs-subsections">
-          <div class="flex flex-col gap-y-3">
-            <p class="cs-section-heading-legend">
+          <div class="stack row-gap-3">
+            <p class="cs-section-heading-legend text-lead">
               <span class="en">
                 Epigene Labs had over <span class="text-accent"
                   >20,000 cancer omics datasets</span
@@ -180,7 +180,7 @@ const steps: {
                 >&nbsp;sur la plateforme.
               </span>
             </p>
-            <div class="grid-2">
+            <div class="grid">
               <p class="en">
                 The reason: the rest hadn't gone through the internal curation
                 and review process, so they were kept out of reach.
@@ -222,7 +222,7 @@ const steps: {
           <div class="cs-section-content">
             <div class="cs-de-scale-band" data-scale>
               <div class="cs-de-scale-col" data-side="before">
-                <p class="cs-label">
+                <p class="cs-label text-overline">
                   <span class="en">Before</span>
                   <span class="fr">Avant</span>
                 </p>
@@ -237,7 +237,7 @@ const steps: {
                     >2&nbsp;000</span
                   >
                 </p>
-                <p class="cs-de-scale-cap">
+                <p class="cs-de-scale-cap text-caption">
                   <span class="en"
                     >curated datasets, the catalog the explorer was built for</span
                   >
@@ -249,13 +249,13 @@ const steps: {
               </div>
               <div class="cs-de-scale-mid">
                 <p class="cs-de-scale-x">10×</p>
-                <p class="cs-de-scale-cap">
+                <p class="cs-de-scale-cap text-caption">
                   <span class="en">more datasets<br />to handle</span>
                   <span class="fr">de datasets<br />à accueillir</span>
                 </p>
               </div>
               <div class="cs-de-scale-col" data-side="after">
-                <p class="cs-label">
+                <p class="cs-label text-overline">
                   <span class="en">New data strategy</span>
                   <span class="fr">Nouvelle stratégie data</span>
                 </p>
@@ -276,7 +276,7 @@ const steps: {
                     data-suffix="+">20&nbsp;000+</span
                   >
                 </p>
-                <p class="cs-de-scale-cap">
+                <p class="cs-de-scale-cap text-caption">
                   <span class="en"
                     >datasets made available, unreviewed included</span
                   >
@@ -286,7 +286,7 @@ const steps: {
                 </p>
               </div>
             </div>
-            <p class="cs-subsection-heading text-align-center">
+            <p class="text-title-small text-align-center">
               <span class="en"
                 >An explorer <span class="text-accent"
                   >built for 2,000 curated datasets</span
@@ -313,11 +313,11 @@ const steps: {
                         <Icon name={s.icon} />
                       </span>
                     </div>
-                    <h3 class="cs-de-timeline-title">
+                    <h3 class="cs-de-timeline-title text-title-small">
                       <span class="en">{s.en.title}</span>
                       <span class="fr">{s.fr.title}</span>
                     </h3>
-                    <p class="body-sm cs-de-timeline-text">
+                    <p class="text-body-small cs-de-timeline-text">
                       <span class="en">{s.en.text}</span>
                       <span class="fr">{s.fr.text}</span>
                     </p>
@@ -329,13 +329,13 @@ const steps: {
         </div>
       </section>
       <section class="cs-section reveal" id="problem">
-        <h2 class="cs-section-heading">
+        <h2 class="cs-section-heading text-overline">
           <span class="en">Problem</span>
           <span class="fr">Problème</span>
         </h2>
         <div class="cs-subsections">
-          <div class="grid-2 items-baseline">
-            <p class="cs-section-heading-legend">
+          <div class="grid align-baseline">
+            <p class="cs-section-heading-legend text-lead">
               <span class="en"
                 >The explorer relied on users <span class="text-accent"
                   >already knowing what they were looking for</span
@@ -364,9 +364,9 @@ const steps: {
               </p>
             </div>
           </div>
-          <div class="flex flex-col gap-5">
-            <div class="flex flex-col gap-3">
-              <h3 class="cs-subsection-subheading text-align-center">
+          <div class="stack gap-5">
+            <div class="stack gap-3">
+              <h3 class="cs-subsection-subheading text-subtitle text-align-center">
                 <span class="en">The need for a redesign</span>
                 <span class="fr">la nécessité d'une refonte</span>
               </h3>
@@ -398,7 +398,7 @@ const steps: {
                   <span class="cs-de-needs-spot" aria-hidden="true"></span>
                 </div>
                 <figcaption class="cs-de-needs-notes">
-                  <p class="cs-de-needs-note" id="needs-note-business" data-note="business">
+                  <p class="cs-de-needs-note text-caption" id="needs-note-business" data-note="business">
                     <span class="en"
                       >The counters showed reviewed datasets only, a fraction of
                       the database.</span
@@ -408,7 +408,7 @@ const steps: {
                       fraction de la base.</span
                     >
                   </p>
-                  <p class="cs-de-needs-note" id="needs-note-users" data-note="users">
+                  <p class="cs-de-needs-note text-caption" id="needs-note-users" data-note="users">
                     <span class="en"
                       >Datasets named by technical IDs only: no title, no
                       description.</span
@@ -422,18 +422,18 @@ const steps: {
               </figure>
               <div class="cs-de-needs-cards">
                 <article class="cs-de-needs-card" data-need="business">
-                  <span class="heading-label">
+                  <span class="cs-de-needs-label text-label text-muted">
                     <span class="en">Business need</span>
                     <span class="fr">Besoin business</span>
                   </span>
-                  <h4 class="cs-de-needs-title">
+                  <h4 class="cs-de-needs-title text-title-small">
                     <!-- Stretched over the whole card (::after), state set by needs-lens.js -->
                     <button type="button" class="cs-de-needs-toggle" aria-pressed="false" aria-controls="needs-note-business">
                       <span class="en">Show the full scale</span>
                       <span class="fr">Montrer toute l'échelle</span>
                     </button>
                   </h4>
-                  <p class="body-sm cs-de-needs-text">
+                  <p class="text-body-small cs-de-needs-text">
                     <span class="en"
                       >A platform that reflects the real size of the database,
                       and holds up when prospects compare data coverage with
@@ -447,18 +447,18 @@ const steps: {
                   </p>
                 </article>
                 <article class="cs-de-needs-card" data-need="users">
-                  <span class="heading-label">
+                  <span class="cs-de-needs-label text-label text-muted">
                     <span class="en">Researchers need</span>
                     <span class="fr">Besoin des chercheurs</span>
                   </span>
-                  <h4 class="cs-de-needs-title">
+                  <h4 class="cs-de-needs-title text-title-small">
                     <!-- Stretched over the whole card (::after), state set by needs-lens.js -->
                     <button type="button" class="cs-de-needs-toggle" aria-pressed="false" aria-controls="needs-note-users">
                       <span class="en">Make discovery easier</span>
                       <span class="fr">Faciliter la découverte</span>
                     </button>
                   </h4>
-                  <p class="body-sm cs-de-needs-text">
+                  <p class="text-body-small cs-de-needs-text">
                     <span class="en"
                       >A way to find the right datasets by what they contain,
                       not by technical identifiers they'd have to know in
@@ -474,9 +474,9 @@ const steps: {
               </div>
             </div>
           </div>
-          <div class="flex flex-col gap-5">
-            <div class="flex flex-col gap-3">
-              <h3 class="cs-subsection-subheading text-align-center">
+          <div class="stack gap-5">
+            <div class="stack gap-3">
+              <h3 class="cs-subsection-subheading text-subtitle text-align-center">
                 <span class="en">User interviews</span>
                 <span class="fr">Interviews utilisateurs</span>
               </h3>
@@ -490,11 +490,11 @@ const steps: {
             </div>
             <div class="cs-de-interviews" data-interviews>
               <article class="cs-de-quote">
-                <p class="heading-label">
+                <p class="text-label text-muted">
                   <span class="en">Filters</span>
                   <span class="fr">Filtres</span>
                 </p>
-                <blockquote class="cs-de-quote-text">
+                <blockquote class="cs-de-quote-text text-quote">
                   <span class="cs-de-quote-dots" aria-hidden="true"
                     ><span></span><span></span><span></span></span
                   >
@@ -511,11 +511,11 @@ const steps: {
                 </blockquote>
                 <div class="cs-de-quote-take">
                   <div>
-                    <p class="cs-de-quote-label">
+                    <p class="cs-de-quote-label text-caption">
                       <span class="en">What we took from it</span>
                       <span class="fr">Ce qu'on en retient</span>
                     </p>
-                    <p class="body-sm">
+                    <p class="text-body-small">
                       <span class="en"
                         >The volume of filters and values overwhelms users.</span
                       >
@@ -528,11 +528,11 @@ const steps: {
                 </div>
               </article>
               <article class="cs-de-quote">
-                <p class="heading-label">
+                <p class="text-label text-muted">
                   <span class="en">Filters</span>
                   <span class="fr">Filtres</span>
                 </p>
-                <blockquote class="cs-de-quote-text">
+                <blockquote class="cs-de-quote-text text-quote">
                   <span class="cs-de-quote-dots" aria-hidden="true"
                     ><span></span><span></span><span></span></span
                   >
@@ -550,11 +550,11 @@ const steps: {
                 </blockquote>
                 <div class="cs-de-quote-take">
                   <div>
-                    <p class="cs-de-quote-label">
+                    <p class="cs-de-quote-label text-caption">
                       <span class="en">What we took from it</span>
                       <span class="fr">Ce qu'on en retient</span>
                     </p>
-                    <p class="body-sm">
+                    <p class="text-body-small">
                       <span class="en"
                         >Scientific terminology isn't accessible to every
                         profile.</span
@@ -568,11 +568,11 @@ const steps: {
                 </div>
               </article>
               <article class="cs-de-quote">
-                <p class="heading-label">
+                <p class="text-label text-muted">
                   <span class="en">Filters</span>
                   <span class="fr">Filtres</span>
                 </p>
-                <blockquote class="cs-de-quote-text">
+                <blockquote class="cs-de-quote-text text-quote">
                   <span class="cs-de-quote-dots" aria-hidden="true"
                     ><span></span><span></span><span></span></span
                   >
@@ -588,11 +588,11 @@ const steps: {
                 </blockquote>
                 <div class="cs-de-quote-take">
                   <div>
-                    <p class="cs-de-quote-label">
+                    <p class="cs-de-quote-label text-caption">
                       <span class="en">What we took from it</span>
                       <span class="fr">Ce qu'on en retient</span>
                     </p>
-                    <p class="body-sm">
+                    <p class="text-body-small">
                       <span class="en"
                         >Frequently used filters aren't easy to reach.</span
                       >
@@ -605,11 +605,11 @@ const steps: {
                 </div>
               </article>
               <article class="cs-de-quote">
-                <p class="heading-label">
+                <p class="text-label text-muted">
                   <span class="en">Datasets</span>
                   <span class="fr">Datasets</span>
                 </p>
-                <blockquote class="cs-de-quote-text">
+                <blockquote class="cs-de-quote-text text-quote">
                   <span class="cs-de-quote-dots" aria-hidden="true"
                     ><span></span><span></span><span></span></span
                   >
@@ -625,11 +625,11 @@ const steps: {
                 </blockquote>
                 <div class="cs-de-quote-take">
                   <div>
-                    <p class="cs-de-quote-label">
+                    <p class="cs-de-quote-label text-caption">
                       <span class="en">What we took from it</span>
                       <span class="fr">Ce qu'on en retient</span>
                     </p>
-                    <p class="body-sm">
+                    <p class="text-body-small">
                       <span class="en"
                         >Finding a dataset again relies on the user's memory.</span
                       >
@@ -642,11 +642,11 @@ const steps: {
                 </div>
               </article>
               <article class="cs-de-quote">
-                <p class="heading-label">
+                <p class="text-label text-muted">
                   <span class="en">Datasets</span>
                   <span class="fr">Datasets</span>
                 </p>
-                <blockquote class="cs-de-quote-text">
+                <blockquote class="cs-de-quote-text text-quote">
                   <span class="cs-de-quote-dots" aria-hidden="true"
                     ><span></span><span></span><span></span></span
                   >
@@ -663,11 +663,11 @@ const steps: {
                 </blockquote>
                 <div class="cs-de-quote-take">
                   <div>
-                    <p class="cs-de-quote-label">
+                    <p class="cs-de-quote-label text-caption">
                       <span class="en">What we took from it</span>
                       <span class="fr">Ce qu'on en retient</span>
                     </p>
-                    <p class="body-sm">
+                    <p class="text-body-small">
                       <span class="en"
                         >Technical IDs as titles don't tell users what a dataset
                         contains.</span
@@ -681,7 +681,7 @@ const steps: {
                 </div>
               </article>
             </div>
-            <!-- <p class="cs-de-interviews-note">
+            <!-- <p class="cs-de-interviews-note text-caption">
               <span class="en">Feedback paraphrased from interviews</span>
               <span class="fr">Retours reformulés à partir des interviews</span>
             </p> -->
@@ -690,12 +690,12 @@ const steps: {
       </section>
 
       <section class="cs-section reveal" id="approach">
-        <h2 class="cs-section-heading">
+        <h2 class="cs-section-heading text-overline">
           <span class="en">Approach</span>
           <span class="fr">Approche</span>
         </h2>
         <div class="cs-section-content">
-          <p class="cs-section-heading-legend">
+          <p class="cs-section-heading-legend text-lead">
             <span class="en">
               Before designing anything, we <span class="text-accent"
                 >ran a cross-team workshop</span
@@ -714,7 +714,7 @@ const steps: {
             </span>
           </p>
           <div class="cs-de-workshop">
-            <h3 class="cs-subsection-subheading">
+            <h3 class="cs-subsection-subheading text-subtitle">
               <span class="en"
                 >Five of us, two questions, a lot of sticky notes</span
               >
@@ -722,7 +722,7 @@ const steps: {
                 >Cinq personnes, deux questions, beaucoup de post-it</span
               >
             </h3>
-            <div class="max-w-50-content">
+            <div class="max-width-half">
               <p class="en">
                 These blockers became the starting point. I designed the format
                 and facilitated the session. Five of us took part: product,
@@ -744,11 +744,11 @@ const steps: {
                 data-color="orange"
                 style="--rotation:-1.2deg;--index:0"
               >
-                <p class="heading-label">
+                <p class="text-label text-muted">
                   <span class="en">Question 1</span>
                   <span class="fr">Question 1</span>
                 </p>
-                <p class="cs-de-note-question">
+                <p class="cs-de-note-question text-body-large">
                   <span class="en"
                     >What should researchers see about a dataset?</span
                   >
@@ -756,7 +756,7 @@ const steps: {
                     >Que doivent voir les chercheurs d'un dataset&nbsp;?</span
                   >
                 </p>
-                <p class="body-sm">
+                <p class="text-body-small">
                   <span class="en"
                     >Titles and descriptions instead of IDs, a clear reviewed
                     status, key clinical info at a glance.</span
@@ -769,11 +769,11 @@ const steps: {
                 </p>
               </li>
               <li class="cs-de-note" data-color="blue" style="--rotation:0.8deg;--index:1">
-                <p class="heading-label">
+                <p class="text-label text-muted">
                   <span class="en">Question 2</span>
                   <span class="fr">Question 2</span>
                 </p>
-                <p class="cs-de-note-question">
+                <p class="cs-de-note-question text-body-large">
                   <span class="en"
                     >How should researchers find and move through datasets?</span
                   >
@@ -782,7 +782,7 @@ const steps: {
                     datasets&nbsp;?</span
                   >
                 </p>
-                <p class="body-sm">
+                <p class="text-body-small">
                   <span class="en"
                     >Search inside descriptions, saved datasets, an expanded
                     view, easier filters.</span
@@ -798,15 +798,15 @@ const steps: {
                 data-color="green"
                 style="--rotation:-0.6deg;--index:2"
               >
-                <p class="heading-label">
+                <p class="text-label text-muted">
                   <span class="en">Then</span>
                   <span class="fr">Ensuite</span>
                 </p>
-                <p class="cs-de-note-question">
+                <p class="cs-de-note-question text-body-large">
                   <span class="en">What matters most?</span>
                   <span class="fr">Qu'est-ce qui compte le plus&nbsp;?</span>
                 </p>
-                <p class="body-sm">
+                <p class="text-body-small">
                   <span class="en"
                     >Ideas grouped into themes, then each of us voted with stars
                     on the groups to build first.</span
@@ -852,7 +852,7 @@ const steps: {
       </section>
       <section class="cs-section reveal" id="solution">
         <div class="cs-subsections">
-          <p class="cs-section-heading-legend text-align-center">
+          <p class="cs-section-heading-legend text-lead text-align-center">
             <span class="en">
               <span class="text-accent">Six decisions</span>, each answering <span
                 class="text-accent"
@@ -867,24 +867,24 @@ const steps: {
             </span>
           </p>
           <div class="cs-subsection">
-            <div class="flex flex-col gap-1">
-              <span class="cs-subsection-subheading uppercase">
+            <div class="stack gap-1">
+              <span class="cs-subsection-subheading text-overline">
                 <span class="en">Decision 01</span>
                 <span class="fr">Décision 01</span>
               </span>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en">Every dataset, clearly labeled</span>
                 <span class="fr">Tous les datasets, clairement identifiés</span>
               </h3>
-              <div class="grid-2 items-baseline cs-de-decision">
+              <div class="grid align-baseline cs-de-decision">
                 <div>
                   <p class="cs-de-answers">
-                    <span class="cs-de-answers-label"
+                    <span class="cs-de-answers-label text-caption"
                       ><span class="en">Data strategy</span><span class="fr"
                         >Stratégie data</span
                       ></span
                     >
-                    <span class="cs-de-answers-text">
+                    <span class="cs-de-answers-text text-quote-small">
                       <span class="en"
                         >20,000+ datasets, unreviewed included</span
                       >
@@ -900,10 +900,10 @@ const steps: {
                     reviewed ones can be used to start an analysis. I made that
                     difference visible in the list and in the filters: a Status
                     column tags each dataset, <span
-                      class="cs-de-tag"
+                      class="cs-de-tag text-body-small"
                       data-tone="reviewed">Reviewed</span
                     > in green and <span
-                      class="cs-de-tag"
+                      class="cs-de-tag text-body-small"
                       data-tone="unreviewed">Unreviewed</span
                     > in gray, and a checkbox in the filters shows reviewed datasets
                     only.
@@ -914,10 +914,10 @@ const steps: {
                     lancer une analyse. J'ai rendu cette différence visible dans
                     la liste et dans les filtres&nbsp;: une colonne Status
                     étiquette chaque dataset, en vert pour <span
-                      class="cs-de-tag"
+                      class="cs-de-tag text-body-small"
                       data-tone="reviewed">Reviewed</span
                     > et en gris pour <span
-                      class="cs-de-tag"
+                      class="cs-de-tag text-body-small"
                       data-tone="unreviewed">Unreviewed</span
                     >, et une case à cocher dans les filtres permet de
                     n'afficher que les validés.
@@ -937,26 +937,26 @@ const steps: {
             </div>
           </div>
           <div class="cs-subsection">
-            <div class="flex flex-col gap-1">
-              <span class="cs-subsection-subheading uppercase">
+            <div class="stack gap-1">
+              <span class="cs-subsection-subheading text-overline">
                 <span class="en">Decision 02</span>
                 <span class="fr">Décision 02</span>
               </span>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en">Datasets you can understand at a glance</span>
                 <span class="fr"
                   >Des datasets compréhensibles d'un coup d'œil</span
                 >
               </h3>
-              <div class="grid-2 items-baseline cs-de-decision">
+              <div class="grid align-baseline cs-de-decision">
                 <div>
                   <p class="cs-de-answers">
-                    <span class="cs-de-answers-label"
+                    <span class="cs-de-answers-label text-caption"
                       ><span class="en">User feedback</span><span class="fr"
                         >Retour utilisateur</span
                       ></span
                     >
-                    <span class="cs-de-answers-text">
+                    <span class="cs-de-answers-text text-quote-small">
                       <span class="en"
                         >“I don't understand what each dataset is about: the
                         title doesn't mean anything to me.”</span
@@ -1011,24 +1011,24 @@ const steps: {
             </div>
           </div>
           <div class="cs-subsection">
-            <div class="flex flex-col gap-1">
-              <span class="cs-subsection-subheading uppercase">
+            <div class="stack gap-1">
+              <span class="cs-subsection-subheading text-overline">
                 <span class="en">Decision 03</span>
                 <span class="fr">Décision 03</span>
               </span>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en">Search that looks inside datasets</span>
                 <span class="fr">Une recherche qui lit le contenu</span>
               </h3>
-              <div class="grid-2 items-baseline cs-de-decision">
+              <div class="grid align-baseline cs-de-decision">
                 <div>
                   <p class="cs-de-answers">
-                    <span class="cs-de-answers-label"
+                    <span class="cs-de-answers-label text-caption"
                       ><span class="en">Researcher need</span><span class="fr"
                         >Besoin des chercheurs</span
                       ></span
                     >
-                    <span class="cs-de-answers-text">
+                    <span class="cs-de-answers-text text-quote-small">
                       <span class="en">Make discovery easier</span>
                       <span class="fr">Faciliter la découverte</span>
                     </span>
@@ -1066,24 +1066,24 @@ const steps: {
             </div>
           </div>
           <div class="cs-subsection">
-            <div class="flex flex-col gap-1">
-              <span class="cs-subsection-subheading uppercase">
+            <div class="stack gap-1">
+              <span class="cs-subsection-subheading text-overline">
                 <span class="en">Decision 04</span>
                 <span class="fr">Décision 04</span>
               </span>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en">Filters that are easier to navigate</span>
                 <span class="fr">Des filtres plus simples à parcourir</span>
               </h3>
-              <div class="grid-2 items-baseline cs-de-decision">
+              <div class="grid align-baseline cs-de-decision">
                 <div>
                   <p class="cs-de-answers">
-                    <span class="cs-de-answers-label"
+                    <span class="cs-de-answers-label text-caption"
                       ><span class="en">User feedback</span><span class="fr"
                         >Retours utilisateurs</span
                       ></span
                     >
-                    <span class="cs-de-answers-text">
+                    <span class="cs-de-answers-text text-quote-small">
                       <span class="en">Three blockers on filters</span>
                       <span class="fr">Trois blocages sur les filtres</span>
                     </span>
@@ -1102,12 +1102,12 @@ const steps: {
               </div>
               <ol class="cs-de-levels">
                 <li class="cs-de-level">
-                  <span class="heading-label" aria-hidden="true">01</span>
-                  <h4 class="cs-de-level-title">
+                  <span class="text-label text-muted" aria-hidden="true">01</span>
+                  <h4 class="cs-de-level-title text-subtitle">
                     <span class="en">Visible by default</span>
                     <span class="fr">Visibles par défaut</span>
                   </h4>
-                  <p class="cs-de-level-quote">
+                  <p class="cs-de-level-quote text-quote-small">
                     <span class="en"
                       >“I can't find the filters I use most often.”</span
                     >
@@ -1116,7 +1116,7 @@ const steps: {
                       plus souvent.&nbsp;»</span
                     >
                   </p>
-                  <p class="body-sm">
+                  <p class="text-body-small">
                     <span class="en"
                       >Before, filters sat in a panel that only opened on click.
                       I moved them into a left sidebar, open by default and
@@ -1131,12 +1131,12 @@ const steps: {
                   </p>
                 </li>
                 <li class="cs-de-level">
-                  <span class="heading-label" aria-hidden="true">02</span>
-                  <h4 class="cs-de-level-title">
+                  <span class="text-label text-muted" aria-hidden="true">02</span>
+                  <h4 class="cs-de-level-title text-subtitle">
                     <span class="en">Organized by use</span>
                     <span class="fr">Organisés par usage</span>
                   </h4>
-                  <p class="cs-de-level-quote">
+                  <p class="cs-de-level-quote text-quote-small">
                     <span class="en"
                       >“There are way too many filters, and way too many values
                       in each one.”</span
@@ -1146,7 +1146,7 @@ const steps: {
                       de valeurs dans chacun.&nbsp;»</span
                     >
                   </p>
-                  <p class="body-sm">
+                  <p class="text-body-small">
                     <span class="en"
                       >Categories used to be listed alphabetically. I split them
                       into two tabs: General, for dataset-level filters, which
@@ -1165,12 +1165,12 @@ const steps: {
                   </p>
                 </li>
                 <li class="cs-de-level">
-                  <span class="heading-label" aria-hidden="true">03</span>
-                  <h4 class="cs-de-level-title">
+                  <span class="text-label text-muted" aria-hidden="true">03</span>
+                  <h4 class="cs-de-level-title text-subtitle">
                     <span class="en">Explained</span>
                     <span class="fr">Expliqués</span>
                   </h4>
-                  <p class="cs-de-level-quote">
+                  <p class="cs-de-level-quote text-quote-small">
                     <span class="en"
                       >“I don't always understand what each filter means, the
                       terms are too scientific for me.”</span
@@ -1181,7 +1181,7 @@ const steps: {
                       moi.&nbsp;»</span
                     >
                   </p>
-                  <p class="body-sm">
+                  <p class="text-body-small">
                     <span class="en"
                       >Most filters that use technical terms now come with a
                       short explanation.</span
@@ -1218,24 +1218,24 @@ const steps: {
             </div>
           </div>
           <div class="cs-subsection">
-            <div class="flex flex-col gap-1">
-              <span class="cs-subsection-subheading uppercase">
+            <div class="stack gap-1">
+              <span class="cs-subsection-subheading text-overline">
                 <span class="en">Decision 05</span>
                 <span class="fr">Décision 05</span>
               </span>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en">Metrics that show the scale</span>
                 <span class="fr">Des métriques qui montrent l'échelle</span>
               </h3>
-              <div class="grid-2 items-baseline cs-de-decision">
+              <div class="grid align-baseline cs-de-decision">
                 <div>
                   <p class="cs-de-answers">
-                    <span class="cs-de-answers-label"
+                    <span class="cs-de-answers-label text-caption"
                       ><span class="en">Business need</span><span class="fr"
                         >Besoin business</span
                       ></span
                     >
-                    <span class="cs-de-answers-text">
+                    <span class="cs-de-answers-text text-quote-small">
                       <span class="en">Show the full scale</span>
                       <span class="fr">Montrer toute l'échelle</span>
                     </span>
@@ -1269,24 +1269,24 @@ const steps: {
             </div>
           </div>
           <div class="cs-subsection">
-            <div class="flex flex-col gap-1">
-              <span class="cs-subsection-subheading uppercase">
+            <div class="stack gap-1">
+              <span class="cs-subsection-subheading text-overline">
                 <span class="en">Decision 06</span>
                 <span class="fr">Décision 06</span>
               </span>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en">Datasets you can find again</span>
                 <span class="fr">Des datasets qu'on retrouve</span>
               </h3>
-              <div class="grid-2 items-baseline cs-de-decision">
+              <div class="grid align-baseline cs-de-decision">
                 <div>
                   <p class="cs-de-answers">
-                    <span class="cs-de-answers-label"
+                    <span class="cs-de-answers-label text-caption"
                       ><span class="en">User feedback</span><span class="fr"
                         >Retour utilisateur</span
                       ></span
                     >
-                    <span class="cs-de-answers-text">
+                    <span class="cs-de-answers-text text-quote-small">
                       <span class="en"
                         >“I can't find a dataset I've already looked at.”</span
                       >
@@ -1339,9 +1339,9 @@ const steps: {
         </div>
       </section>
       <section class="cs-section reveal" id="impact">
-        <h2 class="cs-section-heading">Impact</h2>
-        <div class="grid-2">
-          <p class="cs-section-heading-legend">
+        <h2 class="cs-section-heading text-overline">Impact</h2>
+        <div class="grid">
+          <p class="cs-section-heading-legend text-lead">
             <span class="en"
               >From 2,000 to 20,000+ datasets: <span class="text-accent"
                 >the redesign made that new scale explorable</span
@@ -1379,12 +1379,12 @@ const steps: {
         </div>
       </section>
       <section class="cs-section reveal" id="next">
-        <h2 class="cs-section-heading">
+        <h2 class="cs-section-heading text-overline">
           <span class="en">What we did next</span>
           <span class="fr">Ce qu'on a fait ensuite</span>
         </h2>
         <div class="cs-section-content">
-          <p class="cs-section-heading-legend">
+          <p class="cs-section-heading-legend text-lead">
             <span class="en"
               >The new filters made the structure clearer. <span
                 class="text-accent"
@@ -1402,11 +1402,11 @@ const steps: {
           </p>
           <article class="cs-de-next">
             <div class="cs-de-next-text">
-              <p class="cs-subsection-subheading uppercase">
+              <p class="cs-subsection-subheading text-overline">
                 <span class="en">Data Finder · AI assistant</span>
                 <span class="fr">Data Finder · Assistant IA</span>
               </p>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en"
                   >Speeding up dataset discovery with an AI filter assistant</span
                 >
@@ -1430,7 +1430,7 @@ const steps: {
                 animé un workshop comme pour le Data Explorer, puis je l'ai
                 codé.
               </p>
-              <span class="cs-de-next-pill">
+              <span class="cs-de-next-pill text-caption">
                 <span class="en">Case study coming soon</span>
                 <span class="fr">Case study à venir</span>
               </span>

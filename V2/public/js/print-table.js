@@ -1,5 +1,5 @@
 /* ============================================
-   PRINT TABLE (src/components/PrintTable.astro, src/styles/print-table.css)
+   PRINT TABLE (src/components/PrintTable.astro, src/styles/components/print-table.css)
    - With a camera (data-print-camera): blank papers, each shot develops the
      next one (develop-prints.js)
    - Without: the prints are already there

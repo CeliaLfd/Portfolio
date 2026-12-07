@@ -1,5 +1,5 @@
 {
-  "$comment": "Closed lists of the CSS naming rules (CLAUDE.md, CSS naming). Read by scripts/check-naming.mjs. mode: warn reports without failing the build, strict fails it.",
+  "$comment": "ownTypography: components (file names) or classes that keep their own font properties: illustrations, logo, tools. Closed lists of the CSS naming rules (CLAUDE.md, CSS naming). Read by scripts/check-naming.mjs. mode: warn reports without failing the build, strict fails it.",
   "mode": "warn",
 
   "lexicon": {
@@ -68,24 +68,34 @@
 
   "utilities": [
     "gap-0", "gap-1", "gap-2", "gap-3", "gap-4", "gap-5", "gap-6", "gap-7", "gap-8", "gap-9", "gap-10", "gap-11",
+    "row-gap-0", "row-gap-1", "row-gap-2", "row-gap-3", "row-gap-4", "row-gap-5", "row-gap-6", "row-gap-7", "row-gap-8", "row-gap-9", "row-gap-10", "row-gap-11",
+    "column-gap-0", "column-gap-1", "column-gap-2", "column-gap-3", "column-gap-4", "column-gap-5", "column-gap-6", "column-gap-7", "column-gap-8", "column-gap-9", "column-gap-10", "column-gap-11",
     "align-baseline", "align-center", "align-start",
     "justify-between",
     "text-align-center",
+    "max-width-half",
     "visually-hidden"
   ],
 
   "textRoles": [
     "text-display-large", "text-display",
-    "text-title-large", "text-title", "text-title-small",
-    "text-body", "text-body-small",
-    "text-label", "text-overline", "text-meta"
+    "text-title-large", "text-title", "text-lead", "text-title-small",
+    "text-quote", "text-quote-small",
+    "text-body-large", "text-body", "text-subtitle", "text-body-small",
+    "text-label", "text-caption", "text-caption-small", "text-overline",
+    "text-meta", "text-meta-small",
+    "text-accent", "text-muted"
   ],
 
   "keptNames": ["camera-glyph"],
 
-  "ownTypography": ["photo-actions", "contact-card", "camera-glyph"],
-
-  "protected": ["double-exposure"],
+  "ownTypography": [
+    "photo-actions", "contact-card", "postcard", "camera-glyph", "engineer", "component-spec",
+    "site-logo", "site-logo-mark", "site-logo-tag", "lang-toggle", "lang-sep",
+    "home-hats-title", "home-hats-hat",
+    "cs-de-scale-num", "cs-de-scale-x", "cs-ds-part-num", "cs-ds-tour-pin",
+    "print-table-hint-text", "project-frame-blank", "viewer-close"
+  ],
 
   "jsEntries": ["main", "lang"]
 }

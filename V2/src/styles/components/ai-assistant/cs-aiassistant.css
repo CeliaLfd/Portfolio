@@ -37,14 +37,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--background);
-  font-size: var(--font-size-16);
 }
 
 .cs-ai-writing-text {
   display: block;
   min-width: 0;
   min-height: 1.5em;
-  line-height: 1.5;
   overflow: hidden;
   text-overflow: ellipsis;
 }

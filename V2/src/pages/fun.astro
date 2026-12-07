@@ -3,7 +3,7 @@
    FUN: "Through my lens", private photo page (/fun)
    Photos: one subfolder per theme in src/assets/fun/ (city/, landscape/).
    The folder name is the theme used by the filter.
-   Styles: src/styles/fun.css · Script: public/js/fun.js
+   Styles: src/styles/pages/fun.css · Script: public/js/fun.js
    Camera in the title: src/components/CameraGlyph.astro
 ============================================ */
 import { join } from "node:path";
@@ -86,17 +86,17 @@ const photos = await Promise.all(
   description="Photography by Célia Lafond."
   noindex
 >
-  <main id="main" class="page container flex flex-col gap-7 fun-page" data-fun>
+  <main id="main" class="page container stack gap-7 fun-page" data-fun>
     <!-- Title: "lens" is drawn as a camera. The heading keeps the word for screen
          readers; the camera is a separate button (shutter, aperture, flash, focus pull). -->
     <header class="fun-head reveal">
-      <div class="fun-title cs-section-heading-legend text-accent">
+      <div class="fun-title cs-section-heading-legend text-lead text-accent">
         <h1>
-          <span class="en">Through my <span class="sr-only">lens</span></span>
-          <span class="fr">À travers mon <span class="sr-only">objectif</span></span>
+          <span class="en">Through my <span class="visually-hidden">lens</span></span>
+          <span class="fr">À travers mon <span class="visually-hidden">objectif</span></span>
         </h1>
         <button type="button" class="fun-cam camera-trigger" data-fun-camera>
-          <span class="sr-only">
+          <span class="visually-hidden">
             <span class="en">Take a shot</span>
             <span class="fr">Prendre une photo</span>
           </span>
@@ -105,23 +105,23 @@ const photos = await Promise.all(
       </div>
 
       <!-- Frame counter: rolls like a camera counter when the filter changes (fun.js) -->
-      <p class="fun-frames">
+      <p class="fun-frames text-meta">
         <span class="fun-frames-count" data-fun-frames>{photos.length}</span>
         <span class="en">frames</span>
         <span class="fr">vues</span>
       </p>
     </header>
 
-    <div class="flex flex-col gap-5">
+    <div class="stack gap-5">
       <!-- Theme filter: plain radios, filtering done in CSS (fun.css, :has) -->
       <fieldset class="fun-filter">
-        <legend class="sr-only">
+        <legend class="visually-hidden">
           <span class="en">Filter photos by theme</span>
           <span class="fr">Filtrer les photos par thème</span>
         </legend>
         {
           themes.map((t, i) => (
-            <label class="fun-filter-option">
+            <label class="fun-filter-option text-caption">
               <input type="radio" name="fun-theme" value={t.id} checked={i === 0} />
               <span class="en">{t.en}</span>
               <span class="fr">{t.fr}</span>

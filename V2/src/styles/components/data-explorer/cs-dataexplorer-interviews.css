@@ -61,10 +61,6 @@
 
 .cs-de-quote-text p {
   margin: 0;
-  font-family: var(--serif);
-  letter-spacing: var(--letter-spacing-serif);
-  font-size: clamp(var(--font-size-20), 1.8vw, var(--font-size-22));
-  line-height: 1.35;
 }
 
 .cs-de-quote-label {
@@ -74,7 +70,6 @@
   margin: var(--space-3) 0 var(--space-0);
   padding-top: var(--space-3);
   border-top: 1px solid var(--border);
-  font-size: var(--font-size-14);
   color: var(--muted);
 }
 
@@ -85,7 +80,6 @@
 
 .cs-de-interviews-note {
   margin-top: var(--space-3);
-  font-size: var(--font-size-14);
   color: var(--muted);
 }
 
@@ -127,7 +121,7 @@
   overflow: hidden;
 }
 
-/* ---------- Animation states (guard: see global.css) ---------- */
+/* ---------- Animation states (guard: see base.css) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
   .js .cs-de-interviews .cs-de-quote {

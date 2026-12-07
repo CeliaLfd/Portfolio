@@ -1,5 +1,5 @@
 /* ============================================
-   POSTCARD (src/components/Postcard.astro, src/styles/postcard.css)
+   POSTCARD (src/components/Postcard.astro, src/styles/components/postcard.css)
    - The postmark carries today's date, the month in Roman numerals as on
      old French postmarks (18 · XI · 26)
    - It lands on the stamp once the card is in view (is-stamped)

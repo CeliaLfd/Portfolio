@@ -1,5 +1,5 @@
 /* ============================================
-   PENCIL LOOP (src/components/PencilLoop.astro, src/styles/pencil-loop.css)
+   PENCIL LOOP (src/components/PencilLoop.astro, src/styles/components/pencil-loop.css)
    The loop stretches with its text and keeps a constant stroke width, so
    its dash length lives in screen pixels: measure it on screen (--length),
    then draw it once the text is in view.

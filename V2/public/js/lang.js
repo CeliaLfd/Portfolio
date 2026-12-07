@@ -1,6 +1,6 @@
 /* ============================================
    LANGUAGE TOGGLE
-   Visible text: .en / .fr spans, shown by the body class (global.css).
+   Visible text: .en / .fr spans, shown by the body class (base.css).
    Attributes: data-alt-fr → alt, data-label-fr → aria-label,
    <title data-fr> → document.title (WCAG 3.1.2). The English value is
    kept in data-alt-en / data-label-en / data-en on the first swap.

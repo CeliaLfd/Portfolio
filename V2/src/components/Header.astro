@@ -3,7 +3,7 @@
    HEADER
    Logo (inspector on hover, header.js) · nav · frame counter (home only,
    frame-counter.js) · view switch (Designer / Engineer) · language toggle.
-   Styles: src/styles/header.css
+   Styles: src/styles/components/header.css
 ============================================ */
 import ViewSwitch from "./ViewSwitch.astro";
 
@@ -17,13 +17,13 @@ const isWork = !isFun;
   <!-- Logo: crop marks at rest; on hover or keyboard focus it is selected like
        a layer in Figma, then inspected like an element in DevTools -->
   <a href="/" class="site-logo">
-    <!-- Full name in the sr-only text, so no stray space after "CL" -->
+    <!-- Full name in the visually hidden text, so no stray space after "CL" -->
     <span class="site-logo-mark" aria-hidden="true"
       >CL<span class="site-logo-crop"><i></i><i></i><i></i><i></i></span><span
         class="site-logo-select"><i></i><i></i><i></i><i></i></span
       ><span class="site-logo-tag" data-logo-tag></span></span
     >
-    <span class="sr-only">
+    <span class="visually-hidden">
       <span class="en">CL, Célia Lafond, home</span>
       <span class="fr">CL, Célia Lafond, accueil</span>
     </span>
@@ -31,7 +31,7 @@ const isWork = !isFun;
 
   <!-- Nav: a thin bar marks the current page; header.js sends a drop from it
        to the hovered or focused link -->
-  <nav class="site-nav" aria-label="Main" data-nav>
+  <nav class="site-nav text-label" aria-label="Main" data-nav>
     <a href="/#work" class:list={{ active: isWork }} aria-current={isWork ? "page" : undefined}>
       <span class="en">Work</span>
       <span class="fr">Projets</span>
@@ -44,17 +44,17 @@ const isWork = !isFun;
     <!-- Fun leads to the "Off frame" section of the home page -->
     <a href="/#off" class:list={{ active: isFun }} aria-current={isFun ? "page" : undefined}>Fun</a>
     <a href="/assets/CeliaLafond_CV_EN.pdf?v=2" target="_blank" rel="noopener" class="en">
-      Resume<span class="sr-only"> (PDF, opens in a new tab)</span>
+      Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span>
     </a>
     <a href="/assets/CeliaLafond_CV_FR.pdf?v=2" target="_blank" rel="noopener" class="fr">
-      CV<span class="sr-only"> (PDF, nouvel onglet)</span>
+      CV<span class="visually-hidden"> (PDF, nouvel onglet)</span>
     </a>
   </nav>
 
   <div class="site-header-tools">
     <!-- Frame counter: rolls to the section being read (home only) -->
     <!-- Decorative: every section already has its own heading -->
-    <p class="frame-counter" data-frame-counter aria-hidden="true" hidden>
+    <p class="frame-counter text-meta" data-frame-counter aria-hidden="true" hidden>
       <span class="en">Frame</span>
       <span class="fr">Vue</span>
       <span class="frame-counter-value" data-frame-counter-value>01</span>

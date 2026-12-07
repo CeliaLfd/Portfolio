@@ -169,8 +169,6 @@
 .site-nav a {
   position: relative;
   padding: var(--space-1) 0;
-  font-size: var(--font-size-14);
-  font-weight: 500;
   color: var(--muted);
   transition: color var(--duration) ease;
 }
@@ -230,10 +228,6 @@
   padding: var(--space-0) var(--space-1);
   border: 1px solid var(--ink);
   border-radius: 2px;
-  font-family: var(--mono);
-  font-size: var(--font-size-12);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .frame-counter-value {

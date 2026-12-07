@@ -14,7 +14,6 @@
   background: var(--ink);
   color: var(--background);
   font: inherit;
-  font-size: var(--font-size-16);
   text-decoration: none;
   cursor: pointer;
   transition: background-color var(--duration) ease, color var(--duration) ease, box-shadow var(--duration) ease;

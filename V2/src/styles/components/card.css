@@ -40,6 +40,6 @@
   border-top-color: var(--border);
 }
 
-.card-section > .heading-label {
+.card-section-label {
   margin-top: var(--space-0);
 }

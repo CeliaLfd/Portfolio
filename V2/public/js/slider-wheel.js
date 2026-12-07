@@ -19,7 +19,7 @@ export function initSliderWheel() {
   sliders.forEach((slider, i) => {
     const label = document.createElement('span');
     label.id = `slider-label-${i + 1}`;
-    label.className = 'sr-only';
+    label.className = 'visually-hidden';
     label.innerHTML = '<span class="en">Images, scroll sideways</span><span class="fr">Images, défilement horizontal</span>';
     slider.after(label);
 

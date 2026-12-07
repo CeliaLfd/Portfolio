@@ -46,7 +46,6 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-0);
-  font-size: var(--font-size-14);
   color: var(--muted);
   margin-bottom: var(--space-3);
   transition: color 0.15s;
@@ -71,11 +70,6 @@
 }
 
 .cs-page-title {
-  font-family: var(--serif);
-  font-size: clamp(var(--font-size-24), 4vw, var(--font-size-48));
-  font-weight: 500;
-  line-height: 1.20;
-  letter-spacing: var(--letter-spacing-serif);
   margin:0 auto  var(--space-3) auto;
   text-align: center;
   text-wrap: balance;
@@ -83,7 +77,6 @@
 }
 
 .cs-page-company {
-  font-size: var(--font-size-16);
   color: var(--muted);
   margin-bottom: var(--space-5);
   text-align: center;
@@ -96,7 +89,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--font-size-14);
   color: var(--muted);
 }
 
@@ -168,15 +160,20 @@
   gap: var(--space-5);
 }
 
-
-.text-accent {
-  color: var(--ink);
-}
-
 .cs-list li:not(:last-child) {
   margin-bottom: var(--space-3);
 }
 
+
+/* Section heading: uppercase heading, then a statement (text-overline, text-lead) */
+.cs-section-heading {
+  color: var(--accent-darker);
+  margin-bottom: var(--space-3);
+}
+
+.cs-section-heading-legend {
+  color: var(--muted);
+}
 
 .cs-section p:last-child { margin-bottom: 0; }
 
@@ -229,14 +226,6 @@
   --highlight-middle: radial-gradient(ellipse 354.4% 300px at 50% 300px,
     transparent 95.9%, var(--highlight-color) 96.1%, var(--highlight-color) 99.9%, transparent 100.1%);
   display: block;
-  font-size: var(--font-size-18);
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.cs-subsection-subheading.uppercase {
-  text-transform: uppercase;
-  font-size: var(--font-size-14);
 }
 
 .cs-subsection-subheading > span {
@@ -253,7 +242,7 @@
   box-decoration-break: clone;
 }
 
-/* Marker drawn left to right when the title enters view (guard: see global.css) */
+/* Marker drawn left to right when the title enters view (guard: see base.css) */
 @media (prefers-reduced-motion: no-preference) {
   .js .cs-subsection-subheading > span {
     --highlight-progress: 0;
@@ -276,11 +265,8 @@
 }
 
 .cs-pullquote .cs-pullquote-heading {
-  font-size: var(--font-size-22);
   color: var(--ink);
   margin-bottom: 0;
-  font-family: var(--serif);
-  letter-spacing: var(--letter-spacing-serif);
 }
 
 
@@ -298,7 +284,7 @@
   background: transparent;
 }
 
-.cs-img-legend {text-align: center; font-size: var(--font-size-14); color: var(--muted); margin-top: var(--space-1);}
+.cs-img-legend {text-align: center; color: var(--muted); margin-top: var(--space-1);}
 
 .cs-img img { width: 100%; height: auto; display: block; }
 

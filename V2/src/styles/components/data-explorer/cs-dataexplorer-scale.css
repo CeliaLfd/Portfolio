@@ -6,11 +6,6 @@
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  font-family: var(--display);
-  font-size: var(--font-size-14);
-  line-height: 1.1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--muted);
   margin-bottom: var(--space-4);
 }
@@ -110,8 +105,6 @@
 }
 
 .cs-de-scale-cap {
-  font-size: var(--font-size-14);
-  line-height: 1.35;
   color: var(--muted);
   max-width: 28ch;
 }
@@ -138,16 +131,7 @@
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.cs-de-scale-why {
-  margin-top: var(--space-7);
-  font-family: var(--serif);
-  font-size: clamp(var(--font-size-24), 3vw, var(--font-size-32));
-  line-height: 1.25;
-  letter-spacing: var(--letter-spacing-serif);
-  max-width: 30ch;
-}
-
-/* Animation states (guard: see global.css) */
+/* Animation states (guard: see base.css) */
 @media (prefers-reduced-motion: no-preference) {
   .js .cs-de-scale-band .cs-de-scale-grid span.on {
     background: var(--border);
@@ -219,14 +203,6 @@
   height: var(--space-4);
 }
 
-.cs-de-timeline-title {
-  font-family: var(--serif);
-  letter-spacing: var(--letter-spacing-serif);
-  font-size: clamp(var(--font-size-20), 1.8vw, var(--font-size-24));
-  font-weight: 400;
-  line-height: 1.2;
-}
-
 .cs-de-timeline-text {
   color: var(--muted);
 }
@@ -255,7 +231,7 @@
   }
 }
 
-/* Entrance: cards then arrows, one after the other (guard: see global.css) */
+/* Entrance: cards then arrows, one after the other (guard: see base.css) */
 @media (prefers-reduced-motion: no-preference) {
   .js .cs-de-timeline .cs-de-timeline-card {
     opacity: 0;

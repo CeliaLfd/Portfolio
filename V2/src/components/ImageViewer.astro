@@ -61,7 +61,7 @@ const hasCaption = Boolean(captionEn || captionFr);
   <div class="viewer-bar">
     {
       hasTitle && (
-        <p id={titleId} class="viewer-title">
+        <p id={titleId} class="viewer-title text-subtitle">
           {titleEn && <span class="en">{titleEn}</span>}
           {titleFr && <span class="fr">{titleFr}</span>}
         </p>
@@ -72,7 +72,7 @@ const hasCaption = Boolean(captionEn || captionFr);
         zoom && (
           <button
             type="button"
-            class="viewer-zoom"
+            class="viewer-zoom text-caption"
             aria-pressed="false"
             data-viewer-zoom
           >
@@ -95,7 +95,7 @@ const hasCaption = Boolean(captionEn || captionFr);
             x2="18"
             y2="18"></line></svg
         >
-        <span class="sr-only"
+        <span class="visually-hidden"
           ><span class="en">Close</span><span class="fr">Fermer</span></span
         >
       </button>
@@ -108,7 +108,7 @@ const hasCaption = Boolean(captionEn || captionFr);
 
   {
     hasCaption && (
-      <p class="viewer-caption">
+      <p class="viewer-caption text-caption">
         {captionEn && <span class="en">{captionEn}</span>}
         {captionFr && <span class="fr">{captionFr}</span>}
       </p>

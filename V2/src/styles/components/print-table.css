@@ -93,8 +93,6 @@
 
 .print-table-count {
   min-height: 1lh;
-  font-family: var(--mono);
-  font-size: var(--font-size-12);
   color: var(--muted);
 }
 
