@@ -1,0 +1,155 @@
+/* ============================================
+   HOME (src/pages/index.astro)
+   1. Sections
+   2. Intro
+   3. Two hats
+   4. Off frame
+   5. Contact
+============================================ */
+
+/* ---------- 1. Sections ---------- */
+
+.home-section {
+  position: relative;
+  padding: var(--s6) 0;
+}
+
+@media (min-width: 750px) {
+  .home-section { padding: var(--s8) 0; }
+}
+
+.home-section.is-card { background: var(--card); }
+
+/* Marking above a title, like the edge print of a film */
+.home-edge {
+  margin-bottom: var(--s4);
+  font-family: var(--mono);
+  font-size: var(--fs-12);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-darker);
+}
+
+.home-lead {
+  margin-bottom: var(--s4);
+  font-size: var(--fs-20);
+}
+
+.text-link {
+  font-weight: 500;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat;
+  padding-bottom: var(--s0);
+  transition: background-size var(--duration) ease, color var(--duration) ease;
+}
+
+.text-link:hover {
+  background-size: 100% 100%;
+  color: var(--on-accent);
+}
+
+/* ---------- 2. Intro ---------- */
+
+.home-hero {
+  position: relative;
+  padding: var(--s5) 0 var(--s5);
+}
+
+@media (min-width: 750px) {
+  .home-hero { padding: var(--s8) 0 var(--s7); }
+}
+
+.home-hero-title {
+  max-width: 14ch;
+  font-family: var(--serif);
+  font-size: clamp(var(--fs-40), 8.5vw, var(--fs-128));
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: var(--ls-serif);
+  margin-bottom: var(--s5);
+}
+
+.home-hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.home-hero-lead {
+  max-width: 46ch;
+  margin-top: var(--s4);
+  font-size: var(--fs-20);
+}
+
+.home-hero-lead strong { font-weight: 600; }
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-top: var(--s4);
+}
+
+/* ---------- 3. Two hats ---------- */
+
+.home-hats-title {
+  font-family: var(--serif);
+  font-size: clamp(var(--fs-40), 6vw, var(--fs-64));
+  line-height: 1;
+  letter-spacing: var(--ls-serif);
+}
+
+.home-hats-title .is-code {
+  font-family: var(--mono);
+  font-size: 0.8em;
+  letter-spacing: -0.02em;
+}
+
+/* The two texts sit under their panels (TwoHats, two-hats.css) */
+.home-hats-hat {
+  margin-bottom: var(--s1);
+  font-family: var(--serif);
+  font-size: var(--fs-24);
+  font-weight: 400;
+  letter-spacing: var(--ls-serif);
+}
+
+.home-hats-hat.is-code {
+  font-family: var(--mono);
+  font-size: var(--fs-18);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* ---------- 4. Off frame ---------- */
+
+.home-off-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+
+/* ---------- 5. Contact ---------- */
+
+.home-contact {
+  position: relative;
+  padding: var(--s7) 0 var(--s6);
+}
+
+@media (min-width: 750px) {
+  .home-contact { padding: var(--s9) 0 var(--s7); }
+}
+
+/* The message of the postcard (Postcard.astro) */
+.home-contact-title {
+  max-width: 14ch;
+  font-family: var(--serif);
+  font-size: clamp(var(--fs-40), 5vw, var(--fs-64));
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: var(--ls-serif);
+}
+
+.home-contact-title em { font-style: italic; }

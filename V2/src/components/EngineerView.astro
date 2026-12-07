@@ -1,0 +1,22 @@
+---
+/* ============================================
+   ENGINEER VIEW — the layers drawn over the page in the engineer view:
+   the 12-column grid, the measured layer (component names, distances)
+   and the hover inspector. All decorative: the switch announces the view.
+   Behaviour: public/js/engineer.js · Styles: src/styles/engineer.css
+============================================ */
+---
+
+<div class="eng-grid" aria-hidden="true">
+  <div class="container">
+    {Array.from({ length: 12 }, (_, i) => <i style={`--i: ${i}`}></i>)}
+  </div>
+</div>
+<div class="eng-layer" aria-hidden="true"></div>
+<div class="eng-inspect" aria-hidden="true" hidden>
+  <div class="eng-tracks"></div>
+  <div class="eng-padding"></div>
+  <div class="eng-frame"><i></i><i></i><i></i><i></i></div>
+  <div class="eng-tip"></div>
+</div>
+<p class="sr-only" aria-live="polite" data-reading-announce></p>

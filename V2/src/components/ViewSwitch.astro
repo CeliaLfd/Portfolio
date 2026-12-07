@@ -1,0 +1,21 @@
+---
+/* ============================================
+   VIEW SWITCH — read the site as a designer or as an engineer
+   Two pressed buttons, drawn like the V1 Inspect toggle.
+   Behaviour: public/js/engineer.js · Styles: src/styles/engineer.css
+============================================ */
+---
+
+<div class="view-switch" role="group" aria-label="Reading view" data-label-fr="Mode de lecture" data-component="ViewSwitch">
+  <button type="button" data-reading-value="designer" aria-pressed="true">Designer</button>
+  <button type="button" data-reading-value="engineer" aria-pressed="false">
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <rect x="3" y="3" width="10" height="10" />
+      <rect class="view-switch-handle" x="1.5" y="1.5" width="3" height="3" />
+      <rect class="view-switch-handle" x="11.5" y="1.5" width="3" height="3" />
+      <rect class="view-switch-handle" x="1.5" y="11.5" width="3" height="3" />
+      <rect class="view-switch-handle" x="11.5" y="11.5" width="3" height="3" />
+    </svg>
+    Engineer
+  </button>
+</div>

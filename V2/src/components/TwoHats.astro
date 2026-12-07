@@ -1,0 +1,32 @@
+---
+/* ============================================
+   TWO HATS — one component, designed and built
+   Left: its spec with the tokens it uses, as in Figma (ComponentSpec),
+   with the "designer" slot under it.
+   Right: the same component, live (PhotoActions), with the "engineer"
+   slot under it. Each text lines up with its own panel.
+   Both panels are neutral: the site palette doesn't touch them.
+   Styles: src/styles/two-hats.css
+============================================ */
+import ComponentSpec from "./ComponentSpec.astro";
+import PhotoActions from "./PhotoActions.astro";
+---
+
+<div class="two-hats" data-component="TwoHats">
+  <figure class="two-hats-panel is-design">
+    <figcaption class="two-hats-tag">Figma</figcaption>
+    <ComponentSpec />
+  </figure>
+
+  <figure class="two-hats-panel is-live">
+    <figcaption class="two-hats-tag">Live</figcaption>
+    <PhotoActions />
+    <p class="two-hats-hint">
+      <span class="en">Try it: share, save, comment</span>
+      <span class="fr">Essayez&nbsp;: partager, enregistrer, commenter</span>
+    </p>
+  </figure>
+
+  <div class="two-hats-text is-design"><slot name="designer" /></div>
+  <div class="two-hats-text is-live"><slot name="engineer" /></div>
+</div>

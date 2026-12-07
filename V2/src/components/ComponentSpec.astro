@@ -1,0 +1,47 @@
+---
+/* ============================================
+   COMPONENT SPEC — the design side of "Two hats", as in Figma
+   Frozen copies of PhotoActions (the closed bar, then the open Save panel)
+   and, on the left, the tokens they use, each with a callout line to what
+   it styles. Lines are drawn from the real positions (component-spec.js);
+   the values come from the component's own CSS, so the spec cannot drift.
+   Token names: category/concept/variant (Figma), the same with "-" in CSS.
+   Styles: src/styles/component-spec.css
+============================================ */
+import PhotoActions from "./PhotoActions.astro";
+
+// In the order of their targets, top to bottom, so no line crosses another
+const TOKENS = [
+  { name: "radius/surface/closed", target: "bar", at: "6 8" },
+  { name: "color/text/on-inverse", target: "label", at: "0 50%", swatch: "--color-text-on-inverse" },
+  { name: "color/surface/inverse", target: "bar", at: "14 36", swatch: "--color-surface-inverse" },
+  { name: "duration/morph", target: "motion", at: "0 30%", value: "--duration-morph" },
+  { name: "ease/surface", target: "motion", at: "0 72%" },
+  { name: "radius/surface/open", target: "panel", at: "6 6" },
+  { name: "color/action/on-inverse", target: "check", at: "0 50%", swatch: "--color-action-on-inverse" },
+  { name: "space/3", target: "panel", at: "6 62%", gap: "--space-3" },
+  { name: "color/text/on-inverse-muted", target: "muted", at: "0 50%", swatch: "--color-text-on-inverse-muted" },
+];
+---
+
+<div class="component-spec" data-component-spec data-component="ComponentSpec">
+  <ul class="component-spec-tags" aria-label="Design tokens of the component">
+    {
+      TOKENS.map((t) => (
+        <li class="component-spec-tag" data-spec-tag data-target={t.target} data-at={t.at} data-gap={t.gap}>
+          {t.swatch && <i class="component-spec-swatch" style={`--swatch: var(${t.swatch})`} aria-hidden="true" />}
+          <span>{t.name}</span>
+          {t.value && <span class="component-spec-value" data-token-value={t.value} />}
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="component-spec-board" aria-hidden="true">
+    <div data-spec-target="bar"><PhotoActions mode="bar" /></div>
+    <div class="component-spec-motion" data-spec-target="motion"><span>on click</span></div>
+    <div data-spec-target="panel"><PhotoActions mode="save" /></div>
+  </div>
+
+  <svg class="component-spec-lines" data-spec-lines aria-hidden="true"></svg>
+</div>

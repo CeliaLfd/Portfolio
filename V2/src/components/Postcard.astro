@@ -1,0 +1,48 @@
+---
+/* ============================================
+   POSTCARD — the contact, sent from Lyon
+   Message on the left (default slot), address side on the right: a stamp
+   and its postmark (place, today's date, coordinates), then the address
+   lines (slot "address"). The postmark lands on the stamp once the card
+   is in view (postcard.js).
+   Styles: src/styles/postcard.css
+============================================ */
+---
+
+<div class="postcard" data-postcard data-component="Postcard">
+  <div class="postcard-message">
+    <slot />
+  </div>
+
+  <div class="postcard-franking" aria-hidden="true">
+    <span class="postcard-stamp">
+      <span class="postcard-stamp-paper">
+        <!-- A frame of film, the accent as its sun -->
+        <svg class="postcard-stamp-scene" viewBox="0 0 60 64">
+          <rect class="is-sky" width="60" height="64" />
+          <rect class="is-film" x="8" y="12" width="44" height="40" rx="2" />
+          <rect class="is-frame" x="14" y="18" width="32" height="28" />
+          <circle class="is-sun" cx="30" cy="32" r="7" />
+          <path class="is-holes" d="M11 15v34M49 15v34" />
+        </svg>
+        <span class="postcard-stamp-code">LYS</span>
+      </span>
+    </span>
+    <span class="postcard-postmark">
+      <span class="postcard-postmark-ring">
+        <span class="postcard-postmark-place">Lyon</span>
+        <span class="postcard-postmark-date" data-postcard-date></span>
+        <span class="postcard-postmark-detail">45.76°N 4.84°E</span>
+      </span>
+      <svg class="postcard-postmark-waves" viewBox="0 0 96 30">
+        <path d="M0 5 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" />
+        <path d="M0 15 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" />
+        <path d="M0 25 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" />
+      </svg>
+    </span>
+  </div>
+
+  <div class="postcard-address">
+    <slot name="address" />
+  </div>
+</div>

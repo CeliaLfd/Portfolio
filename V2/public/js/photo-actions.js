@@ -1,0 +1,137 @@
+/* ============================================
+   PHOTO ACTIONS (src/components/PhotoActions.astro, src/styles/photo-actions.css)
+   One surface: its size follows the view it shows (measured), its content
+   cross-fades a beat later. Focus goes into the panel and back to the
+   button that opened it. Escape or a click outside closes.
+   - Share: Copy confirms in place
+   - Save: albums toggle, their counts and the note follow
+   - Comment: Send is enabled by text, ⌘/Ctrl + Enter sends
+============================================ */
+
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export function initPhotoActions() {
+  document.querySelectorAll('[data-photo-actions]').forEach(setup);
+}
+
+function setup(root) {
+  const surface = root.querySelector('[data-pa-surface]');
+  const views = Object.fromEntries([...root.querySelectorAll('[data-view]')].map((v) => [v.dataset.view, v]));
+  let current = 'bar';
+  let opener = null;
+
+  const fit = () => {
+    const view = views[current];
+    surface.style.width = `${view.offsetWidth}px`;
+    surface.style.height = `${view.offsetHeight}px`;
+  };
+
+  // Opened from the keyboard, focus goes to the first control (with its
+  // ring); opened with a pointer, to the panel itself (no ring), Tab then
+  // reaches the controls
+  function show(name, { focus = true, keyboard = false } = {}) {
+    current = name;
+    Object.entries(views).forEach(([key, view]) => {
+      view.classList.toggle('is-active', key === name);
+      view.inert = key !== name;
+    });
+    surface.classList.toggle('is-open', name !== 'bar');
+    root.querySelectorAll('.photo-actions-tab').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.open === name)));
+    fit();
+    if (!focus) return;
+    const view = views[name];
+    const target = keyboard
+      ? view.querySelector('[data-autofocus]:not([hidden])') || view.querySelector('button, input, textarea')
+      : view.querySelector('textarea') || view;
+    setTimeout(() => target?.focus({ preventScroll: true }), reduceMotion() ? 0 : 160);
+  }
+
+  function close() {
+    if (current === 'bar') return;
+    show('bar', { focus: false });
+    root.querySelector(`.photo-actions-bar [data-open="${opener}"]`)?.focus({ preventScroll: true });
+  }
+
+  root.addEventListener('click', (e) => {
+    const open = e.target.closest('[data-open]');
+    if (open) {
+      if (current === 'bar') opener = open.dataset.open;
+      // A click fired by Enter or Space has no pointer detail
+      show(open.dataset.open, { keyboard: e.detail === 0 });
+    }
+    if (e.target.closest('[data-close]')) close();
+  });
+
+  root.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || current === 'bar') return;
+    e.preventDefault();
+    close();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (current !== 'bar' && !surface.contains(e.target)) close();
+  });
+
+  // Share
+  const copy = root.querySelector('[data-copy]');
+  let copyTimer = 0;
+  copy?.addEventListener('click', () => {
+    navigator.clipboard?.writeText(copy.dataset.copy).catch(() => {});
+    copy.classList.add('is-done');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => copy.classList.remove('is-done'), 1600);
+  });
+
+  // Save
+  const list = root.querySelector('[data-albums]');
+  const note = root.querySelector('[data-save-note]');
+
+  const updateNote = () => {
+    const n = list.querySelectorAll('[aria-pressed="true"]').length;
+    note.textContent = n ? `Saved in ${n} album${n > 1 ? 's' : ''}` : 'Not saved yet';
+  };
+
+  list?.addEventListener('click', (e) => {
+    const item = e.target.closest('.photo-actions-item');
+    if (!item) return;
+    const on = item.getAttribute('aria-pressed') !== 'true';
+    item.setAttribute('aria-pressed', String(on));
+    const count = item.querySelector('.photo-actions-count');
+    count.textContent = String(Number(count.textContent) + (on ? 1 : -1));
+    updateNote();
+  });
+
+  // Comment
+  const panel = views.comment;
+  const field = root.querySelector('[data-comment]');
+  const send = root.querySelector('[data-send]');
+  const sent = root.querySelector('[data-sent]');
+
+  field?.addEventListener('input', () => (send.disabled = !field.value.trim()));
+  field?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !send.disabled) send.click();
+  });
+
+  send?.addEventListener('click', () => {
+    send.classList.add('is-busy');
+    send.disabled = true;
+    setTimeout(() => {
+      send.classList.remove('is-busy');
+      panel.classList.add('is-sent');
+      sent.hidden = false;
+      fit();
+      setTimeout(() => {
+        close();
+        setTimeout(() => {
+          panel.classList.remove('is-sent');
+          sent.hidden = true;
+          field.value = '';
+        }, 450);
+      }, 1100);
+    }, 700);
+  });
+
+  show('bar', { focus: false });
+  document.fonts?.ready.then(fit);
+  new ResizeObserver(fit).observe(views.bar);
+}

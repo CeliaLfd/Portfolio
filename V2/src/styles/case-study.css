@@ -1,0 +1,388 @@
+
+
+
+
+/* ============================================
+   CASE STUDY PAGE — LAYOUT
+============================================ */
+
+.cs-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+  margin-top: var(--s4);
+  margin-bottom: var(--s4);
+}
+
+@media (min-width: 720px) {
+  .cs-page {
+    gap: var(--s8);
+    margin-top: var(--s5);
+    margin-bottom: 40vh;
+  }
+}
+
+
+
+/* ============================================
+   CASE STUDY — MAIN CONTENT
+============================================ */
+
+.cs-main {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--content);
+  margin-left: auto;
+  margin-right: auto;
+  gap: var(--s6);
+}
+@media (min-width: 720px) {
+  .cs-main {
+    gap: calc(var(--s6) * 2);
+  }
+}
+
+.cs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s0);
+  font-size: var(--fs-14);
+  color: var(--muted);
+  margin-bottom: var(--s2);
+  transition: color 0.15s;
+}
+
+@media (min-width: 720px) {
+  .cs-back {
+     margin-bottom: var(--s4);
+  }
+}
+
+.cs-back:hover { color: var(--ink); }
+
+.cs-back svg {
+  width: var(--s2);
+  height: var(--s2);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cs-page-title {
+  font-family: var(--serif);
+  font-size: clamp(var(--fs-24), 4vw, var(--fs-48));
+  font-weight: 500;
+  line-height: 1.20;
+  letter-spacing: var(--ls-serif);
+  margin:0 auto  var(--s2) auto;
+  text-align: center;
+  text-wrap: balance;
+  width: 95%;
+}
+
+.cs-page-company {
+  font-size: var(--fs-16);
+  color: var(--muted);
+  margin-bottom: var(--s4);
+  text-align: center;
+}
+
+
+.cs-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-14);
+  color: var(--muted);
+}
+
+/* ============================================
+   HERO SUMMARY
+============================================ */
+
+.cs-hero-image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: var(--bg-image);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.cs-hero-image img,
+.cs-hero-image video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs-hero-summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s0);
+  margin-top: var(--s5);
+}
+
+@media (min-width: 720px) {
+  .cs-hero-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cs-summary-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s0);
+}
+
+.cs-summary-col > .card:last-child {
+  flex-grow: 1;
+}
+
+
+/* ============================================
+   CASE STUDY — CONTENT SECTIONS
+============================================ */
+
+
+@media (min-width: 980px) {
+  .cs-section {
+    --img-offsite: var(--s5);
+    margin-left: var(--img-offsite);
+    margin-right: var(--img-offsite);
+  }
+}
+
+@media (min-width: 1300px) {
+  .cs-section {
+    --img-offsite: var(--s5);
+  }
+}
+
+.cs-section-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+
+.text-accent {
+  color: var(--ink);
+}
+
+.cs-list li:not(:last-child) {
+  margin-bottom: var(--s2);
+}
+
+
+.cs-section p:last-child { margin-bottom: 0; }
+
+.cs-section em { font-style: italic; }
+
+
+.cs-subsections { 
+  display: flex;
+  flex-direction: column; 
+  gap: var(--s5) 
+}
+
+@media (min-width: 720px) {
+  .cs-subsections { 
+    gap: var(--s7) 
+  }
+}
+
+.cs-subsection {
+  display: inline-grid;
+  gap: var(--s3) var(--s4);
+}
+
+.cs-subsection-grid {
+  display: inline-grid;
+  gap: var(--s3) var(--s4);
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+}
+
+/* Subsection title, highlighted with an animated marker stroke.
+   The stroke is 12px high with half-circle ends (6px radius) and follows a
+   slight upward arc (3px). It is built from three background layers so the
+   ends keep their 6px radius whatever the title length:
+   left cap · stretched arc · right cap. Colour: --underline-background at 30%.
+   The layers are gradients, not data-URI SVGs, because an SVG in url()
+   cannot read CSS variables. */
+@property --hl-p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+.cs-subsection-subheading {
+  --underline-background: var(--accent);
+  --hl-color: color-mix(in srgb, var(--underline-background) 30%, transparent);
+
+  --hl-cap-l: radial-gradient(circle 6px at 100% 9px, var(--hl-color) 5.5px, transparent 6px);
+  --hl-cap-r: radial-gradient(circle 6px at 0 9px, var(--hl-color) 5.5px, transparent 6px);
+  /* Slice of a large elliptical ring: outer edge 0 → 3px, inner edge 12 → 15px */
+  --hl-mid: radial-gradient(ellipse 354.4% 300px at 50% 300px,
+    transparent 95.9%, var(--hl-color) 96.1%, var(--hl-color) 99.9%, transparent 100.1%);
+  display: block;
+  font-size: var(--fs-18);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.cs-subsection-subheading.uppercase {
+  text-transform: uppercase;
+  font-size: var(--fs-14);
+}
+
+.cs-subsection-subheading > span {
+  --hl-p: 1;
+  padding: 0 var(--s0);
+  background-image: var(--hl-cap-l), var(--hl-mid), var(--hl-cap-r);
+  background-repeat: no-repeat;
+  background-size: 6px 15px, calc((100% - 12px) * var(--hl-p)) 15px, 6px 15px;
+  background-position:
+    left 0 bottom 1px,
+    left 6px bottom 1px,
+    left calc(6px + (100% - 6px) * var(--hl-p)) bottom 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Marker drawn left to right when the title enters view (guard: see global.css) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .cs-subsection-subheading > span {
+    --hl-p: 0;
+    background-image: none;
+    transition: --hl-p 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  }
+
+  .js .cs-subsection-subheading.is-lit > span {
+    --hl-p: 1;
+    background-image: var(--hl-cap-l), var(--hl-mid), var(--hl-cap-r);
+  }
+}
+
+
+
+.cs-pullquote {
+  padding: var(--s3) var(--s3);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.cs-pullquote .cs-pullquote-heading {
+  font-size: var(--fs-22);
+  color: var(--ink);
+  margin-bottom: 0;
+  font-family: var(--serif);
+  letter-spacing: var(--ls-serif);
+}
+
+
+
+.cs-img {
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-image);
+}
+.cs-img.hollow {
+  border: 1px solid var(--border);
+}
+.cs-img.transparent {
+  background: transparent;
+}
+
+.cs-img-legend {text-align: center; font-size: var(--fs-14); color: var(--muted); margin-top: var(--s1);}
+
+.cs-img img { width: 100%; height: auto; display: block; }
+
+/* Video rendered as a still-looking image: no controls, no interaction */
+.cs-img video {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.cs-img video::-webkit-media-controls { display: none !important; }
+.cs-img video::-webkit-media-controls-start-playback-button { display: none !important; }
+
+/* Play / pause button added by play-on-view.js (WCAG 2.2.2) */
+.has-video-control { position: relative; }
+
+.video-control {
+  position: absolute;
+  right: var(--s1);
+  bottom: var(--s1);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--s4);
+  height: var(--s4);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.15s;
+}
+
+.video-control:hover { opacity: 1; }
+
+.video-control svg {
+  width: var(--s2);
+  height: var(--s2);
+  fill: currentColor;
+}
+
+.video-control[data-state="playing"] .video-control-play,
+.video-control[data-state="paused"] .video-control-pause { display: none; }
+
+.cs-img-grid {
+  display: grid;
+  gap: var(--s1);
+}
+
+.cs-img-grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+@media (max-width: 720px) {
+  [class^="cs-img-grid-"]{
+    grid-template-columns: 1fr; 
+  }
+}
+
+
+
+/* ============================================
+   IMAGE LIGHTBOX (the viewer itself: viewer.css)
+============================================ */
+
+/* 750px = --bp-mobile */
+@media (min-width: 750px) {
+  .cs-img img { cursor: zoom-in; }
+}
+
+/* ============================================
+   CASE STUDY — CARDS (encarts)
+============================================ */
+
+.cs-cards {
+  display: grid;
+  gap: var(--s2);
+}
+
+.cs-cards-2 {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.cs-cards-3 {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}

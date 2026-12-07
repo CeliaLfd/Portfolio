@@ -1,0 +1,373 @@
+/* ============================================
+   DOUBLE EXPOSURE (src/components/DoubleExposure.astro,
+   public/js/double-exposure.js)
+   1. Frame and the demo's design tokens
+   2. Figma side: the Button, default and hover, annotated with its tokens
+   3. Code side: tokens.css then button.css
+   4. Tags, boundary, Istanbul ferry, range
+============================================ */
+
+/* ---------- 1. Frame and tokens ---------- */
+
+.double-exposure {
+  /* The demo's tokens, with design system names (category-concept-variant,
+     then state). They point to the site's own tokens, so they follow the
+     ambiance like everything else. The CSS shown on the code side is the
+     CSS below (.ds-button). */
+  --color-surface-action: var(--ink);
+  --color-surface-action-hover: var(--accent);
+  --color-text-on-action: var(--on-accent);
+  --space-sm: var(--s1);
+  --space-md: var(--s2);
+  --radius-full: var(--radius-pill);
+  --font-size-md: var(--fs-16);
+
+  /* Annotations: Figma's purple */
+  --spec: #9747FF;
+  --spec-len: 28px;
+
+  --x: 50%;
+  position: relative;
+  height: 420px;
+  margin-top: var(--s4);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  user-select: none;
+}
+
+@media (max-width: 749px) {
+  .double-exposure { height: 300px; }
+}
+
+.double-exposure-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+}
+
+/* ---------- 2. Figma side ---------- */
+
+/* Canvas with a dot grid, the component sits in a frame */
+.double-exposure-design {
+  justify-items: start;
+  padding-left: 4%;
+  background:
+    radial-gradient(var(--border) 1px, transparent 1.5px) 0 0 / var(--s2) var(--s2),
+    var(--surface);
+}
+
+.exposure-sheet {
+  padding: var(--s2) var(--s3) var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--card);
+}
+
+.exposure-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s1);
+  font-size: var(--fs-14);
+}
+
+.exposure-title strong { font-weight: 600; }
+
+.exposure-title > span {
+  font-family: var(--mono);
+  font-size: var(--fs-10);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* The two states, one under the other, with room for the annotations */
+.exposure-board {
+  display: grid;
+  justify-items: start;
+  row-gap: 64px;
+  padding: 52px 172px 58px 112px;
+}
+
+@media (max-width: 749px) {
+  .exposure-board { zoom: 0.72; }
+}
+
+.spec-anchor {
+  position: relative;
+  display: flex;
+}
+
+/* The component, styled with the tokens shown on the code side */
+.ds-button {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-action);
+  color: var(--color-text-on-action);
+  font-family: var(--sans);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.ds-button.is-hover { background: var(--color-surface-action-hover); }
+
+/* Annotation: a token tag and an arrow whose tip lands on (--at-x, --at-y),
+   measured from the top left corner of the button */
+.spec {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.spec-line {
+  position: relative;
+  flex: none;
+  background: var(--spec);
+}
+
+.spec-line::after {
+  content: "";
+  position: absolute;
+  border: 4px solid transparent;
+}
+
+/* Tag on the left or on the right, horizontal arrow */
+.spec.is-left,
+.spec.is-right {
+  top: var(--at-y);
+  translate: 0 -50%;
+}
+
+.spec.is-left { right: calc(100% - var(--at-x)); }
+.spec.is-right { left: var(--at-x); flex-direction: row-reverse; }
+
+.spec.is-left .spec-line,
+.spec.is-right .spec-line {
+  width: var(--spec-len);
+  height: 1px;
+}
+
+.spec.is-left .spec-line::after,
+.spec.is-right .spec-line::after {
+  top: 50%;
+  translate: 0 -50%;
+  border-block-width: 3.5px;
+}
+
+.spec.is-left .spec-line::after { right: -1px; border-right: 0; border-left: 6px solid var(--spec); }
+.spec.is-right .spec-line::after { left: -1px; border-left: 0; border-right: 6px solid var(--spec); }
+
+/* Tag above or below, vertical arrow */
+.spec.is-top,
+.spec.is-bottom {
+  left: var(--at-x);
+  translate: -50% 0;
+  flex-direction: column;
+}
+
+.spec.is-top { bottom: calc(100% - var(--at-y)); }
+.spec.is-bottom { top: var(--at-y); flex-direction: column-reverse; }
+
+.spec.is-top .spec-line,
+.spec.is-bottom .spec-line {
+  width: 1px;
+  height: calc(var(--spec-len) * 0.8);
+}
+
+.spec.is-top .spec-line::after,
+.spec.is-bottom .spec-line::after {
+  left: 50%;
+  translate: -50% 0;
+  border-inline-width: 3.5px;
+}
+
+.spec.is-top .spec-line::after { bottom: -1px; border-bottom: 0; border-top: 6px solid var(--spec); }
+.spec.is-bottom .spec-line::after { top: -1px; border-top: 0; border-bottom: 6px solid var(--spec); }
+
+/* The tag: a Figma variable chip */
+.spec-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  font-family: var(--mono);
+  font-size: var(--fs-10);
+  line-height: 1.2;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+/* Spacing, measured inside the button: right padding, bottom padding */
+.spec-gap {
+  position: absolute;
+  color: var(--spec);
+}
+
+.spec-gap::before,
+.spec-gap::after {
+  content: "";
+  position: absolute;
+}
+
+.spec-gap.is-x {
+  top: 50%;
+  right: 0;
+  width: var(--space-md);
+  border-top: 1px solid;
+}
+
+.spec-gap.is-x::before,
+.spec-gap.is-x::after {
+  top: -4px;
+  height: 7px;
+  border-left: 1px solid;
+}
+
+.spec-gap.is-x::before { left: 0; }
+.spec-gap.is-x::after { right: 0; }
+
+.spec-gap.is-y {
+  bottom: 0;
+  left: 50%;
+  height: var(--space-sm);
+  border-left: 1px solid;
+}
+
+.spec-gap.is-y::before,
+.spec-gap.is-y::after {
+  left: -4px;
+  width: 7px;
+  border-top: 1px solid;
+}
+
+.spec-gap.is-y::before { top: 0; }
+.spec-gap.is-y::after { bottom: 0; }
+
+/* Color chip, like in Figma's panel and in a code editor */
+.exposure-swatch {
+  display: inline-block;
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.4em;
+  vertical-align: -0.1em;
+  border-radius: 2px;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+}
+
+/* ---------- 3. Code side ---------- */
+
+.double-exposure-code {
+  justify-items: end;
+  padding-right: 4%;
+  background: var(--film);
+  color: var(--film-text);
+  clip-path: inset(0 0 0 var(--x));
+}
+
+.exposure-code {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-12);
+  line-height: 20px;
+}
+
+.exposure-code .is-comment { color: var(--film-muted); }
+.exposure-code .is-selector { font-weight: 500; }
+.exposure-code .is-token { color: var(--accent-film); }
+
+@media (max-width: 749px) {
+  .exposure-code { font-size: 0.5625rem; line-height: 14px; }
+}
+
+/* ---------- 4. Tags, boundary, ferry, range ---------- */
+
+.double-exposure-tag {
+  position: absolute;
+  top: var(--s2);
+  padding: var(--s0) var(--s1);
+  border-radius: var(--radius-pill);
+  font-family: var(--mono);
+  font-size: var(--fs-10);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 749px) {
+  .double-exposure-tag { top: var(--s1); }
+}
+
+.double-exposure-tag.is-design { left: var(--s2); background: var(--surface); color: var(--ink); }
+.double-exposure-tag.is-code { right: var(--s2); background: color-mix(in srgb, var(--film-text) 14%, transparent); color: var(--film-text); }
+
+/* The boundary and its knob */
+.double-exposure-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.double-exposure-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--s4);
+  height: var(--s4);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-16);
+  translate: -50% -50%;
+}
+
+.double-exposure-ferry {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--s6);
+  translate: -50% -62%;
+  rotate: var(--tilt, 0deg);
+}
+
+.ferry-hull { fill: var(--accent); }
+.ferry-cabin { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; }
+.ferry-window, .ferry-stack { fill: var(--ink); }
+.ferry-wake { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; }
+
+/* Istanbul only: the ferry */
+
+[data-ambiance="istanbul"] .double-exposure-knob { display: none; }
+[data-ambiance="istanbul"] .double-exposure-ferry { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .double-exposure-ferry { transition: rotate 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+
+/* Invisible range on top: mouse, touch and arrow keys */
+.double-exposure-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.double-exposure:has(.double-exposure-range:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: var(--s0);
+}

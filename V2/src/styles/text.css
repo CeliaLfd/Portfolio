@@ -1,0 +1,65 @@
+/* ============================================
+   UTILITARY CLASSES
+============================================ */
+
+.text-align-center {
+  text-align: center;
+}
+
+
+/* ============================================
+   TYPOGRAPHY
+============================================ */
+
+
+.cs-section-heading {
+  font-size: var(--fs-14);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-darker);
+  font-weight: 450;
+  margin-bottom: var(--s2);
+}
+
+.cs-section-heading-legend {
+  font-size: clamp(var(--fs-20), 2.8vw, var(--fs-32));
+  line-height: 1.35;
+  font-family: var(--serif);
+  letter-spacing: var(--ls-serif);
+  color: var(--muted);
+}
+
+.heading-label {
+  font-size: var(--fs-14);
+  color: var(--muted);
+  font-weight: 500;
+}
+.heading-label.uppercase {
+  text-transform: uppercase;
+  font-size: var(--fs-12);
+}
+
+.cs-subsection-heading {
+  font-size: clamp(var(--fs-20), 2.2vw, var(--fs-24));
+  font-family: var(--serif);
+  letter-spacing: var(--ls-serif);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.card-heading {
+  font-size: clamp(var(--fs-18), 2.2vw, var(--fs-20));
+  line-height: 1.35;
+  font-family: var(--serif);
+  letter-spacing: var(--ls-serif);
+  font-weight: 500;
+}
+
+.body-sm {
+  font-size: var(--fs-16);
+  line-height: 1.45;
+}
+
+.paragraph {
+  margin-bottom: var(--s1);
+}

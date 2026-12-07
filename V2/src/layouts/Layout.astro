@@ -1,0 +1,124 @@
+---
+import EngineerView from "../components/EngineerView.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import ImageViewer from "../components/ImageViewer.astro";
+import Analytics from "@vercel/analytics/astro";
+import "../styles/style.css";
+
+interface Props {
+  title: string;
+  /** French page title, swapped in by lang.js (defaults to title) */
+  titleFr?: string;
+  description?: string;
+  noindex?: boolean;
+  /** Id of an element the first frame must wait for (page transitions:
+      the case study hero, so the cover always has somewhere to land) */
+  expectId?: string;
+}
+
+const {
+  title,
+  titleFr,
+  description = "Célia Lafond, a Senior Product Designer & Frontend Engineer. Designing new experiences and modernizing legacy ones.",
+  noindex = false,
+  expectId,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-reading="designer">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        if (!("IntersectionObserver" in window)) return;
+        if (!("noModule" in HTMLScriptElement.prototype)) return;
+        root.classList.add("js");
+        addEventListener(
+          "error",
+          (e) => {
+            const src = e.filename || (e.target && e.target.src) || "";
+            if (src.includes("/js/")) root.classList.remove("js");
+          },
+          true,
+        );
+      })();
+    </script>
+    <script is:inline>
+      // Reading view before the first paint (engineer.js takes over):
+      // the engineer view is kept for the visit.
+      try {
+        if (sessionStorage.getItem("portfolio-reading") === "engineer") {
+          document.documentElement.dataset.reading = "engineer";
+        }
+      } catch (e) {}
+    </script>
+    <script is:inline>
+      // Page transitions (transitions.css): while a page arrives with a view
+      // transition, the cover taking part in it skips the scroll reveal.
+      // Inline in <head> so the listener exists before the first frame.
+      // A skipped transition (tab hidden, etc.) rejects its promises:
+      // expected, so caught on both the leaving and the arriving page.
+      const quiet = (vt) => {
+        vt.ready.catch(() => {});
+        vt.updateCallbackDone.catch(() => {});
+        return vt.finished.catch(() => {});
+      };
+      addEventListener("pageswap", (e) => e.viewTransition && quiet(e.viewTransition));
+      addEventListener("pagereveal", (e) => {
+        if (!e.viewTransition) return;
+        const root = document.documentElement;
+        root.classList.add("vt-in");
+        quiet(e.viewTransition).then(() => root.classList.remove("vt-in"));
+      });
+    </script>
+    <!-- Page transitions opt-in (rest in transitions.css). Inline and unprocessed:
+         the arriving page must have it from its very first frame, which a
+         bundled stylesheet doesn't guarantee (in dev it can be swapped by JS) -->
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
+    {expectId && <link rel="expect" href={`#${expectId}`} blocking="render" />}
+    <title data-fr={titleFr}>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Caveat:wght@500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <Analytics />
+  </head>
+  <body class="lang-en">
+    <script is:inline>
+      try {
+        if (localStorage.getItem("portfolio-lang") === "fr") {
+          document.body.classList.replace("lang-en", "lang-fr");
+          document.documentElement.lang = "fr";
+          // French tab title right away, not after main.js loads
+          const t = document.querySelector("title[data-fr]");
+          if (t) {
+            t.dataset.en = t.textContent;
+            document.title = t.dataset.fr;
+          }
+        }
+      } catch (e) {}
+    </script>
+    <Header />
+    <slot />
+    <Footer />
+    <EngineerView />
+    <ImageViewer id="imgModal" />
+    <script type="module" src="/js/main.js" is:inline></script>
+  </body>
+</html>

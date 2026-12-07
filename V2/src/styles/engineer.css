@@ -1,0 +1,238 @@
+/* ============================================
+   ENGINEER VIEW (public/js/engineer.js, ViewSwitch.astro, EngineerView.astro)
+   Colors of the V1 Inspect mode. Kept light: the grid, the names of the
+   main components and the distances stay on; the rest waits for the hover.
+   1. View switch   2. Grid   3. Names and distances   4. Hover inspector
+============================================ */
+
+:root {
+  --eng-line: var(--accent);
+  --eng-strong: var(--accent-darker);
+  --eng-tip-key: hsl(34 10% 66%);
+  --eng-tip-token: color-mix(in srgb, var(--accent) 70%, white);
+  --eng-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- 1. View switch: the V1 Inspect toggle, split in two ---------- */
+
+.view-switch {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-family: var(--mono);
+  font-size: var(--fs-12);
+}
+
+.view-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: var(--s0) var(--s2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--duration) ease, background-color var(--duration) ease;
+}
+
+.view-switch button:hover { color: var(--ink); }
+.view-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.view-switch [data-reading-value="designer"][aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+/* Darker accent: white text keeps its contrast */
+.view-switch [data-reading-value="engineer"][aria-pressed="true"] { background: var(--eng-strong); color: var(--on-accent); }
+
+.view-switch svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.view-switch-handle { fill: var(--bg); }
+.view-switch [aria-pressed="true"] .view-switch-handle { fill: var(--eng-strong); }
+
+@media (max-width: 749px) {
+  .view-switch button { padding-inline: var(--s1); }
+}
+
+kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: var(--s0);
+  font-family: var(--mono);
+  font-size: 0.95em;
+}
+
+/* ---------- 2. Grid: gutters and 12 tracks (4 on mobile), rising one by one ---------- */
+
+.eng-grid { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.eng-grid .container { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--layout-gutter); height: 100%; }
+
+.eng-grid .container::before,
+.eng-grid .container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--layout-gutter);
+  border-inline: 1px dashed color-mix(in srgb, var(--eng-line) 35%, transparent);
+  background: color-mix(in srgb, var(--eng-line) 4%, transparent);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.eng-grid .container::before { left: 0; }
+.eng-grid .container::after { right: 0; }
+
+.eng-grid i {
+  border-inline: 1px solid color-mix(in srgb, var(--eng-line) 20%, transparent);
+  background: color-mix(in srgb, var(--eng-line) 3%, transparent);
+  transform-origin: top;
+  scale: 1 0;
+}
+
+[data-reading="engineer"] .eng-grid .container::before,
+[data-reading="engineer"] .eng-grid .container::after { opacity: 1; }
+
+[data-reading="engineer"] .eng-grid i {
+  scale: 1 1;
+  transition: scale 0.5s var(--eng-ease) calc(var(--i) * 25ms);
+}
+
+@media (max-width: 749px) {
+  .eng-grid .container { grid-template-columns: repeat(4, 1fr); }
+  .eng-grid i:nth-child(n + 5) { display: none; }
+}
+
+/* ---------- 3. Names of the main components, distances between blocks ---------- */
+
+[data-reading="engineer"] [data-eng-named] {
+  outline: 1px dashed color-mix(in srgb, var(--eng-line) 60%, transparent);
+  outline-offset: 3px;
+}
+
+[data-reading="engineer"] :is(section, .site-header)[data-eng-named] { outline-offset: -1px; }
+
+/* Same tag as the logo's */
+.eng-name {
+  position: absolute;
+  top: -9px;
+  left: var(--s1);
+  z-index: 95;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--eng-strong);
+  color: var(--on-accent);
+  font-family: var(--mono);
+  font-size: var(--fs-10);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+section > .eng-name { top: auto; right: var(--layout-gutter); bottom: var(--s1); left: auto; }
+.site-header > .eng-name { top: calc(100% + 6px); left: var(--layout-gutter); }
+
+/* Distances, in page coordinates */
+.eng-layer { position: absolute; top: 0; left: 0; z-index: 92; width: 100%; pointer-events: none; }
+
+.eng-redline {
+  position: absolute;
+  width: 9px;
+  border-block: 1px solid var(--eng-strong);
+  transform-origin: top;
+}
+
+.eng-redline::before { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; border-left: 1px solid var(--eng-strong); }
+
+.eng-redline span {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  translate: 0 -50%;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--eng-strong);
+  color: var(--on-accent);
+  font-family: var(--mono);
+  font-size: var(--fs-10);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Entrance after the grid: names, then distances */
+.eng-name,
+.eng-redline { opacity: 0; }
+
+.eng-name { transition: opacity 0.15s ease; }
+.eng-redline { scale: 1 0; transition: opacity 0.15s ease, scale 0.4s var(--eng-ease); }
+
+[data-reading="engineer"] .eng-name { opacity: 1; transition-delay: 0.3s; }
+[data-reading="engineer"] .eng-redline { opacity: 1; scale: 1 1; transition-delay: 0.35s; }
+
+/* ---------- 4. Hover inspector: frame with handles, padding, grid tracks ---------- */
+
+.eng-inspect { position: fixed; inset: 0; z-index: 99; pointer-events: none; }
+.eng-inspect[hidden] { display: none; }
+.eng-inspect > *, .eng-track { position: fixed; box-sizing: border-box; }
+
+.eng-track {
+  border-inline: 1px solid color-mix(in srgb, var(--eng-line) 25%, transparent);
+  background: color-mix(in srgb, var(--eng-line) 7%, transparent);
+}
+
+.eng-padding { border-style: solid; border-color: color-mix(in srgb, var(--eng-line) 16%, transparent); }
+.eng-frame { border: 1.5px solid var(--eng-line); }
+
+.eng-frame i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--eng-line);
+  background: var(--bg);
+}
+
+.eng-frame i:nth-child(1) { top: -4.25px; left: -4.25px; }
+.eng-frame i:nth-child(2) { top: -4.25px; right: -4.25px; }
+.eng-frame i:nth-child(3) { bottom: -4.25px; left: -4.25px; }
+.eng-frame i:nth-child(4) { right: -4.25px; bottom: -4.25px; }
+
+.eng-tip {
+  top: 0;
+  left: 0;
+  padding: var(--s1) 10px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: var(--fs-12);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.eng-tip-size,
+.eng-tip-key { color: var(--eng-tip-key); }
+.eng-tip-key { display: inline-block; min-width: 9ch; }
+.eng-tip-token { color: var(--eng-tip-token); }
+
+.eng-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border: 1px solid hsl(0 0% 100% / 0.3);
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eng-grid i,
+  .eng-grid .container::before,
+  .eng-grid .container::after,
+  .eng-name,
+  .eng-redline { transition: none !important; }
+}

@@ -1,0 +1,32 @@
+---
+/* ============================================
+   FILM STRIP — a perforated band whose frames scroll sideways
+   Drag with the mouse, scroll or swipe; the scrubber shows the position
+   (film-strip.js). Each child of the slot is one frame (<li>).
+   Styles: src/styles/film-strip.css
+============================================ */
+import SectionHead from "./SectionHead.astro";
+
+interface Props {
+  id: string;
+  frame: string;
+  number: string;
+  titleEn: string;
+  titleFr: string;
+  countEn?: string;
+  countFr?: string;
+}
+
+const { id, frame, number, titleEn, titleFr, countEn, countFr } = Astro.props;
+---
+
+<section class="film-strip" id={id} data-frame={frame} data-component="FilmStrip">
+  <div class="container">
+    <SectionHead number={number} titleEn={titleEn} titleFr={titleFr} countEn={countEn} countFr={countFr} />
+  </div>
+  <!-- Focusable so keyboard users can scroll it with the arrow keys -->
+  <ul class="film-strip-track" data-film-track tabindex="0" aria-label={titleEn} data-label-fr={titleFr}>
+    <slot />
+  </ul>
+  <div class="film-strip-scrubber" data-film-scrubber aria-hidden="true"></div>
+</section>

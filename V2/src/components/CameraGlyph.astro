@@ -1,0 +1,92 @@
+---
+/* ============================================
+   CAMERA GLYPH — line camera drawn like a letter (currentColor)
+   Used inside a <button class="camera-trigger" data-camera>.
+   Styles: src/styles/camera.css · Behaviour: public/js/camera.js
+   Blade and ray positions are computed here so the glyph renders
+   right without JS; the aperture geometry is shared with camera.js
+   through data attributes.
+============================================ */
+
+// Aperture: center, housing radius, open radius
+const APERTURE = { cx: 65, cy: 57, housing: 17, open: 10 };
+
+// Flash window center, origin of the burst
+const FLASH = { x: 21, y: 34.5 };
+
+const round = (n: number) => Math.round(n * 100) / 100;
+
+// Six blades: each edge of the inner hexagon (radius r, rotation phi),
+// extended until it meets the housing circle. Same maths as camera.js.
+const bladeLines = (r: number, phi: number) => {
+  const { cx, cy, housing } = APERTURE;
+  const v = [...Array(6)].map((_, k) => {
+    const a = phi + (k * Math.PI) / 3 - Math.PI / 2;
+    return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+  });
+  return v.map((a, k) => {
+    const b = v[(k + 1) % 6];
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    const ux = (b.x - a.x) / len;
+    const uy = (b.y - a.y) / len;
+    const ox = a.x - cx;
+    const oy = a.y - cy;
+    const proj = ox * ux + oy * uy;
+    const t = -proj + Math.sqrt(proj * proj - (ox * ox + oy * oy - housing * housing));
+    return { x1: round(a.x), y1: round(a.y), x2: round(a.x + ux * t), y2: round(a.y + uy * t) };
+  });
+};
+
+const blades = bladeLines(APERTURE.open, 0);
+
+// Flash rays: short strokes around the flash window, pushed outward by --dx/--dy
+const rays = [-205, -180, -150, -120, -90, -60, -30].map((deg) => {
+  const a = (deg * Math.PI) / 180;
+  return {
+    x1: round(FLASH.x + Math.cos(a) * 9),
+    y1: round(FLASH.y + Math.sin(a) * 9),
+    x2: round(FLASH.x + Math.cos(a) * 15),
+    y2: round(FLASH.y + Math.sin(a) * 15),
+    dx: round(Math.cos(a) * 16),
+    dy: round(Math.sin(a) * 16),
+  };
+});
+---
+
+<svg
+  data-component="CameraGlyph"
+  class="camera-glyph"
+  viewBox="0 0 130 100"
+  aria-hidden="true"
+  data-cx={APERTURE.cx}
+  data-cy={APERTURE.cy}
+  data-housing={APERTURE.housing}
+  data-open={APERTURE.open}
+>
+  <!-- Flash burst, drawn behind the body -->
+  <circle class="camera-glow" cx={FLASH.x} cy={FLASH.y} r="16" />
+  {
+    rays.map((r) => (
+      <line
+        class="camera-ray"
+        x1={r.x1}
+        y1={r.y1}
+        x2={r.x2}
+        y2={r.y2}
+        style={`--dx:${r.dx}px;--dy:${r.dy}px`}
+      />
+    ))
+  }
+
+  <!-- Body: one stroke weight, like a letter -->
+  <g class="camera-body">
+    <rect class="camera-button" x="90" y="8" width="18" height="8" rx="3" />
+    <path d="M38 22 l7 -10 h26 l7 10" />
+    <rect x="6" y="22" width="118" height="70" rx="12" />
+    <rect class="camera-flash" x="14" y="30" width="14" height="9" rx="2" />
+    <circle cx={APERTURE.cx} cy={APERTURE.cy} r="25" />
+    <circle class="camera-ring" cx={APERTURE.cx} cy={APERTURE.cy} r="21" />
+    <circle class="camera-housing" cx={APERTURE.cx} cy={APERTURE.cy} r={APERTURE.housing} />
+    {blades.map((l) => <line class="camera-blade" data-blade {...l} />)}
+  </g>
+</svg>

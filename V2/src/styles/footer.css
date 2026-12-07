@@ -1,0 +1,48 @@
+/* ============================================
+   FOOTER
+============================================ */
+
+.site-footer {
+  padding: var(--s4) 0;
+  margin-top: var(--s7);
+}
+
+.site-footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--s3);
+}
+
+.footer-links a {
+  font-size: var(--fs-14);
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.footer-links a:hover { color: var(--ink); }
+
+.footer-keys {
+  font-family: var(--mono);
+  font-size: var(--fs-12);
+  color: var(--muted);
+}
+
+/* No keyboard shortcut to offer on touch screens */
+@media (hover: none) {
+  .footer-keys { display: none; }
+}
+
+@media (max-width: 720px) {
+  .site-footer .container {
+    flex-direction: column;
+    gap: var(--s2);
+    text-align: center;
+  }
+
+  .footer-links { justify-content: center; }
+}

@@ -1,0 +1,177 @@
+/* ============================================
+   VARIABLES
+   Colors are semantic tokens: components only use these names.
+   Palette of the V1.
+============================================ */
+
+:root {
+  --bg:            hsl(34 47% 97%);
+  --surface:       hsl(34 21% 94%);
+  --border:        hsl(0 0% 87.8%);
+  --card:          var(--bg);
+  --ink:           hsl(53 100% 6.7%);
+  --muted:         hsl(20 4.1% 42%);
+  --accent:        hsl(13 100% 56%);
+  --accent-darker: hsl(13 100% 42%);
+  --on-accent:     hsl(0 0% 100%);
+  --accent-film:   var(--accent);
+  --duration:      200ms;
+  --duration-slow: 320ms;
+  color-scheme: light;
+
+  /* Aliases kept for existing components */
+  --selected: var(--accent);
+  --black: var(--ink);
+  --bg-image: var(--surface);
+  --bg-card: var(--card);
+}
+
+:root {
+  /* Typography */
+  --serif:   'Averia Serif Libre', 'Literata', serif;
+  --sans:    'Instrument Sans', system-ui, -apple-system, sans-serif;
+  /* Large figures and labels (no separate display font in the new identity) */
+  --display: var(--serif);
+  --mono:    'JetBrains Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo,
+             Consolas, 'Liberation Mono', monospace;
+  /* Handwritten notes (hint next to the Off frame camera) */
+  --hand:    'Caveat', 'Bradley Hand', cursive;
+
+  /* Letter spacing shared by every text set in --serif */
+  --ls-serif: -0.03em;
+
+  /* Breakpoints — read by JS (main.js).
+     var() is not allowed in @media: keep CSS media queries in sync by hand. */
+  --bp-mobile: 750px;
+
+  /* Spacing */
+  --s0:  4px;
+  --s1:  8px;
+  --s2:  16px;
+  --s3:  24px;
+  --s4:  40px;
+  --s5:  56px;
+  --s6:  80px;
+  --s7:  112px;
+  --s8:  120px;
+  --s9:  168px;
+  --s10:  180px;
+
+  /* Radius */
+  --radius: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 100px;
+
+  /* Font size */
+  --fs-10: 0.625rem;
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-22: 1.375rem;
+  --fs-24: 1.5rem;
+  --fs-32: 2rem;
+  /* Display sizes: max (or min) bounds of the fluid clamp() titles */
+  --fs-40: 2.5rem;
+  --fs-48: 3rem;
+  --fs-64: 4rem;
+  --fs-96: 6rem;
+  --fs-128: 8rem;
+
+  /* Layout */
+  --container:  1550px;
+  --content: 1400px;
+  --container-lg:  1480px;
+  --layout-gutter: var(--s2);
+  --layout-spacing-top: var(--s7);
+  --header-h:   64px;
+
+  @media (min-width: 750px) {
+    --layout-gutter: var(--s3);
+    --layout-spacing-top: var(--s9);
+  }
+}
+
+/* ============================================
+   RESET & BASE
+============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-padding-top: calc(var(--header-h) + var(--s3));
+  margin:0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-18);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  margin:0;
+}
+
+img   { display: block; max-width: 100%; height: auto; }
+a     { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Default keyboard focus ring (WCAG 2.4.7). Components with their own
+   :focus-visible rule (.btn, viewer, audit tour...) override it. */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Visually hidden, still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+h1, h2, h3, h4, p {margin-top: 0; margin-bottom: 0;}
+
+ul {margin: 0;}
+
+
+
+/* ============================================
+   BILINGUAL
+============================================ */
+
+body.lang-en .fr { display: none; }
+body.lang-fr .en { display: none; }
+
+
+/* ============================================
+   SCROLL REVEAL
+============================================ */
+
+/* Animation guard, shared by every scroll animation:
+   - hidden states are scoped to .js (set in <head> by Layout.astro, removed
+     if main.js fails), so content stays visible without JS;
+   - motion-only hidden states also sit in (prefers-reduced-motion: no-preference),
+     where main.js skips the animation and content stays in its final state. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  }
+
+  .js .reveal.visible { opacity: 1; transform: none; }
+}

@@ -1,0 +1,79 @@
+---
+/* ============================================
+   PRINT TABLE — a row of photo prints on a table, draggable
+   With `develop`, a camera sits next to the table
+   and the prints wait as blank papers; each shot develops the next one
+   (print-table.js). Without JS the prints are simply shown.
+   Styles: src/styles/print-table.css (+ camera.css for the camera)
+============================================ */
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import CameraGlyph from "./CameraGlyph.astro";
+
+interface Props {
+  photos: ImageMetadata[];
+  /** Reveal the prints one by one with a camera */
+  develop?: boolean;
+}
+
+const { photos, develop = false } = Astro.props;
+
+// Tilt and lift repeat along the row, in mirrored pairs (the highest print
+// tilts as much as the lowest), so the row keeps the same space above and
+// below inside the table.
+const TILT = [-4, 4, -2, 2, -3];
+const LIFT = [-10, 10, -6, 6, 0];
+---
+
+<div class:list={["print-table", { "is-develop": develop }]} data-print-table data-component="PrintTable">
+  {
+    develop && (
+      <div class="print-table-camera">
+        {/* Handwritten note: a drawn arrow points to the camera (decorative,
+            the button already has its label). Written once in view. */}
+        <p class="print-table-hint" data-print-hint aria-hidden="true">
+          <svg class="print-table-hint-arrow" viewBox="0 0 44 48">
+            <path pathLength="1" d="M42 9 C31 2 15 5 12 19 C10 28 13 35 18 41" />
+            <path pathLength="1" d="M10.5 35.5 L18 41.5 L21.5 32" />
+          </svg>
+          <span class="print-table-hint-text">
+            <span class="en">click to print</span>
+            <span class="fr">cliquez pour imprimer</span>
+          </span>
+        </p>
+        <button type="button" class="print-table-trigger camera-trigger" data-print-camera>
+          <span class="sr-only">
+            <span class="en">Take a shot</span>
+            <span class="fr">Prendre une photo</span>
+          </span>
+          <CameraGlyph />
+        </button>
+        <p class="print-table-count" data-print-count />
+      </div>
+    )
+  }
+
+  <ul class="print-table-surface">
+    {photos.map((src, i) => (
+      <li
+        class="print-table-print"
+        data-print
+        style={`--rot: ${TILT[i % TILT.length]}deg; --lift: ${LIFT[i % LIFT.length]}px`}
+      >
+        <span class="print-table-photo">
+          <Image
+            src={src}
+            alt=""
+            widths={[320, 480]}
+            sizes="(max-width: 749px) 30vw, 240px"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+          />
+        </span>
+      </li>
+    ))}
+  </ul>
+</div>

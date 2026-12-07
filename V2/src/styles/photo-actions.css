@@ -1,0 +1,444 @@
+/* ============================================
+   PHOTO ACTIONS (src/components/PhotoActions.astro, public/js/photo-actions.js)
+   1. Tokens: the component's own, neutral, independent of the site palette.
+      Also set on the spec (ComponentSpec), so its chips show the same values.
+   2. Surface: one shape, sized by the script from the view it shows
+   3. Bar
+   4. Panels: head, Share, Save, Comment
+   5. Frozen copies (mode="bar" / mode="save") for the spec
+============================================ */
+
+/* ---------- 1. Tokens ---------- */
+
+.photo-actions,
+.component-spec {
+  /* WCAG contrast, checked against every surface the color sits on:
+     text-on-inverse        16.9:1 surface · 10.0:1 hover
+     text-on-inverse-muted   8.6:1 surface ·  5.1:1 hover · 7.6:1 field (AA ≥ 4.5)
+     border-inverse          3.7:1 surface ·  3.2:1 field (the comment
+                             field's edge, AA for UI parts ≥ 3)
+     surface-inverse-hover   1.7:1 surface: a hover you can see */
+  --color-surface-inverse: #18181B;
+  --color-surface-inverse-hover: #3F3F46;
+  --color-surface-inverse-field: #232326;
+  --color-border-inverse: #71717A;
+  --color-text-on-inverse: #FAFAFA;
+  --color-text-on-inverse-muted: #B4B4BC;
+  --color-action-on-inverse: #FAFAFA;
+  --color-text-on-action: #18181B;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+
+  --size-panel: 300px;
+  --size-icon: 18px;
+  --size-tab: 28px;
+  --size-close-icon: 14px;
+  --inset-segment: 2px; /* track of the action tabs */
+
+  /* Two vertical lines in a panel: boxes (close, Send, fields) sit
+     on the padding, 12 px from the edge; letters and glyphs (title, counts,
+     checkboxes, labels) sit 10 px further in, 22 px from the edge, where the
+     close button's cross is drawn */
+  --inset-text: 10px;
+
+  /* Concentric radii: outer radius = inner radius + the inset between them,
+     so nested corners stay parallel. Every control in a corner (close,
+     Send, Copy) shares --radius-item. */
+  --radius-item: 8px;
+  --radius-full: 999px;
+  --radius-surface-closed: 22.5px; /* half the bar: a pill around pills */
+  --radius-surface-open: calc(var(--radius-item) + var(--space-3)); /* 20, around close and Send */
+  --radius-control: calc(var(--radius-item) + var(--space-1)); /* 12, around Copy */
+
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+
+  --duration-fast: 150ms;
+  --duration-morph: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-surface: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --shadow-surface: 0 1px 2px rgb(0 0 0 / 0.1), 0 16px 40px -12px rgb(0 0 0 / 0.35);
+}
+
+/* ---------- 2. Surface ---------- */
+
+.photo-actions {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sans);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+}
+
+.photo-actions-surface {
+  position: absolute;
+  bottom: 96px;
+  left: 50%;
+  overflow: hidden;
+  border-radius: var(--radius-surface-closed);
+  background: var(--color-surface-inverse);
+  color: var(--color-text-on-inverse);
+  box-shadow: var(--shadow-surface);
+  translate: -50% 0;
+  transition:
+    width var(--duration-morph) var(--ease-surface),
+    height var(--duration-morph) var(--ease-surface),
+    border-radius var(--duration-morph) var(--ease-surface);
+}
+
+.photo-actions-surface.is-open { border-radius: var(--radius-surface-open); }
+
+/* Zero specificity, so each control's own size wins */
+:where(.photo-actions) :where(button, input, textarea) { font: inherit; color: inherit; }
+
+.photo-actions :focus-visible {
+  outline: 2px solid var(--color-text-on-inverse);
+  outline-offset: 2px;
+}
+
+.photo-actions svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Optical centering: the speech bubble carries its weight in its top part
+   (the tail is thin), so it looks too high when centered on its box */
+.photo-actions svg.is-comment { translate: 0 1px; }
+
+.photo-actions-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  filter: blur(4px);
+  scale: 0.97;
+  transform-origin: 50% 100%;
+  transition: opacity 120ms ease-out, filter 120ms ease-out, scale 120ms ease-out;
+}
+
+/* The new content comes in once the surface has started to move */
+.photo-actions-view.is-active {
+  opacity: 1;
+  filter: none;
+  scale: 1;
+  transition:
+    opacity 220ms ease-out 110ms,
+    filter 220ms ease-out 110ms,
+    scale 300ms var(--ease-out) 110ms;
+}
+
+/* ---------- 3. Bar ---------- */
+
+.photo-actions-bar {
+  display: flex;
+  gap: 2px;
+  width: max-content;
+  padding: var(--space-1);
+}
+
+/* Optical padding: the icon has air inside its box, so the icon side gets
+   2px less than the label side and both look the same */
+.photo-actions-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-2) calc(var(--space-3) - 2px);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease-out, scale var(--duration-fast) ease-out;
+}
+
+.photo-actions-action:hover { background: var(--color-surface-inverse-hover); }
+.photo-actions-action:active { scale: 0.96; }
+
+/* ---------- 4. Panels ---------- */
+
+/* The same gap on every side: the close button sits as far from the top
+   as from the right, Send as far from the bottom as from the right */
+.photo-actions-panel {
+  display: grid;
+  gap: var(--space-3);
+  width: var(--size-panel);
+  padding: var(--space-3);
+}
+
+.photo-actions-panel:focus { outline: none; }
+
+.photo-actions-head { display: flex; align-items: center; gap: 2px; }
+
+/* Text boxes trimmed to the letters (cap height to baseline), so text
+   centers optically on the icons and sits exactly on the padding */
+.photo-actions-photo,
+.photo-actions-note,
+.photo-actions-hint { text-box: trim-both cap alphabetic; }
+
+.photo-actions-photo {
+  margin: 0 auto 0 var(--inset-text);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Two kinds of buttons in the head, two looks:
+   - the three actions form one segmented control (a track, the current one
+     filled light, like Copy and Send)
+   - close stands apart, alone on its own filled square */
+.photo-actions-tabs {
+  display: flex;
+  gap: 2px;
+  margin-right: var(--space-2);
+  padding: var(--inset-segment);
+  border-radius: var(--radius-item);
+  background: var(--color-surface-inverse-field);
+}
+
+.photo-actions-tab,
+.photo-actions-close {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
+}
+
+/* Same outer height as close: the track's padding comes off each segment,
+   and so does its radius (concentric) */
+.photo-actions-tab {
+  width: calc(var(--size-tab) - 2 * var(--inset-segment));
+  height: calc(var(--size-tab) - 2 * var(--inset-segment));
+  border-radius: calc(var(--radius-item) - var(--inset-segment));
+  background: none;
+  color: var(--color-text-on-inverse-muted);
+}
+
+.photo-actions-tab:hover { background: var(--color-surface-inverse-hover); color: var(--color-text-on-inverse); }
+
+/* The current action: light on dark, 15:1 against the track */
+.photo-actions-tab[aria-pressed="true"] {
+  background: var(--color-action-on-inverse);
+  color: var(--color-text-on-action);
+}
+
+.photo-actions-tab svg { width: 15px; height: 15px; }
+
+.photo-actions-close {
+  width: var(--size-tab);
+  height: var(--size-tab);
+  border-radius: var(--radius-item);
+  background: var(--color-surface-inverse-hover);
+}
+
+.photo-actions-close:hover { background: var(--color-border-inverse); }
+.photo-actions-close svg { width: var(--size-close-icon); height: var(--size-close-icon); }
+
+/* Share */
+.photo-actions-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--inset-text);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-inverse-field);
+}
+
+.photo-actions-url {
+  flex: 1;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-on-inverse-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Copy and Copied share one cell: the button never changes width */
+.photo-actions-copy,
+.photo-actions-send {
+  display: inline-grid;
+  place-items: center;
+  padding: 6px var(--space-3);
+  border: 0;
+  border-radius: var(--radius-item);
+  background: var(--color-action-on-inverse);
+  color: var(--color-text-on-action);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 20px; /* whole pixels: 32 px tall, no half-pixel blur */
+  cursor: pointer;
+  transition: scale var(--duration-fast) ease-out, opacity var(--duration-fast) ease-out;
+}
+
+.photo-actions-copy > *,
+.photo-actions-send > * {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  transition: opacity var(--duration-fast) ease-out, translate 200ms var(--ease-out);
+}
+
+.photo-actions-copy:active,
+.photo-actions-send:active { scale: 0.96; }
+
+/* Inside the link field, the focus ring stays clear of the field's edge */
+.photo-actions-link :focus-visible { outline-offset: 1px; }
+.photo-actions-copy svg { width: 14px; height: 14px; stroke-width: 2.2; }
+.photo-actions-copy-done { opacity: 0; translate: 0 6px; }
+.photo-actions-copy.is-done .photo-actions-copy-label { opacity: 0; translate: 0 -6px; }
+.photo-actions-copy.is-done .photo-actions-copy-done { opacity: 1; translate: 0 0; }
+
+/* Save: a row's hover is a box (on the padding line); its checkbox and
+   count are glyphs (on the text line, with the title and the cross) */
+.photo-actions-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-actions-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--inset-text);
+  border: 0;
+  border-radius: var(--radius-item);
+  background: none;
+  font-size: var(--font-size-md);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+
+.photo-actions-item:hover { background: var(--color-surface-inverse-hover); }
+
+.photo-actions-count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-on-inverse-muted);
+}
+
+.photo-actions-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--color-text-on-inverse-muted);
+  border-radius: 5px;
+  transition: background-color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
+}
+
+.photo-actions-check::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid var(--color-text-on-action);
+  border-bottom: 2px solid var(--color-text-on-action);
+  rotate: -45deg;
+  translate: 0 -1px;
+  scale: 0;
+  transition: scale 180ms var(--ease-out);
+}
+
+[aria-pressed="true"] > .photo-actions-check { border-color: var(--color-action-on-inverse); background: var(--color-action-on-inverse); }
+[aria-pressed="true"] > .photo-actions-check::after { scale: 1; }
+
+.photo-actions-textarea {
+  width: 100%;
+  padding: var(--space-2) calc(var(--inset-text) - 1px); /* - the border: text on the text line */
+  border: 1px solid var(--color-border-inverse);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-inverse-field);
+  font-size: var(--font-size-md);
+  resize: none;
+  transition: border-color var(--duration-fast) ease-out;
+}
+
+.photo-actions-textarea::placeholder { color: var(--color-text-on-inverse-muted); }
+.photo-actions-textarea:focus-visible { outline: none; border-color: var(--color-text-on-inverse); }
+
+/* Last line of the panel: text, so it sits on the text line at the bottom too */
+.photo-actions-note {
+  margin: 0 var(--inset-text) var(--inset-text);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-on-inverse-muted);
+}
+
+/* Comment */
+.photo-actions-foot { display: flex; align-items: center; justify-content: space-between; }
+
+.photo-actions-hint {
+  margin-left: var(--inset-text);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--color-text-on-inverse-muted);
+}
+.photo-actions-send:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.photo-actions-send-busy {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.photo-actions-send.is-busy .photo-actions-send-label { opacity: 0; }
+.photo-actions-send.is-busy .photo-actions-send-busy { opacity: 1; animation: photo-actions-spin 0.7s linear infinite; }
+
+@keyframes photo-actions-spin { to { rotate: 1turn; } }
+
+.photo-actions-sent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: 500;
+}
+
+.photo-actions-sent[hidden] { display: none; }
+.photo-actions-panel.is-sent > :not(.photo-actions-head):not(.photo-actions-sent) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-actions-surface,
+  .photo-actions-view,
+  .photo-actions-view.is-active { transition: none; }
+  .photo-actions-send.is-busy .photo-actions-send-busy { animation: none; }
+}
+
+/* ---------- 5. Frozen copies for the spec ---------- */
+
+.photo-actions.is-static { position: relative; inset: auto; }
+
+.photo-actions.is-static .photo-actions-surface {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  width: max-content;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+  translate: none;
+}
+
+.photo-actions.is-static .photo-actions-view { position: relative; }

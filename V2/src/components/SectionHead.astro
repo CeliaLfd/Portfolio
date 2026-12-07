@@ -1,0 +1,31 @@
+---
+/* ============================================
+   SECTION HEAD — number (frame), title, optional count
+   Styles: src/styles/section-head.css
+============================================ */
+interface Props {
+  number: string;
+  titleEn: string;
+  titleFr: string;
+  countEn?: string;
+  countFr?: string;
+}
+
+const { number, titleEn, titleFr, countEn, countFr } = Astro.props;
+---
+
+<div class="section-head" data-component="SectionHead">
+  <span class="section-head-number" aria-hidden="true">▸ {number}</span>
+  <h2 class="section-head-title">
+    <span class="en">{titleEn}</span>
+    <span class="fr">{titleFr}</span>
+  </h2>
+  {
+    countEn && (
+      <p class="section-head-count">
+        <span class="en">{countEn}</span>
+        <span class="fr">{countFr ?? countEn}</span>
+      </p>
+    )
+  }
+</div>

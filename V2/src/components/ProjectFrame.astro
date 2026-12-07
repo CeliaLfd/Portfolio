@@ -1,0 +1,83 @@
+---
+/* ============================================
+   PROJECT FRAME — one case study on the home film strip
+   - Hover (current portfolio): image zoom + label following the cursor
+     (card-cursor.js)
+   - Page transition: the cover carries the same view-transition-name as the
+     case study hero (transitions.css), and the page is prefetched
+   Styles: src/styles/project-frame.css
+============================================ */
+interface Props {
+  href: string;
+  image: string;
+  video?: string;
+  imageAlt: string;
+  imageAltFr: string;
+  titleEn: string;
+  titleFr: string;
+  meta: string;
+  contextEn: string;
+  contextFr: string;
+  /** Case study still being written: "Sneak peek" instead of "View case study" */
+  preview?: boolean;
+  loading?: "eager" | "lazy";
+  /** Color behind the cover, as on the V1 cards (default: --bg-image) */
+  backgroundColor?: string;
+}
+
+const {
+  href,
+  image,
+  video,
+  imageAlt,
+  imageAltFr,
+  titleEn,
+  titleFr,
+  meta,
+  contextEn,
+  contextFr,
+  preview = false,
+  loading = "lazy",
+  backgroundColor,
+} = Astro.props;
+
+const coverName = `cover-${href.replace(/^\/|\/$/g, "")}`;
+---
+
+<a class="project-frame" href={href} data-astro-prefetch data-cursor-card data-component="ProjectFrame">
+  <div class="project-frame-image" data-vt-cover style={`view-transition-name: ${coverName}${backgroundColor ? `; background-color: ${backgroundColor}` : ""}`}>
+    {
+      video ? (
+        <video
+          src={video}
+          poster={image}
+          data-placeholder={image}
+          aria-label={imageAlt}
+          data-label-fr={imageAltFr}
+          data-play-on-view
+          muted
+          loop
+          playsinline
+          disablepictureinpicture
+          disableremoteplayback
+          preload={loading === "eager" ? "auto" : "metadata"}
+        />
+      ) : (
+        <img src={image} alt={imageAlt} data-alt-fr={imageAltFr} loading={loading} decoding="async" draggable="false" />
+      )
+    }
+  </div>
+  <p class="project-frame-meta">{meta}</p>
+  <h3 class="project-frame-title">
+    <span class="en">{titleEn}</span>
+    <span class="fr">{titleFr}</span>
+  </h3>
+  <p class="project-frame-context">
+    <span class="en">{contextEn}</span>
+    <span class="fr">{contextFr}</span>
+  </p>
+  <span class="cursor-label" aria-hidden="true">
+    <span class="en">{preview ? "Sneak peek" : "View case study"}</span>
+    <span class="fr">{preview ? "Aperçu" : "Voir le projet"}</span>
+  </span>
+</a>

@@ -1,0 +1,126 @@
+/* ============================================
+   PROJECT FRAME (src/components/ProjectFrame.astro, NextFrame.astro)
+   Lives on the film strip: film colors.
+   Hover, same as the current portfolio: the image zooms in, a label
+   follows the cursor (card-cursor.js).
+============================================ */
+
+.project-frame {
+  display: block;
+  color: var(--bg);
+  user-select: none;
+}
+
+.project-frame-image {
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: 2px;
+  background: var(--bg-image);
+}
+
+.project-frame-image img,
+.project-frame-image video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.project-frame-meta {
+  margin-top: var(--s2);
+  font-family: var(--mono);
+  font-size: var(--fs-10);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--border);
+}
+
+.project-frame-title {
+  margin: var(--s1) 0;
+  font-family: var(--serif);
+  font-size: clamp(var(--fs-22), 2.4vw, var(--fs-32));
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: var(--ls-serif);
+}
+
+.project-frame-context {
+  font-size: var(--fs-16);
+  color: var(--border);
+}
+
+
+.project-frame:focus-visible {
+  outline: 2px solid var(--accent-film);
+  outline-offset: 6px;
+}
+
+/* The last, empty frame */
+.project-frame-blank {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  padding: var(--s3);
+  border: 1.5px dashed var(--muted);
+  border-radius: 2px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: var(--fs-12);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--border);
+}
+
+.project-frame-blank b {
+  display: block;
+  margin-bottom: var(--s1);
+  font-family: var(--serif);
+  font-size: var(--fs-32);
+  font-weight: 400;
+  letter-spacing: var(--ls-serif);
+  text-transform: none;
+  color: var(--bg);
+}
+
+/* Label following the cursor */
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  padding: var(--s0) var(--s2);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 2px 1px 8px rgb(0 0 0 / 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.85);
+}
+
+.cursor-label.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.cursor-label.is-visible.is-pressed { transform: translate(-50%, -50%) scale(0.8); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-frame-image img,
+  .project-frame-image video { transition: transform 0.1s ease-out; }
+
+  .project-frame:hover .project-frame-image img,
+  .project-frame:hover .project-frame-image video { transform: scale(1.05); }
+
+  .cursor-label { transition: opacity 0.1s ease, transform 0.1s ease; }
+}
+
+/* Touch screens: no cursor to follow */
+@media (hover: none) {
+  .cursor-label { display: none; }
+}

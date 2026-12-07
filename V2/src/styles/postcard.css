@@ -1,0 +1,220 @@
+/* ============================================
+   POSTCARD (src/components/Postcard.astro, public/js/postcard.js)
+   1. Card: message | address side (franking, then the address lines)
+   2. Stamp: perforated paper, a frame of film
+   3. Postmark: place, date, detail, and its wavy lines over the stamp
+   4. Address lines: the contact links
+   5. The postmark lands, once in view
+============================================ */
+
+/* ---------- 1. Card ---------- */
+
+.postcard {
+  display: grid;
+  grid-template-areas: "franking" "message" "address";
+  gap: var(--s4);
+  margin-top: var(--s4);
+  padding: var(--s4) var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 24px 48px -24px rgb(0 0 0 / 0.25);
+}
+
+@media (min-width: 750px) {
+  .postcard {
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "message franking"
+      "message address";
+    gap: 0 var(--s5);
+    padding: var(--s5);
+  }
+
+  /* The line down the middle of a postcard back */
+  .postcard-franking,
+  .postcard-address {
+    padding-left: var(--s5);
+    border-left: 1px solid var(--border);
+  }
+}
+
+.postcard-message {
+  grid-area: message;
+  align-self: center;
+}
+
+.postcard-signature {
+  width: fit-content;
+  margin-top: var(--s3);
+  font-family: var(--hand);
+  font-size: var(--fs-40);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent);
+  rotate: -4deg;
+}
+
+.postcard-franking {
+  grid-area: franking;
+  position: relative;
+  height: 128px;
+}
+
+.postcard-address {
+  grid-area: address;
+  align-self: end;
+}
+
+@media (min-width: 750px) {
+  .postcard-address { padding-top: var(--s3); }
+}
+
+/* ---------- 2. Stamp ---------- */
+
+.postcard-stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.2));
+  rotate: 3deg;
+}
+
+/* Perforated edge: holes all around, solid inside */
+.postcard-stamp-paper {
+  --hole: 3px;
+  display: block;
+  width: 84px;
+  padding: 7px 7px 5px;
+  background: #FFFFFF;
+  mask:
+    radial-gradient(var(--hole), #0000 98%, #000) round calc(var(--hole) * -1.5) calc(var(--hole) * -1.5) / calc(var(--hole) * 3) calc(var(--hole) * 3),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - var(--hole) * 3) calc(100% - var(--hole) * 3);
+}
+
+.postcard-stamp-scene {
+  display: block;
+  width: 100%;
+}
+
+.postcard-stamp-code {
+  display: block;
+  padding-top: 3px;
+  font-family: var(--mono);
+  font-size: var(--fs-10);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-align: right;
+  color: #1E1B18;
+}
+
+.postcard-stamp-scene .is-sky { fill: var(--surface); }
+.postcard-stamp-scene .is-film { fill: var(--ink); }
+.postcard-stamp-scene .is-frame { fill: var(--bg); }
+.postcard-stamp-scene .is-sun { fill: var(--accent); }
+.postcard-stamp-scene .is-holes { fill: none; stroke: var(--accent-film); stroke-width: 2; stroke-dasharray: 3 3; }
+
+/* ---------- 3. Postmark ---------- */
+
+.postcard-postmark {
+  position: absolute;
+  top: 12px;
+  right: 74px;
+  /* Ink that reads on the card and on the white stamp, light or dark */
+  color: var(--muted);
+  opacity: 0.85;
+  rotate: -10deg;
+}
+
+.postcard-postmark-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s0);
+  width: 104px;
+  height: 104px;
+  white-space: nowrap;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  outline: 1px solid currentColor;
+  outline-offset: -6px;
+  font-family: var(--mono);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.postcard-postmark-place {
+  font-size: var(--fs-10);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.postcard-postmark-date {
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.postcard-postmark-date:empty { display: none; }
+
+.postcard-postmark-detail {
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+/* The wavy lines run from the ring across the stamp */
+.postcard-postmark-waves {
+  position: absolute;
+  top: 36px;
+  left: 94px;
+  width: 84px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* ---------- 4. Address lines ---------- */
+
+.postcard-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.postcard-lines li { border-bottom: 1px solid var(--border); }
+
+.postcard-lines a {
+  display: block;
+  padding: var(--s2) 0 var(--s0);
+  font-size: var(--fs-20);
+  font-weight: 500;
+}
+
+.postcard-lines a:hover { color: var(--accent-darker); }
+
+.postcard-lines a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- 5. The postmark lands ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .postcard-lines a { transition: color var(--duration) ease; }
+
+  .js .postcard:not(.is-stamped) .postcard-postmark { opacity: 0; }
+
+  .js .postcard.is-stamped .postcard-postmark {
+    animation: postcard-postmark 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s backwards;
+  }
+}
+
+@keyframes postcard-postmark {
+  from { opacity: 0; scale: 1.5; }
+  60% { opacity: 1; scale: 0.96; }
+}
