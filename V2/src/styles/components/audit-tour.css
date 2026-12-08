@@ -317,15 +317,6 @@
   color: var(--muted);
 }
 
-/* Tag sits on the title line, never wraps or shrinks */
-.audit-tour-tag {
-  flex: none;
-  white-space: nowrap;
-  padding: 0 var(--space-1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  color: var(--muted);
-}
 
 /* ---------- Motion (guard: see base.css) ---------- */
 

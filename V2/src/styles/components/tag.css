@@ -1,0 +1,14 @@
+/* ============================================
+   TAG
+   A short label in a pill (audit themes, finding types).
+   Never wraps or shrinks.
+============================================ */
+
+.tag {
+  flex: none;
+  white-space: nowrap;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+}
