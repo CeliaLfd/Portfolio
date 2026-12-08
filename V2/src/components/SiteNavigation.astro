@@ -1,0 +1,36 @@
+---
+/* ============================================
+   SITE NAVIGATION — main links. A bar marks the current page, a drop
+   travels from it to the hovered link (site-navigation.js).
+   Styles: src/styles/components/site-navigation.css
+============================================ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isFun = path === "/fun";
+// Work covers the home page and every case study page
+const isWork = !isFun;
+---
+
+<nav class:list={["site-navigation text-label", className]} aria-label="Main" data-site-navigation data-component="SiteNavigation">
+  <a href="/#work" aria-current={isWork ? "page" : undefined}>
+    <span class="en">Work</span>
+    <span class="fr">Projets</span>
+  </a>
+  <!-- About leads to the "Two hats" section of the home page (frame 03) -->
+  <a href="/#hats">
+    <span class="en">About</span>
+    <span class="fr">À propos</span>
+  </a>
+  <!-- Fun leads to the "Off frame" section of the home page -->
+  <a href="/#off" aria-current={isFun ? "page" : undefined}>Fun</a>
+  <a href="/assets/CeliaLafond_CV_EN.pdf?v=2" target="_blank" rel="noopener" class="en">
+    Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span>
+  </a>
+  <a href="/assets/CeliaLafond_CV_FR.pdf?v=2" target="_blank" rel="noopener" class="fr">
+    CV<span class="visually-hidden"> (PDF, nouvel onglet)</span>
+  </a>
+</nav>

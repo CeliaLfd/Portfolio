@@ -1,6 +1,6 @@
 ---
 /* ============================================
-   HOME — one page, six frames (data-frame, read by the header counter)
+   HOME — one page, six sections (data-reading-progress-step, read by ReadingProgress)
    01 Intro · 02 Selected work · 03 Two hats · 04 Experience
    05 Off frame · 06 Contact
    Styles: src/styles/pages/home.css + one file per component
@@ -59,7 +59,7 @@ const jobs = [
 <Layout title="Célia Lafond — Senior Product Designer & Frontend Engineer">
   <main id="main" class="home">
     <!-- 01 · Intro -->
-    <section class="home-hero" id="intro" data-frame="01">
+    <section class="home-hero" id="intro" data-reading-progress-step="01">
       <div class="container">
         <p class="home-edge text-meta">
           ▸ 01A&ensp;<span class="en">Product design × front-end</span><span class="fr">Design produit × front-end</span>
@@ -87,7 +87,7 @@ const jobs = [
     <!-- 02 · Selected work: the carousel -->
     <Carousel
       id="work"
-      frame="02"
+      step="02"
       number="02A"
       titleEn="Selected work"
       titleFr="Sélection"
@@ -141,7 +141,7 @@ const jobs = [
     </Carousel>
 
     <!-- 03 · Two hats: one component, designed (Figma) and built (live) -->
-    <section class="home-section" id="hats" data-frame="03">
+    <section class="home-section" id="hats" data-reading-progress-step="03">
       <div class="container">
         <SectionHeader number="03A" titleEn="Two hats" titleFr="Deux casquettes" />
         <p class="home-hats-title text-display">
@@ -168,7 +168,7 @@ const jobs = [
     </section>
 
     <!-- 04 · Experience -->
-    <section class="home-section is-card" id="experience" data-frame="04">
+    <section class="home-section is-card" id="experience" data-reading-progress-step="04">
       <div class="container">
         <SectionHeader number="04A" titleEn="Experience" titleFr="Parcours" countEn="2016 → 2026" />
         <ExperienceTimeline jobs={jobs} />
@@ -176,7 +176,7 @@ const jobs = [
     </section>
 
     <!-- 05 · Off frame: photography, the personal touch -->
-    <section class="home-section" id="off" data-frame="05">
+    <section class="home-section" id="off" data-reading-progress-step="05">
       <div class="container">
         <SectionHeader number="05A" titleEn="Off frame" titleFr="Hors cadre" />
         <p class="home-lead text-body-large">
@@ -194,7 +194,7 @@ const jobs = [
     </section>
 
     <!-- 06 · Contact -->
-    <section class="home-contact" id="contact" data-frame="06">
+    <section class="home-contact" id="contact" data-reading-progress-step="06">
       <div class="container">
         <p class="home-edge text-meta">▸ 06A&ensp;<span class="en">Next frame</span><span class="fr">Vue suivante</span></p>
         <ContactCard>

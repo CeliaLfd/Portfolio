@@ -1,0 +1,63 @@
+/* ============================================
+   SITE NAVIGATION (src/components/SiteNavigation.astro, public/js/site-navigation.js)
+   A bar under the current page; a drop travels from it to the hovered link.
+============================================ */
+
+.site-navigation {
+  --bar-height: 1.5px;        /* active bar thickness */
+  --bar-y: var(--space-0);    /* bar distance from the bottom of the link */
+  --dot: var(--space-0);      /* drop diameter */
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+@media (min-width: 750px) {
+  .site-navigation { gap: var(--space-4); }
+}
+
+.site-navigation a {
+  position: relative;
+  padding: var(--space-1) 0;
+  color: var(--muted);
+  transition: color var(--duration) ease;
+}
+
+.site-navigation a[aria-current="page"] { color: var(--ink); }
+
+.site-navigation a:hover { color: var(--accent); }
+
+/* Current page: a thin bar under the text */
+.site-navigation a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--bar-y);
+  height: var(--bar-height);
+  border-radius: 1px;
+  background: currentColor;
+}
+
+/* The drop (site-navigation.js): pulls away from the bar like water, travels to the
+   hovered or focused link, and merges back when the pointer leaves the nav.
+   --progress goes from 0 (still water) to 1 (free drop, in accent). */
+.site-navigation-drop {
+  --water: var(--ink);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* The bar turns accent when its link is hovered: the water follows */
+.site-navigation:has(a[aria-current="page"]:hover) .site-navigation-drop { --water: var(--accent); }
+
+.site-navigation-water { fill: var(--water); }
+
+.site-navigation-dot {
+  fill: color-mix(in oklab, var(--accent) calc(var(--progress, 0) * 100%), var(--water));
+}

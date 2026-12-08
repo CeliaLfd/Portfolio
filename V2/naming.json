@@ -91,7 +91,7 @@
 
   "ownTypography": [
     "photo-actions", "contact-card", "camera", "engineer", "component-spec",
-    "site-logo", "site-logo-mark", "site-logo-tag", "lang-toggle", "lang-sep", "view-switch",
+    "site-logo", "language-toggle", "view-switch",
     "home-hats-title", "home-hats-hat",
     "cs-de-scale-num", "cs-de-scale-x", "cs-ds-part-num", "cs-ds-tour-pin",
     "photo-gallery-note", "viewer-close"

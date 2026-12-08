@@ -1,42 +1,10 @@
 /* ============================================
-   HEADER (src/components/Header.astro, src/styles/components/header.css)
-   1. Logo: on hover / keyboard focus, the tag shows the selection's real size
-      (Figma), then the element name (DevTools)
-   2. Nav: a drop leaves the active bar for the hovered or focused link,
-      like a drop of water pulling away from the surface, and merges back
+   SITE NAVIGATION (src/components/SiteNavigation.astro, src/styles/components/site-navigation.css)
+   A drop leaves the current page's bar for the hovered or focused link,
+   like a drop of water pulling away from the surface, and merges back
 ============================================ */
 
-export function initHeader() {
-  initLogo();
-  initNavDrop();
-}
-
-/* ---------- 1. Logo ---------- */
-
-function initLogo() {
-  const logo = document.querySelector('[data-header-logo]');
-  const frame = logo?.querySelector('[data-header-logo-select]');
-  const tag = logo?.querySelector('[data-logo-tag]');
-  if (!frame || !tag) return;
-
-  let timer = 0;
-
-  const inspect = () => {
-    // offset sizes ignore the frame's scale-in, so the numbers are final
-    tag.textContent = `${frame.offsetWidth} × ${frame.offsetHeight}`;
-    clearTimeout(timer);
-    timer = setTimeout(() => (tag.textContent = 'a.site-logo'), 600);
-  };
-  const stop = () => clearTimeout(timer);
-
-  logo.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && inspect());
-  logo.addEventListener('pointerleave', stop);
-  logo.addEventListener('focus', () => logo.matches(':focus-visible') && inspect());
-  logo.addEventListener('blur', stop);
-}
-
-/* ---------- 2. Nav drop ----------
-   Drawn in an SVG over the nav (the bar itself stays in CSS, a[aria-current="page"]::after):
+/* Drawn in an SVG over the nav (the bar itself stays in CSS, a[aria-current="page"]::after):
    - a swelling at the end of the bar (the water surface)
    - the drop
    - the neck joining them while they are close (metaball curve), which
@@ -51,8 +19,8 @@ const easeIn = (k) => k ** 3;
 const easeOut = (k) => 1 - (1 - k) ** 3;
 const easeInOut = (k) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
 
-function initNavDrop() {
-  const nav = document.querySelector('[data-nav]');
+export function initSiteNavigation() {
+  const nav = document.querySelector('[data-site-navigation]');
   const active = nav?.querySelector('a[aria-current="page"]');
   if (!nav || !active) return;
 
@@ -61,15 +29,15 @@ function initNavDrop() {
   const neck = document.createElementNS(NS, 'path');
   const swell = document.createElementNS(NS, 'circle');
   const drop = document.createElementNS(NS, 'ellipse');
-  svg.setAttribute('class', 'site-nav-drop');
+  svg.setAttribute('class', 'site-navigation-drop');
   svg.setAttribute('aria-hidden', 'true');
-  neck.setAttribute('class', 'site-nav-drop-water');
-  swell.setAttribute('class', 'site-nav-drop-water');
-  drop.setAttribute('class', 'site-nav-drop-dot');
+  neck.setAttribute('class', 'site-navigation-water');
+  swell.setAttribute('class', 'site-navigation-water');
+  drop.setAttribute('class', 'site-navigation-dot');
   svg.append(neck, swell, drop);
   nav.append(svg);
 
-  /* Sizes come from header.css (--bar-height, --dot) */
+  /* Sizes come from site-navigation.css (--bar-height, --dot) */
   const css = getComputedStyle(nav);
   const BAR = parseFloat(css.getPropertyValue('--bar-height')) / 2; // bar half thickness
   const R = parseFloat(css.getPropertyValue('--dot')) / 2; // drop radius

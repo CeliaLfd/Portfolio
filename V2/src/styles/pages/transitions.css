@@ -9,9 +9,6 @@
    The opt-in (@view-transition) is inline in Layout.astro's <head>.
 ============================================ */
 
-/* The header is the same on both pages: it stays still instead of fading */
-.site-header { view-transition-name: site-header; }
-
 [data-view-transition-cover] { view-transition-class: cs-cover; }
 
 /* Page content: quick cross-fade */

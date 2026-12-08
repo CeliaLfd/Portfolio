@@ -17,8 +17,12 @@
 @import './components/section-header.css';
 @import './components/highlight.css';
 @import './components/slider.css';
-@import './components/header.css';
-@import './components/footer.css';
+@import './components/site-header.css';
+@import './components/site-logo.css';
+@import './components/site-navigation.css';
+@import './components/reading-progress.css';
+@import './components/language-toggle.css';
+@import './components/site-footer.css';
 @import './components/carousel.css';
 @import './components/case-study-card.css';
 @import './components/case-study-next.css';

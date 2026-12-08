@@ -1,0 +1,118 @@
+/* ============================================
+   SITE LOGO (src/components/SiteLogo.astro, public/js/site-logo.js)
+   Crop marks at rest, then a Figma selection and a DevTools tag on hover
+   or keyboard focus.
+============================================ */
+
+.site-logo {
+  justify-self: start;
+  padding: var(--space-1) var(--space-1) var(--space-1) 0;
+  font-family: var(--serif);
+  font-size: var(--font-size-24);
+  letter-spacing: var(--letter-spacing-serif);
+  color: var(--ink);
+}
+
+/* The selection frame is the focus ring */
+.site-logo:focus-visible { outline: none; }
+
+.site-logo-mark {
+  --selection-size: 1.5em; /* side of the square selection */
+  position: relative;
+  display: inline-block;
+  padding: 0 0.15em;
+  line-height: 1;
+}
+
+/* Crop marks at rest, hidden while the selection is shown */
+.site-logo-crop {
+  position: absolute;
+  inset: -0.2em -0.15em;
+  pointer-events: none;
+}
+
+.site-logo-crop i {
+  position: absolute;
+  width: var(--space-1);
+  height: var(--space-1);
+  border: 0 solid var(--accent);
+}
+
+.site-logo-crop i:nth-child(1) { left: 0; top: 0; border-left-width: 1.5px; border-top-width: 1.5px; }
+.site-logo-crop i:nth-child(2) { right: 0; top: 0; border-right-width: 1.5px; border-top-width: 1.5px; }
+.site-logo-crop i:nth-child(3) { left: 0; bottom: 0; border-left-width: 1.5px; border-bottom-width: 1.5px; }
+.site-logo-crop i:nth-child(4) { right: 0; bottom: 0; border-right-width: 1.5px; border-bottom-width: 1.5px; }
+
+.site-logo:hover .site-logo-crop,
+.site-logo:focus-visible .site-logo-crop { opacity: 0; }
+
+/* Square frame, centered on the letters */
+.site-logo-selection {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--selection-size);
+  height: var(--selection-size);
+  translate: -50% -50%;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Corner handles, centered on the frame line */
+.site-logo-selection i {
+  /* centered on the 1.5px frame line: -(size + line) / 2 */
+  --handle-offset: calc((var(--space-1) + 1.5px) / -2);
+  position: absolute;
+  width: var(--space-1);
+  height: var(--space-1);
+  background: var(--background);
+  border: 1.5px solid var(--accent);
+}
+
+.site-logo-selection i:nth-child(1) { left: var(--handle-offset); top: var(--handle-offset); }
+.site-logo-selection i:nth-child(2) { right: var(--handle-offset); top: var(--handle-offset); }
+.site-logo-selection i:nth-child(3) { left: var(--handle-offset); bottom: var(--handle-offset); }
+.site-logo-selection i:nth-child(4) { right: var(--handle-offset); bottom: var(--handle-offset); }
+
+/* Size first (Figma), then the element name (DevTools) */
+.site-logo-tag {
+  position: absolute;
+  left: calc(50% - var(--selection-size) / 2);
+  top: calc(50% + var(--selection-size) / 2 + var(--space-1));
+  padding: 0 var(--space-0);
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--mono);
+  font-size: var(--font-size-10);
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-logo:hover .site-logo-selection,
+.site-logo:focus-visible .site-logo-selection,
+.site-logo:hover .site-logo-tag:not(:empty),
+.site-logo:focus-visible .site-logo-tag:not(:empty) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-logo-crop { transition: opacity 0.08s ease; }
+
+  /* The frame snaps on, a little springy */
+  .site-logo-selection {
+    scale: 0.85;
+    transition: opacity 0.08s ease, scale 0.18s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .site-logo:hover .site-logo-selection,
+  .site-logo:focus-visible .site-logo-selection {
+    scale: 1;
+  }
+
+  .site-logo-tag { transition: opacity 0.1s ease 0.06s; }
+}

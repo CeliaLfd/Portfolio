@@ -1,0 +1,24 @@
+---
+/* ============================================
+   SITE HEADER — logo, navigation, then the tools: reading progress (home
+   only), view switch (Designer / Engineer), language toggle.
+   Styles: src/styles/components/site-header.css
+============================================ */
+import LanguageToggle from "./LanguageToggle.astro";
+import ReadingProgress from "./ReadingProgress.astro";
+import SiteLogo from "./SiteLogo.astro";
+import SiteNavigation from "./SiteNavigation.astro";
+import ViewSwitch from "./ViewSwitch.astro";
+---
+
+<header class="site-header" data-component="SiteHeader">
+  <SiteLogo class="site-header-logo" />
+
+  <SiteNavigation class="site-header-navigation" />
+
+  <div class="site-header-tools">
+    <ReadingProgress />
+    <ViewSwitch />
+    <LanguageToggle />
+  </div>
+</header>

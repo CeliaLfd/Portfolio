@@ -1,0 +1,28 @@
+---
+/* ============================================
+   SITE LOGO — the initials, a link to the home page. On hover or keyboard
+   focus it is selected like a layer in Figma, then inspected like an
+   element in DevTools (site-logo.js).
+   Styles: src/styles/components/site-logo.css
+============================================ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<!-- Logo: crop marks at rest; on hover or keyboard focus it is selected like
+     a layer in Figma, then inspected like an element in DevTools -->
+<a href="/" class:list={["site-logo", className]} data-site-logo data-component="SiteLogo">
+  <!-- Full name in the visually hidden text, so no stray space after "CL" -->
+  <span class="site-logo-mark" aria-hidden="true"
+    >CL<span class="site-logo-crop"><i></i><i></i><i></i><i></i></span><span
+      class="site-logo-selection" data-site-logo-selection><i></i><i></i><i></i><i></i></span
+    ><span class="site-logo-tag" data-site-logo-tag></span></span
+  >
+  <span class="visually-hidden">
+    <span class="en">CL, Célia Lafond, home</span>
+    <span class="fr">CL, Célia Lafond, accueil</span>
+  </span>
+</a>

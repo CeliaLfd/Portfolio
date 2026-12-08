@@ -1,5 +1,5 @@
 /* ============================================
-   FOOTER
+   SITE FOOTER (src/components/SiteFooter.astro)
 ============================================ */
 
 .site-footer {
@@ -7,39 +7,39 @@
   margin-top: var(--space-8);
 }
 
-.site-footer .container {
+.site-footer-body {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.footer-links {
+.site-footer-links {
   display: flex;
   gap: var(--space-4);
 }
 
-.footer-links a {
+.site-footer-links a {
   color: var(--muted);
   transition: color 0.15s;
 }
 
-.footer-links a:hover { color: var(--ink); }
+.site-footer-links a:hover { color: var(--ink); }
 
-.footer-keys {
+.site-footer-shortcut {
   color: var(--muted);
 }
 
 /* No keyboard shortcut to offer on touch screens */
 @media (hover: none) {
-  .footer-keys { display: none; }
+  .site-footer-shortcut { display: none; }
 }
 
 @media (max-width: 720px) {
-  .site-footer .container {
+  .site-footer-body {
     flex-direction: column;
     gap: var(--space-3);
     text-align: center;
   }
 
-  .footer-links { justify-content: center; }
+  .site-footer-links { justify-content: center; }
 }

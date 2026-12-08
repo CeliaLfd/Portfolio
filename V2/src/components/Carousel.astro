@@ -10,7 +10,7 @@ import SectionHeader from "./SectionHeader.astro";
 
 interface Props {
   id: string;
-  frame: string;
+  step: string;
   number: string;
   titleEn: string;
   titleFr: string;
@@ -18,10 +18,10 @@ interface Props {
   countFr?: string;
 }
 
-const { id, frame, number, titleEn, titleFr, countEn, countFr } = Astro.props;
+const { id, step, number, titleEn, titleFr, countEn, countFr } = Astro.props;
 ---
 
-<section class="carousel" id={id} data-frame={frame} data-component="Carousel">
+<section class="carousel" id={id} data-reading-progress-step={step} data-component="Carousel">
   <div class="container">
     <SectionHeader number={number} titleEn={titleEn} titleFr={titleFr} countEn={countEn} countFr={countFr} inverse compact />
   </div>

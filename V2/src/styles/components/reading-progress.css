@@ -1,0 +1,22 @@
+/* ============================================
+   READING PROGRESS (src/components/ReadingProgress.astro, public/js/reading-progress.js)
+   Home page only: the number of the section being read, as a frame counter.
+============================================ */
+
+.reading-progress {
+  display: none;
+  align-items: center;
+  gap: var(--space-0);
+  padding: var(--space-0) var(--space-1);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+.reading-progress-value {
+  --odometer-duration: 0.4s; /* odometer.css */
+  color: var(--accent-darker);
+}
+
+@media (min-width: 1000px) {
+  .reading-progress:not([hidden]) { display: inline-flex; }
+}

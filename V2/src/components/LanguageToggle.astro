@@ -1,0 +1,13 @@
+---
+/* ============================================
+   LANGUAGE TOGGLE — EN / FR. setLang() is in public/js/lang.js.
+   Styles: src/styles/components/language-toggle.css
+============================================ */
+---
+
+<div class="language-toggle" role="group" aria-label="Language / Langue" data-component="LanguageToggle">
+  <!-- aria-pressed is kept in sync by setLang() (public/js/lang.js) -->
+  <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true" onclick="setLang('en')">EN</button>
+  <span class="language-toggle-separator" aria-hidden="true">/</span>
+  <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false" onclick="setLang('fr')">FR</button>
+</div>

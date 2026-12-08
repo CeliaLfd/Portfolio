@@ -5,8 +5,9 @@
 ============================================ */
 
 import { setLang, initLang } from './lang.js';
-import { initHeader } from './header.js';
-import { initFrameCounter } from './frame-counter.js';
+import { initSiteLogo } from './site-logo.js';
+import { initSiteNavigation } from './site-navigation.js';
+import { initReadingProgress } from './reading-progress.js';
 import { initBackLink } from './back-link.js';
 import { initReveal } from './reveal.js';
 import { initPlayOnView } from './play-on-view.js';
@@ -42,7 +43,8 @@ window.setLang = setLang;
 document.addEventListener('DOMContentLoaded', () => {
   // Shell: every page
   initLang();
-  initHeader();
+  initSiteLogo();
+  initSiteNavigation();
   initBackLink();
   initReveal();
   initPlayOnView();
@@ -50,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initEngineer();
 
   // Home
-  initFrameCounter();
+  initReadingProgress();
   initHighlights();
   initCursorLabel();
   initCarousel();
