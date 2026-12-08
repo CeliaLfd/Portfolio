@@ -27,7 +27,7 @@ import { initNeedsLens } from './needs-lens.js';
 import { initSubheadingHighlight } from './subheading-highlight.js';
 import { initInterviews } from './interviews.js';
 import { initWorkshopNotes } from './workshop-notes.js';
-import { initViewers } from './image-viewer.js';
+import { initImageViewers } from './image-viewer.js';
 import { initAuditTour } from './audit-tour.js';
 import { initAiWriting } from './ai-writing.js';
 import { initFun } from './fun.js';
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackLink();
   initReveal();
   initPlayOnView();
-  initViewers();
+  initImageViewers();
   initEngineer();
 
   // Home

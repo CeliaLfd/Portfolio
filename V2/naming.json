@@ -94,7 +94,7 @@
     "site-logo", "language-toggle", "view-switch",
     "home-hats-title", "home-hats-hat",
     "cs-de-scale-num", "cs-de-scale-x", "cs-ds-part-num", "cs-ds-tour-pin",
-    "photo-gallery-note", "viewer-close"
+    "photo-gallery-note", "image-viewer-close"
   ],
 
   "jsEntries": ["main", "lang"]
