@@ -9,17 +9,22 @@ export function initNeedsLens() {
     const cards = block.querySelectorAll('[data-needs-lens-card]');
     if (!stage || !cards.length) return;
 
+    let current = null;
+
     function set(need) {
-      stage.dataset.active = need;
+      current = need;
+      // State of the stage: which need is highlighted
+      stage.classList.toggle('is-business', need === 'business');
+      stage.classList.toggle('is-users', need === 'users');
       cards.forEach((c) => {
-        const on = c.dataset.need === need;
+        const on = c.dataset.needsLensNeed === need;
         c.classList.toggle('is-active', on);
         c.querySelector('[data-needs-lens-toggle]')?.setAttribute('aria-pressed', String(on));
       });
     }
 
     // The card's button is stretched over the card, so this catches keyboard and mouse
-    cards.forEach((c) => c.addEventListener('click', () => set(c.dataset.need)));
+    cards.forEach((c) => c.addEventListener('click', () => set(c.dataset.needsLensNeed)));
 
     // Announce the note that appears, but only after the automatic first lens
     function announceChanges() {
@@ -32,7 +37,7 @@ export function initNeedsLens() {
     const io = new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
-      if (!stage.dataset.active) set('business');
+      if (!current) set('business');
       announceChanges();
     }, { threshold: 0.5 });
     io.observe(stage);

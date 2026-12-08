@@ -383,9 +383,9 @@ const steps: {
                 utilisateurs que le positionnement commercial du produit.
               </p>
             </div>
-            <div class="cs-de-needs" data-needs-lens>
-              <figure class="cs-de-needs-stage" data-needs-lens-stage>
-                <div class="cs-de-needs-shot">
+            <div class="needs-lens" data-needs-lens>
+              <figure class="needs-lens-stage" data-needs-lens-stage>
+                <div class="needs-lens-screenshot">
                   <img
                     loading="lazy"
                     decoding="async"
@@ -395,10 +395,10 @@ const steps: {
                     alt="Data Explorer V1: dataset counters above a table of datasets named by technical IDs"
                     data-alt-fr="Data Explorer V1 : des compteurs de datasets au-dessus d'un tableau de datasets nommés par leur identifiant technique"
                   />
-                  <span class="cs-de-needs-spot" aria-hidden="true"></span>
+                  <span class="needs-lens-spotlight" aria-hidden="true"></span>
                 </div>
-                <figcaption class="cs-de-needs-notes" data-needs-lens-notes>
-                  <p class="cs-de-needs-note text-caption" id="needs-note-business" data-note="business">
+                <figcaption class="needs-lens-notes" data-needs-lens-notes>
+                  <p class="needs-lens-note text-caption" id="needs-note-business" data-needs-lens-note="business">
                     <span class="en"
                       >The counters showed reviewed datasets only, a fraction of
                       the database.</span
@@ -408,7 +408,7 @@ const steps: {
                       fraction de la base.</span
                     >
                   </p>
-                  <p class="cs-de-needs-note text-caption" id="needs-note-users" data-note="users">
+                  <p class="needs-lens-note text-caption" id="needs-note-users" data-needs-lens-note="users">
                     <span class="en"
                       >Datasets named by technical IDs only: no title, no
                       description.</span
@@ -420,20 +420,20 @@ const steps: {
                   </p>
                 </figcaption>
               </figure>
-              <div class="cs-de-needs-cards">
-                <article class="cs-de-needs-card" data-needs-lens-card data-need="business">
-                  <span class="cs-de-needs-label text-label text-muted">
+              <div class="needs-lens-list">
+                <article class="needs-lens-card" data-needs-lens-card data-needs-lens-need="business">
+                  <span class="needs-lens-label text-label text-muted">
                     <span class="en">Business need</span>
                     <span class="fr">Besoin business</span>
                   </span>
-                  <h4 class="cs-de-needs-title text-title-small">
+                  <h4 class="needs-lens-title text-title-small">
                     <!-- Stretched over the whole card (::after), state set by needs-lens.js -->
-                    <button type="button" class="cs-de-needs-toggle" data-needs-lens-toggle aria-pressed="false" aria-controls="needs-note-business">
+                    <button type="button" class="needs-lens-toggle" data-needs-lens-toggle aria-pressed="false" aria-controls="needs-note-business">
                       <span class="en">Show the full scale</span>
                       <span class="fr">Montrer toute l'échelle</span>
                     </button>
                   </h4>
-                  <p class="text-body-small cs-de-needs-text">
+                  <p class="text-body-small needs-lens-text">
                     <span class="en"
                       >A platform that reflects the real size of the database,
                       and holds up when prospects compare data coverage with
@@ -446,19 +446,19 @@ const steps: {
                     >
                   </p>
                 </article>
-                <article class="cs-de-needs-card" data-needs-lens-card data-need="users">
-                  <span class="cs-de-needs-label text-label text-muted">
+                <article class="needs-lens-card" data-needs-lens-card data-needs-lens-need="users">
+                  <span class="needs-lens-label text-label text-muted">
                     <span class="en">Researchers need</span>
                     <span class="fr">Besoin des chercheurs</span>
                   </span>
-                  <h4 class="cs-de-needs-title text-title-small">
+                  <h4 class="needs-lens-title text-title-small">
                     <!-- Stretched over the whole card (::after), state set by needs-lens.js -->
-                    <button type="button" class="cs-de-needs-toggle" data-needs-lens-toggle aria-pressed="false" aria-controls="needs-note-users">
+                    <button type="button" class="needs-lens-toggle" data-needs-lens-toggle aria-pressed="false" aria-controls="needs-note-users">
                       <span class="en">Make discovery easier</span>
                       <span class="fr">Faciliter la découverte</span>
                     </button>
                   </h4>
-                  <p class="text-body-small cs-de-needs-text">
+                  <p class="text-body-small needs-lens-text">
                     <span class="en"
                       >A way to find the right datasets by what they contain,
                       not by technical identifiers they'd have to know in

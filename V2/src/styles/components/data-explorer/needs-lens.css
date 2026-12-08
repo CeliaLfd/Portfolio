@@ -1,24 +1,25 @@
 /* ============================================
-   DATA EXPLORER — THE NEED FOR A REDESIGN (lens)
+   NEEDS LENS (Data Explorer, public/js/needs-lens.js)
+   Business or researcher view: a card picks a need, a spotlight lands on
+   its zone of the screenshot and its note shows (is-business / is-users).
 ============================================ */
 
-.cs-de-needs {
+.needs-lens {
   display: grid;
   gap: var(--space-4);
 }
 
-
 /* Large screens: screenshot on the left, the two needs on the right,
    so the screenshot and the cards stay visible together */
 @media (min-width: 1080px) {
-  .cs-de-needs {
+  .needs-lens {
     grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
     column-gap: var(--space-6);
   }
 
-  .cs-de-needs-stage { grid-column: 1; grid-row: 1; }
+  .needs-lens-stage { grid-column: 1; grid-row: 1; }
 
-  .cs-de-needs-cards {
+  .needs-lens-list {
     grid-column: 2;
     grid-row: 1;
     align-self: center;
@@ -27,12 +28,12 @@
 
 /* ---------- Stage: screenshot + spotlight ---------- */
 
-.cs-de-needs-stage {
+.needs-lens-stage {
   position: relative;
   margin: 0;
 }
 
-.cs-de-needs-shot {
+.needs-lens-screenshot {
   position: relative;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -40,28 +41,28 @@
   background: var(--card);
 }
 
-.cs-de-needs-stage img {
+.needs-lens-stage img {
   display: block;
   width: 100%;
   height: auto;
 }
 
 /* Zones measured on data-explorer-context-needs (2000×1427) */
-.cs-de-needs-stage {
+.needs-lens-stage {
   --spot-left: 1%;
   --spot-top: 8%;
   --spot-width: 97.6%;
   --spot-height: 8.3%;
 }
 
-.cs-de-needs-stage[data-active="users"] {
+.needs-lens-stage.is-users {
   --spot-left: 1%;
   --spot-top: 17.9%;
   --spot-width: 21%;
   --spot-height: 80.9%;
 }
 
-.cs-de-needs-spot {
+.needs-lens-spotlight {
   display: none;
   position: absolute;
   left: var(--spot-left);
@@ -79,50 +80,50 @@
     height 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.4s ease;
 }
 
-.has-js .cs-de-needs .cs-de-needs-spot {
+.has-js .needs-lens .needs-lens-spotlight {
   display: block;
 }
 
-.cs-de-needs-stage[data-active] .cs-de-needs-spot {
+.needs-lens-stage:is(.is-business, .is-users) .needs-lens-spotlight {
   opacity: 1;
 }
 
 /* Notes: listed under the image without JS, one at a time with JS */
-.cs-de-needs-notes {
+.needs-lens-notes {
   display: grid;
   gap: var(--space-1);
   padding-top: var(--space-3);
 }
 
-.cs-de-needs-note {
+.needs-lens-note {
   color: var(--muted);
   margin-bottom: 0;
 }
 
-.has-js .cs-de-needs .cs-de-needs-note {
+.has-js .needs-lens .needs-lens-note {
   display: none;
   color: var(--ink);
 }
 
-.has-js .cs-de-needs .cs-de-needs-stage[data-active="business"] [data-note="business"],
-.has-js .cs-de-needs .cs-de-needs-stage[data-active="users"] [data-note="users"] {
+.has-js .needs-lens .needs-lens-stage.is-business [data-needs-lens-note="business"],
+.has-js .needs-lens .needs-lens-stage.is-users [data-needs-lens-note="users"] {
   display: block;
 }
 
-.has-js .cs-de-needs .cs-de-needs-stage:not([data-active]) .cs-de-needs-notes {
+.has-js .needs-lens .needs-lens-stage:not(.is-business, .is-users) .needs-lens-notes {
   visibility: hidden;
 }
 
 /* Desktop: the note floats next to the highlighted zone */
 @media (min-width: 900px) {
-  .has-js .cs-de-needs .cs-de-needs-notes {
+  .has-js .needs-lens .needs-lens-notes {
     position: absolute;
     inset: 0;
     padding: 0;
     pointer-events: none;
   }
 
-  .has-js .cs-de-needs .cs-de-needs-note {
+  .has-js .needs-lens .needs-lens-note {
     position: absolute;
     max-width: 30ch;
     padding: var(--space-1) var(--space-3);
@@ -132,12 +133,12 @@
     animation: cs-de-note-in 0.4s ease 0.25s both;
   }
 
-  .has-js .cs-de-needs [data-note="business"] {
+  .has-js .needs-lens [data-needs-lens-note="business"] {
     top: 19%;
     right: 3%;
   }
 
-  .has-js .cs-de-needs [data-note="users"] {
+  .has-js .needs-lens [data-needs-lens-note="users"] {
     top: 30%;
     left: 24%;
   }
@@ -150,18 +151,14 @@
 
 /* ---------- Need cards ---------- */
 
-.cs-de-needs-cards {
+.needs-lens-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
   gap: var(--space-3);
   align-items: start;
 }
 
-
-
-
-
-.cs-de-needs-card {
+.needs-lens-card {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -172,14 +169,14 @@
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.has-js .cs-de-needs .cs-de-needs-card {
+.has-js .needs-lens .needs-lens-card {
   cursor: pointer;
 }
 
 /* Title button stretched over the whole card: one click / keyboard target */
-.cs-de-needs-card { position: relative; }
+.needs-lens-card { position: relative; }
 
-.cs-de-needs-toggle {
+.needs-lens-toggle {
   padding: 0;
   border: 0;
   background: none;
@@ -189,41 +186,41 @@
   cursor: inherit;
 }
 
-.has-js .cs-de-needs .cs-de-needs-toggle::after {
+.has-js .needs-lens .needs-lens-toggle::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: var(--radius-large);
 }
 
-.has-js .cs-de-needs .cs-de-needs-toggle:focus-visible { outline: none; }
+.has-js .needs-lens .needs-lens-toggle:focus-visible { outline: none; }
 
-.has-js .cs-de-needs .cs-de-needs-toggle:focus-visible::after {
+.has-js .needs-lens .needs-lens-toggle:focus-visible::after {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
-.cs-de-needs-card.is-active {
+.needs-lens-card.is-active {
   border-color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--ink);
 }
 
-.cs-de-needs-card.is-active .cs-de-needs-label {
+.needs-lens-card.is-active .needs-lens-label {
   color: var(--accent-darker);
 }
 
-.cs-de-needs-text {
+.needs-lens-text {
   color: var(--muted);
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .cs-de-needs-spot,
-  .cs-de-needs-card {
+  .needs-lens-spotlight,
+  .needs-lens-card {
     transition: none;
   }
 
-  .has-js .cs-de-needs .cs-de-needs-note {
+  .has-js .needs-lens .needs-lens-note {
     animation: none;
   }
 }
