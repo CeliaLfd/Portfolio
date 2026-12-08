@@ -1,8 +1,9 @@
 ---
+import CursorLabel from "./CursorLabel.astro";
 /* ============================================
    PROJECT FRAME — one case study on the home film strip
    - Hover (current portfolio): image zoom + label following the cursor
-     (card-cursor.js)
+     (cursor-label.js)
    - Page transition: the cover carries the same view-transition-name as the
      case study hero (transitions.css), and the page is prefetched
    Styles: src/styles/components/project-frame.css
@@ -44,7 +45,7 @@ const {
 const coverName = `cover-${href.replace(/^\/|\/$/g, "")}`;
 ---
 
-<a class="project-frame" href={href} data-astro-prefetch data-card-cursor data-component="ProjectFrame">
+<a class="project-frame" href={href} data-astro-prefetch data-cursor-label-area data-component="ProjectFrame">
   <div class="project-frame-image" data-view-transition-cover style={`view-transition-name: ${coverName}${backgroundColor ? `; background-color: ${backgroundColor}` : ""}`}>
     {
       video ? (
@@ -76,8 +77,5 @@ const coverName = `cover-${href.replace(/^\/|\/$/g, "")}`;
     <span class="en">{contextEn}</span>
     <span class="fr">{contextFr}</span>
   </p>
-  <span class="cursor-label text-overline" data-card-cursor-label aria-hidden="true">
-    <span class="en">{preview ? "Sneak peek" : "View case study"}</span>
-    <span class="fr">{preview ? "Aperçu" : "Voir le projet"}</span>
-  </span>
+  <CursorLabel en={preview ? "Sneak peek" : "View case study"} fr={preview ? "Aperçu" : "Voir le projet"} />
 </a>

@@ -11,7 +11,7 @@ import { initBackLink } from './back-link.js';
 import { initReveal } from './reveal.js';
 import { initPlayOnView } from './play-on-view.js';
 import { initPencilLoops } from './pencil-loop.js';
-import { initCardCursor } from './card-cursor.js';
+import { initCursorLabel } from './cursor-label.js';
 import { initFilmStrip } from './film-strip.js';
 import { initDoubleExposure } from './double-exposure.js';
 import { initPhotoActions } from './photo-actions.js';
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Home
   initFrameCounter();
   initPencilLoops();
-  initCardCursor();
+  initCursorLabel();
   initFilmStrip();
   initDoubleExposure();
   initPhotoActions();

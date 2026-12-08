@@ -1,0 +1,19 @@
+---
+/* ============================================
+   CURSOR LABEL — a label that follows the mouse while it is over its area
+   (the nearest [data-cursor-label-area] ancestor). Mouse only: hidden on
+   touch screens. Script: public/js/cursor-label.js
+   Styles: src/styles/components/cursor-label.css
+============================================ */
+interface Props {
+  en: string;
+  fr: string;
+}
+
+const { en, fr } = Astro.props;
+---
+
+<span class="cursor-label text-overline" data-cursor-label data-component="CursorLabel" aria-hidden="true">
+  <span class="en">{en}</span>
+  <span class="fr">{fr}</span>
+</span>

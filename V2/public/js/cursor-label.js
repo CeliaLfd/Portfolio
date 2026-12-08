@@ -1,15 +1,15 @@
 /* ============================================
-   CURSOR LABEL — project frames (src/components/ProjectFrame.astro)
-   Each [data-card-cursor] holds a [data-card-cursor-label] that follows the mouse
-   while it is over the card (styles: project-frame.css).
+   CURSOR LABEL (src/components/CursorLabel.astro)
+   Each [data-cursor-label-area] holds a [data-cursor-label] that follows the mouse
+   while it is over the area (styles: cursor-label.css).
 ============================================ */
 
-export function initCardCursor() {
-  const cards = document.querySelectorAll('[data-card-cursor]');
+export function initCursorLabel() {
+  const cards = document.querySelectorAll('[data-cursor-label-area]');
   if (!cards.length || !window.matchMedia('(hover: hover)').matches) return;
 
   cards.forEach((card) => {
-    const label = card.querySelector('[data-card-cursor-label]');
+    const label = card.querySelector('[data-cursor-label]');
     if (!label) return;
 
     const follow = (e) => {

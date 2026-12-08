@@ -2,7 +2,7 @@
    PROJECT FRAME (src/components/ProjectFrame.astro, NextFrame.astro)
    Lives on the film strip: film colors.
    Hover, same as the current portfolio: the image zooms in, a label
-   follows the cursor (card-cursor.has-js).
+   follows the cursor (CursorLabel).
 ============================================ */
 
 .project-frame {
@@ -69,41 +69,10 @@
   color: var(--background);
 }
 
-/* Label following the cursor */
-.cursor-label {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 300;
-  padding: var(--space-0) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--on-accent);
-  white-space: nowrap;
-  box-shadow: 2px 1px 8px rgb(0 0 0 / 0.2);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.85);
-}
-
-.cursor-label.is-visible {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-.cursor-label.is-visible.is-pressed { transform: translate(-50%, -50%) scale(0.8); }
-
 @media (prefers-reduced-motion: no-preference) {
   .project-frame-image img,
   .project-frame-image video { transition: transform 0.1s ease-out; }
 
   .project-frame:hover .project-frame-image img,
   .project-frame:hover .project-frame-image video { transform: scale(1.05); }
-
-  .cursor-label { transition: opacity 0.1s ease, transform 0.1s ease; }
-}
-
-/* Touch screens: no cursor to follow */
-@media (hover: none) {
-  .cursor-label { display: none; }
 }
