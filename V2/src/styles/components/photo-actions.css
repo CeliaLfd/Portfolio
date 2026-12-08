@@ -68,7 +68,7 @@
   inset: 0;
   font-family: var(--sans);
   font-size: var(--font-size-medium);
-  line-height: 1.5;
+  line-height: var(--line-height-14);
 }
 
 .photo-actions-surface {
@@ -186,7 +186,7 @@
   margin: 0 auto 0 var(--inset-text);
   font-size: var(--font-size-medium);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: var(--line-height-14);
 }
 
 /* Two kinds of buttons in the head, two looks:
@@ -274,7 +274,7 @@
   color: var(--color-text-on-action);
   font-size: var(--font-size-small);
   font-weight: 600;
-  line-height: 20px; /* whole pixels: 32 px tall, no half-pixel blur */
+  line-height: var(--line-height-14); /* 20px: whole pixels, 32 px tall, no half-pixel blur */
   cursor: pointer;
   transition: scale var(--duration-fast) ease-out, opacity var(--duration-fast) ease-out;
 }

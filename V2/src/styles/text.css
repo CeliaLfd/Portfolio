@@ -12,7 +12,7 @@
   font-family: var(--serif);
   font-size: clamp(var(--font-size-40), 8.5vw, var(--font-size-128));
   font-weight: 400;
-  line-height: 0.98;
+  line-height: var(--line-height-fluid);
   letter-spacing: var(--letter-spacing-serif);
 }
 
@@ -20,7 +20,7 @@
   font-family: var(--serif);
   font-size: clamp(var(--font-size-40), 5vw, var(--font-size-64));
   font-weight: 400;
-  line-height: 0.98;
+  line-height: var(--line-height-fluid);
   letter-spacing: var(--letter-spacing-serif);
 }
 
@@ -28,7 +28,7 @@
   font-family: var(--serif);
   font-size: clamp(var(--font-size-24), 4vw, var(--font-size-48));
   font-weight: 500;
-  line-height: 1.2;
+  line-height: var(--line-height-fluid);
   letter-spacing: var(--letter-spacing-serif);
 }
 
@@ -36,7 +36,7 @@
   font-family: var(--serif);
   font-size: clamp(var(--font-size-24), 2.6vw, var(--font-size-32));
   font-weight: 400;
-  line-height: 1.05;
+  line-height: var(--line-height-fluid);
   letter-spacing: var(--letter-spacing-serif);
 }
 
@@ -45,7 +45,7 @@
   font-family: var(--serif);
   font-size: clamp(var(--font-size-20), 2.8vw, var(--font-size-32));
   font-weight: 400;
-  line-height: 1.35;
+  line-height: var(--line-height-fluid);
   letter-spacing: var(--letter-spacing-serif);
 }
 
@@ -53,7 +53,7 @@
   font-family: var(--serif);
   font-size: clamp(var(--font-size-20), 2.2vw, var(--font-size-24));
   font-weight: 500;
-  line-height: 1.35;
+  line-height: var(--line-height-fluid);
   letter-spacing: var(--letter-spacing-serif);
 }
 
@@ -61,7 +61,7 @@
   font-family: var(--serif);
   font-size: clamp(var(--font-size-20), 1.8vw, var(--font-size-22));
   font-weight: 400;
-  line-height: 1.35;
+  line-height: var(--line-height-fluid);
   letter-spacing: var(--letter-spacing-serif);
 }
 
@@ -69,7 +69,7 @@
   font-family: var(--serif);
   font-size: var(--font-size-16);
   font-weight: 400;
-  line-height: 1.35;
+  line-height: var(--line-height-16);
   letter-spacing: var(--letter-spacing-serif);
 }
 
@@ -79,7 +79,7 @@
   font-family: var(--sans);
   font-size: var(--font-size-20);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--line-height-20);
   letter-spacing: normal;
 }
 
@@ -88,7 +88,7 @@
   font-family: var(--sans);
   font-size: var(--font-size-20);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: var(--line-height-20);
   letter-spacing: normal;
 }
 
@@ -97,7 +97,7 @@
   font-family: var(--sans);
   font-size: var(--font-size-18);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--line-height-18);
   letter-spacing: normal;
 }
 
@@ -105,7 +105,7 @@
   font-family: var(--sans);
   font-size: var(--font-size-18);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: var(--line-height-18);
   letter-spacing: normal;
 }
 
@@ -113,7 +113,7 @@
   font-family: var(--sans);
   font-size: var(--font-size-16);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: var(--line-height-16);
   letter-spacing: normal;
 }
 
@@ -121,7 +121,7 @@
   font-family: var(--sans);
   font-size: var(--font-size-14);
   font-weight: 500;
-  line-height: 1.5;
+  line-height: var(--line-height-14);
   letter-spacing: normal;
 }
 
@@ -129,7 +129,7 @@
   font-family: var(--sans);
   font-size: var(--font-size-12);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--line-height-12);
   letter-spacing: normal;
 }
 
@@ -137,7 +137,7 @@
   font-family: var(--sans);
   font-size: var(--font-size-14);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--line-height-14);
   letter-spacing: normal;
 }
 
@@ -146,7 +146,7 @@
   font-family: var(--sans);
   font-size: var(--font-size-14);
   font-weight: 450;
-  line-height: 1.5;
+  line-height: var(--line-height-14);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -157,7 +157,7 @@
   font-family: var(--mono);
   font-size: var(--font-size-12);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--line-height-12);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -166,7 +166,7 @@
   font-family: var(--mono);
   font-size: var(--font-size-10);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--line-height-10);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }

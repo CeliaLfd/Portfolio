@@ -136,6 +136,16 @@ for (const file of styleFiles) {
 
   for (const [, token] of css.matchAll(/(--[a-zA-Z][\w-]*)\s*:/g)) checkName(token, where, 'token');
 
+  // Line height: the token of the font size (tokens.css), or 1 and below for a single-line figure or glyph
+  if (basename(file) !== 'tokens.css') {
+    for (const [, value] of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/line-height:\s*([^;}]+)/g)) {
+      const v = value.trim();
+      if (!/^var\(--line-height-(\d+|fluid)\)$/.test(v) && !(/^[\d.]+$/.test(v) && Number(v) <= 1)) {
+        report('line height', where, `line-height: ${v}: use the --line-height-* token of the font size`);
+      }
+    }
+  }
+
   const seen = new Set();
   for (const { classes, body } of rules) {
     for (const cls of classes) {
