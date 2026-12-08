@@ -74,7 +74,7 @@ const isSavePanel = mode === "save";
         >
           <div class="photo-actions-header">
             <p class="photo-actions-photo">{PHOTO.title}</p>
-            <div class="photo-actions-tabs" role="group" aria-label="Actions">
+            <div class="photo-actions-tabs" data-photo-actions-tabs role="group" aria-label="Actions">
               {ACTIONS.map((a) => (
                 <button type="button" class="photo-actions-tab" data-photo-actions-tab data-photo-actions-open={a.id} aria-label={a.label} aria-pressed={String(a.id === p.id)}>
                   <svg viewBox="0 0 20 20" aria-hidden="true"><path d={a.icon} /></svg>
@@ -134,4 +134,8 @@ const isSavePanel = mode === "save";
       ))
     }
   </div>
+
+  {/* One tooltip for every tab, outside the surface so its overflow does not clip it.
+      The tab's aria-label already names it: the tooltip is for the eye only */}
+  {live && <span class="photo-actions-tooltip" data-photo-actions-tooltip aria-hidden="true"></span>}
 </div>

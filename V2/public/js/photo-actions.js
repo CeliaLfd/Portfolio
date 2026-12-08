@@ -31,6 +31,8 @@ function setup(root) {
   // reaches the controls
   function show(name, { focus = true, keyboard = false } = {}) {
     current = name;
+    // The tabs move with the new panel: hide the tooltip, the cursor stays warm
+    hideTooltip();
     Object.entries(views).forEach(([key, view]) => {
       view.classList.toggle('is-active', key === name);
       view.inert = key !== name;
@@ -44,6 +46,57 @@ function setup(root) {
       ? view.querySelector('[data-photo-actions-autofocus]:not([hidden])') || view.querySelector('button, input, textarea')
       : view.querySelector('textarea') || view;
     setTimeout(() => target?.focus({ preventScroll: true }), reduceMotion() ? 0 : 160);
+  }
+
+  // Tab tooltips: the first waits TOOLTIP_DELAY so a cursor passing through
+  // shows nothing; while the cursor stays on the tabs, the next ones show at
+  // once. Keyboard focus shows it at once too
+  const tooltip = root.querySelector('[data-photo-actions-tooltip]');
+  const TOOLTIP_DELAY = 500;
+  const TOOLTIP_GAP = 8;
+  let tooltipTimer = 0;
+  let warm = false;
+  let hovered = null;
+
+  function showTooltip(tab, instant) {
+    const t = tab.getBoundingClientRect();
+    const r = root.getBoundingClientRect();
+    tooltip.textContent = tab.getAttribute('aria-label');
+    tooltip.style.left = `${t.left - r.left + t.width / 2}px`;
+    tooltip.style.top = `${t.top - r.top - TOOLTIP_GAP}px`;
+    tooltip.classList.toggle('is-instant', instant);
+    tooltip.classList.add('is-visible');
+  }
+
+  function hideTooltip() {
+    clearTimeout(tooltipTimer);
+    tooltip?.classList.remove('is-visible');
+  }
+
+  if (tooltip) {
+    root.addEventListener('pointerover', (e) => {
+      const tab = e.target.closest('[data-photo-actions-tab]');
+      if (!tab || tab === hovered || e.pointerType === 'touch') return;
+      hovered = tab;
+      clearTimeout(tooltipTimer);
+      if (warm) return showTooltip(tab, true);
+      tooltipTimer = setTimeout(() => {
+        warm = true;
+        showTooltip(tab, false);
+      }, TOOLTIP_DELAY);
+    });
+    root.querySelectorAll('[data-photo-actions-tabs]').forEach((group) => group.addEventListener('pointerleave', () => {
+      hovered = null;
+      warm = false;
+      hideTooltip();
+    }));
+    root.addEventListener('focusin', (e) => {
+      const tab = e.target.closest('[data-photo-actions-tab]');
+      if (tab?.matches(':focus-visible')) showTooltip(tab, true);
+    });
+    root.addEventListener('focusout', (e) => {
+      if (e.target.closest('[data-photo-actions-tab]') && !hovered) hideTooltip();
+    });
   }
 
   function close() {
