@@ -1,0 +1,45 @@
+---
+/* ============================================
+   BEFORE / AFTER — two screenshots of the same screen, side by side; the
+   split follows the pointer (before-after.js). A visually hidden range
+   input does the same for keyboard and screen readers (WCAG 2.1.1).
+   The caption goes in the slot.
+   Styles: src/styles/components/before-after.css
+============================================ */
+interface Props {
+  before: string;
+  beforeAlt: string;
+  beforeAltFr: string;
+  after: string;
+  afterAlt: string;
+  afterAltFr: string;
+}
+
+const { before, beforeAlt, beforeAltFr, after, afterAlt, afterAltFr } = Astro.props;
+const placeholder = (text: string) =>
+  `this.parentElement.innerHTML='<div class="cs-img-placeholder text-caption" style="aspect-ratio:16/9">${text}</div>'`;
+---
+
+<div class="before-after" data-before-after data-component="BeforeAfter">
+  <div class="before-after-stage" data-before-after-stage>
+    <div class="before-after-pane before-after-before" data-before-after-before>
+      <img loading="lazy" decoding="async" src={before} alt={beforeAlt} data-alt-fr={beforeAltFr} onerror={placeholder(beforeAlt)} />
+      <span class="before-after-tag text-caption-small">
+        <span class="en">Before</span><span class="fr">Avant</span>
+      </span>
+    </div>
+    <div class="before-after-pane before-after-after">
+      <img loading="lazy" decoding="async" src={after} alt={afterAlt} data-alt-fr={afterAltFr} onerror={placeholder(afterAlt)} />
+      <span class="before-after-tag text-caption-small">
+        <span class="en">After</span><span class="fr">Après</span>
+      </span>
+    </div>
+  </div>
+  <!-- Keyboard / screen reader control, shown by before-after.js -->
+  <label class="visually-hidden" data-before-after-control hidden>
+    <span class="en">Compare before and after</span>
+    <span class="fr">Comparer avant et après</span>
+    <input type="range" class="before-after-range" min="6" max="94" value="50" data-before-after-range />
+  </label>
+  <slot />
+</div>

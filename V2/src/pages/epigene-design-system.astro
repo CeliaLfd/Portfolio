@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import Card from "../components/Card.astro";
 import SummaryItem from "../components/SummaryItem.astro";
 import AuditTour from "../components/AuditTour.astro";
+import BeforeAfter from "../components/BeforeAfter.astro";
 import Icon from "../components/Icon.astro";
 
 /* Audit walkthrough: the analysis flow in 2022, notes taken from the Figma audit.
@@ -1244,46 +1245,19 @@ const auditScreens = [
               </p>
             </li>
           </ul>
-          <div class="cs-ba" data-before-after>
-            <div class="cs-ba-stage" data-before-after-stage>
-              <div class="cs-ba-pane cs-ba-before" data-before-after-before>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={asset("design-system-page-before.webp")}
-                  alt="My Analyses, before"
-                  data-alt-fr="My Analyses, avant"
-                  onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder text-caption" style="aspect-ratio:16/9">My Analyses, before</div>&apos;'
-                />
-                <span class="cs-ba-tag text-caption-small">
-                  <span class="en">Before</span><span class="fr">Avant</span>
-                </span>
-              </div>
-              <div class="cs-ba-pane cs-ba-after">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={asset("design-system-page-after.webp")}
-                  alt="My Analyses, after"
-                  data-alt-fr="My Analyses, après"
-                  onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder text-caption" style="aspect-ratio:16/9">My Analyses, after</div>&apos;'
-                />
-                <span class="cs-ba-tag text-caption-small cs-ba-tag-after">
-                  <span class="en">After</span><span class="fr">Après</span>
-                </span>
-              </div>
-            </div>
-            <!-- Keyboard / screen reader control, shown by before-after.js -->
-            <label class="visually-hidden" data-before-after-control hidden>
-              <span class="en">Compare before and after</span>
-              <span class="fr">Comparer avant et après</span>
-              <input type="range" class="cs-ba-range" min="6" max="94" value="50" data-before-after-range />
-            </label>
+          <BeforeAfter
+            before={asset("design-system-page-before.webp")}
+            beforeAlt="My Analyses, before"
+            beforeAltFr="My Analyses, avant"
+            after={asset("design-system-page-after.webp")}
+            afterAlt="My Analyses, after"
+            afterAltFr="My Analyses, après"
+          >
             <p class="cs-img-legend text-caption">
               <span class="en">My Analyses · List view</span>
               <span class="fr">My Analyses · Vue liste</span>
             </p>
-          </div>
+          </BeforeAfter>
           <div class="cs-pullquote text-align-center">
             <p class="cs-pullquote-heading text-quote">
               <span class="en">
