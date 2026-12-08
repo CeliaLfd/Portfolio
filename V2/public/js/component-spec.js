@@ -4,7 +4,7 @@
      on screen, redrawn when the layout changes
    - The spacing chip also gets its measure: a bracket across the panel's
      padding, as wide as its token
-   - Token values (420ms) and swatch colors are read from the component's CSS
+   - Token values (300ms) and swatch colors are read from the component's CSS
 ============================================ */
 
 // What each chip points at, in the frozen copies
