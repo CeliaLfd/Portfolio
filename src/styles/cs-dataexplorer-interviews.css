@@ -31,7 +31,7 @@
 /* ---------- Card (message bubble) ---------- */
 
 .cs-de-quote {
-  --bubble: hsl(0 0% 100%);
+  --bubble: var(--white);
   position: relative;
   padding: var(--s3);
   background: var(--bubble);

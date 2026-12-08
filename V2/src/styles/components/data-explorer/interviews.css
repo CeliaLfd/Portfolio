@@ -32,7 +32,7 @@
 /* ---------- Card (message bubble) ---------- */
 
 .interviews-quote {
-  --bubble: var(--card);
+  --bubble: var(--white);
   position: relative;
   padding: var(--space-4);
   background: var(--bubble);

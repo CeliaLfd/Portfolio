@@ -12,6 +12,7 @@
   --muted:    hsl(20 4.1% 42%);
   --border:   hsl(0 0% 87.8%);
   --surface:  hsl(34 21% 94%);
+  --white:    hsl(34 47% 99%);
   --on-accent: hsl(0 0% 100%);
   --black: var(--ink);
   --bg-image: var(--surface);

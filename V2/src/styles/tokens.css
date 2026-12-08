@@ -14,6 +14,7 @@
   --accent:        hsl(13 100% 56%);
   --accent-darker: hsl(13 100% 42%);
   --on-accent:     hsl(0 0% 100%);
+  --white:hsl(34 47% 99%);
   --accent-inverse: var(--accent);
   --duration-fast: 150ms;   /* press feedback */
   --duration:      200ms;
