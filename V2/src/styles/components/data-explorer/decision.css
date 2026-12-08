@@ -20,10 +20,6 @@
   border-radius: var(--radius-large) var(--radius-large) var(--radius-large) 0;
 }
 
-.decision-label {
-  color: var(--muted);
-}
-
 .decision-label::before {
   content: "\2192\00a0";
   color: var(--accent);

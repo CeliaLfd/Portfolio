@@ -313,10 +313,6 @@
   color: var(--muted);
 }
 
-.audit-tour-text {
-  color: var(--muted);
-}
-
 
 /* ---------- Motion (guard: see base.css) ---------- */
 

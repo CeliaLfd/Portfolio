@@ -37,8 +37,6 @@
 .component-comparison-designer { grid-area: designer; }
 .component-comparison-engineer { grid-area: engineer; }
 
-.component-comparison-text p { color: var(--muted); }
-
 /* Stacked: more air before the next panel than after its own */
 @media (max-width: 999px) {
   .component-comparison-designer { margin-bottom: var(--space-4); }

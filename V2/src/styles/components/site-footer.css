@@ -25,10 +25,6 @@
 
 .site-footer-links a:hover { color: var(--ink); }
 
-.site-footer-shortcut {
-  color: var(--muted);
-}
-
 /* No keyboard shortcut to offer on touch screens */
 @media (hover: none) {
   .site-footer-shortcut { display: none; }

@@ -209,10 +209,6 @@
   color: var(--accent-darker);
 }
 
-.needs-lens-text {
-  color: var(--muted);
-}
-
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .needs-lens-spotlight,

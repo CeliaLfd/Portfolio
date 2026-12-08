@@ -51,10 +51,6 @@
   height: var(--space-4);
 }
 
-.timeline-text {
-  color: var(--muted);
-}
-
 /* Arrow between cards: down when stacked, right when in a row */
 .timeline-item:not(:last-child)::after {
   content: "";
