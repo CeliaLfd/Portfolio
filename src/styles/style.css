@@ -29,7 +29,10 @@
 @import './components/photo-actions.css';
 @import './components/component-spec.css';
 @import './components/component-comparison.css';
-@import './components/experience-timeline.css';
+@import './components/about-stack.css';
+@import './components/about-card.css';
+@import './components/mindset-illustration.css';
+@import './components/craft-illustration.css';
 @import './components/tag.css';
 @import './components/audit-tour.css';
 @import './components/back-link.css';

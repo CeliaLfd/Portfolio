@@ -1,0 +1,22 @@
+---
+/* ============================================
+   ABOUT CARD — one card of AboutStack: a title and a paragraph in the
+   middle, an illustration on the edges (slot "illustration", decorative).
+   Styles: src/styles/components/about-card.css
+============================================ */
+interface Props {
+  /** Position in the stack, from 0: the card sticks one step lower */
+  index: number;
+}
+
+const { index } = Astro.props;
+---
+
+<li class="about-card" style={`--about-stack-index: ${index}`} data-about-stack-card data-component="AboutCard">
+  <div class="about-card-illustration" aria-hidden="true">
+    <slot name="illustration" />
+  </div>
+  <div class="about-card-text">
+    <slot />
+  </div>
+</li>

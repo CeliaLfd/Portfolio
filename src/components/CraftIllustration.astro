@@ -1,0 +1,89 @@
+---
+/* ============================================
+   CRAFT ILLUSTRATION — the edges of the second About card, one corner
+   each: a workshop wall, the states of a button sketched by hand, the
+   button specified to the pixel, and its CSS. Decorative: AboutCard hides
+   it from assistive tech.
+   Styles: src/styles/components/craft-illustration.css
+============================================ */
+---
+
+<div class="craft-illustration" data-component="CraftIllustration">
+  <!-- Workshop wall: notes grouped together -->
+  <svg class="craft-illustration-workshop" viewBox="0 0 280 200" focusable="false">
+    <defs>
+      <filter id="craft-illustration-pencil" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9" />
+        <feDisplacementMap in="SourceGraphic" scale="3" />
+      </filter>
+    </defs>
+    <g filter="url(#craft-illustration-pencil)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-4 53.0 58.0)">
+        <rect class="craft-illustration-note" style="--color-note: var(--color-note-accent)" x="22" y="30" width="62" height="56" rx="2" />
+        <g class="craft-illustration-faint"><path d="M30 44 C42 40 52 48 74 43" /><path d="M30 54 C42 50 52 58 66 53" /><path d="M30 64 C42 60 52 68 58 63" /></g>
+      </g>
+      <g transform="rotate(3 123.0 50.0)">
+        <rect class="craft-illustration-note" style="--color-note: var(--color-note-yellow)" x="92" y="22" width="62" height="56" rx="2" />
+        <g class="craft-illustration-faint"><path d="M100 36 C112 32 122 40 144 35" /><path d="M100 46 C112 42 122 50 136 45" /></g>
+      </g>
+      <g transform="rotate(2 89.0 124.0)">
+        <rect class="craft-illustration-note" x="58" y="96" width="62" height="56" rx="2" />
+        <g class="craft-illustration-faint"><path d="M66 110 C78 106 88 114 110 109" /><path d="M66 120 C78 116 88 124 102 119" /><path d="M66 130 C78 126 88 134 94 129" /></g>
+      </g>
+      <g transform="rotate(-3 159.0 120.0)">
+        <rect class="craft-illustration-note" style="--color-note: var(--color-note-yellow)" x="128" y="92" width="62" height="56" rx="2" />
+        <g class="craft-illustration-faint"><path d="M136 106 C148 102 158 110 180 105" /><path d="M136 116 C148 112 158 120 172 115" /><path d="M136 126 C148 122 158 130 164 125" /></g>
+      </g>
+      <g transform="rotate(5 233.0 72.0)">
+        <rect class="craft-illustration-note" style="--color-note: var(--color-note-accent)" x="204" y="46" width="58" height="52" rx="2" />
+        <g class="craft-illustration-faint"><path d="M212 60 C224 56 234 64 252 59" /><path d="M212 70 C224 66 234 74 244 69" /></g>
+      </g>
+      <ellipse class="craft-illustration-mark" cx="106" cy="88" rx="104" ry="80" stroke-width="1.6" transform="rotate(-4 106 88)" />
+    </g>
+  </svg>
+
+  <!-- States of a button, sketched: rest, hover, press -->
+  <svg class="craft-illustration-states" viewBox="0 0 280 150" focusable="false">
+    <g filter="url(#craft-illustration-pencil)" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect class="craft-illustration-line" x="12" y="40" width="68" height="32" rx="16" />
+      <rect class="craft-illustration-line craft-illustration-hover" x="106" y="40" width="68" height="32" rx="16" />
+      <rect class="craft-illustration-press" x="203" y="42" width="62" height="28" rx="14" />
+      <path class="craft-illustration-line" d="M84 56 C90 50 96 50 102 56 M96 51 L102 56 L96 61" />
+      <path class="craft-illustration-line" d="M178 56 C184 50 192 50 199 56 M193 51 L199 56 L193 61" />
+    </g>
+    <g class="craft-illustration-caption">
+      <text class="en" x="26" y="100">rest</text><text class="en" x="118" y="100">hover</text><text class="en" x="214" y="100">press</text>
+      <text class="fr" x="20" y="100">repos</text><text class="fr" x="114" y="100">survol</text><text class="fr" x="212" y="100">appui</text>
+    </g>
+  </svg>
+
+  <!-- The same button, specified to the pixel -->
+  <svg class="craft-illustration-spec" viewBox="0 0 270 170" focusable="false">
+    <rect class="craft-illustration-tag" x="40" y="22" width="62" height="16" rx="3" />
+    <text class="craft-illustration-name" x="47" y="34">Button</text>
+    <rect class="craft-illustration-button" x="40" y="62" width="160" height="48" rx="24" />
+    <rect class="craft-illustration-label" x="64" y="82" width="112" height="8" rx="4" />
+    <rect class="craft-illustration-selection" x="40" y="62" width="160" height="48" rx="24" />
+    <g class="craft-illustration-handles">
+      <rect x="36" y="58" width="7" height="7" /><rect x="197" y="58" width="7" height="7" />
+      <rect x="36" y="107" width="7" height="7" /><rect x="197" y="107" width="7" height="7" />
+    </g>
+    <path class="craft-illustration-redline" d="M40 128 H64 M40 123 V133 M64 123 V133 M222 62 V110 M217 62 H227 M217 110 H227" />
+    <text class="craft-illustration-measure" x="45" y="148">24</text>
+    <text class="craft-illustration-measure" x="232" y="90">48</text>
+  </svg>
+
+  <!-- Its CSS, the transition underlined -->
+  <svg class="craft-illustration-code" viewBox="0 0 300 200" focusable="false">
+    <rect class="craft-illustration-window" x="1" y="1" width="298" height="198" rx="10" />
+    <g class="craft-illustration-buttons">
+      <circle cx="18" cy="18" r="4" /><circle cx="32" cy="18" r="4" /><circle cx="46" cy="18" r="4" />
+    </g>
+    <text class="craft-illustration-plain" x="20" y="56"><tspan class="craft-illustration-selector">.button</tspan> &#123;</text>
+    <text class="craft-illustration-property" x="20" y="80" xml:space="preserve">  transition: transform</text>
+    <text class="craft-illustration-plain" x="20" y="104" xml:space="preserve">    320ms var(--ease-out);</text>
+    <text class="craft-illustration-plain" x="20" y="128">&#125;</text>
+    <text class="craft-illustration-plain" x="20" y="160"><tspan class="craft-illustration-selector">.button:active</tspan> &#123; scale: .97 &#125;</text>
+    <path class="craft-illustration-mark" filter="url(#craft-illustration-pencil)" d="M48 112 C90 116 140 110 214 114" fill="none" stroke-width="2" stroke-linecap="round" />
+  </svg>
+</div>

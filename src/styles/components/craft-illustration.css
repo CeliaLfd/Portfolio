@@ -1,0 +1,99 @@
+/* ============================================
+   CRAFT ILLUSTRATION (src/components/CraftIllustration.astro)
+   1. Tokens: the notes of the workshop wall
+   2. Placement: one corner each (workshop, states, spec, code), placed from
+      the corners of the card's illustration layer. Between 750 and 1279px
+      they move outwards; below 750px only the workshop wall remains.
+   3. Drawing
+   4. Spec and code
+============================================ */
+
+/* ---------- 1. Tokens ---------- */
+
+.craft-illustration {
+  --color-note-yellow: hsl(45 95% 72% / 0.6);
+  --color-note-accent: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+/* ---------- 2. Placement ---------- */
+
+.craft-illustration-workshop,
+.craft-illustration-states,
+.craft-illustration-spec,
+.craft-illustration-code {
+  position: absolute;
+  height: auto;
+}
+
+.craft-illustration-workshop { width: 170px; left: -6px; top: 0; }
+.craft-illustration-states,
+.craft-illustration-spec,
+.craft-illustration-code { display: none; }
+
+@media (min-width: 750px) {
+  .craft-illustration-states,
+  .craft-illustration-spec,
+  .craft-illustration-code { display: block; }
+  .craft-illustration-workshop { width: 200px; left: -60px; top: var(--space-2); }
+  .craft-illustration-states { width: 200px; left: -70px; bottom: 0; transform: rotate(-3deg); }
+  .craft-illustration-spec { width: 170px; right: -40px; top: var(--space-2); }
+  .craft-illustration-code { width: 220px; right: -110px; bottom: -50px; transform: rotate(2deg); }
+}
+
+@media (min-width: 1280px) {
+  .craft-illustration-workshop { width: 280px; left: var(--space-2); top: var(--space-3); transform: rotate(-2deg); }
+  .craft-illustration-states { width: 250px; left: -8px; bottom: var(--space-1); }
+  .craft-illustration-spec { width: 230px; right: var(--space-4); top: var(--space-4); }
+  .craft-illustration-code { width: 280px; right: -30px; bottom: -34px; }
+}
+
+/* ---------- 3. Drawing ---------- */
+
+.craft-illustration-note {
+  fill: var(--color-note, var(--white));
+  stroke: color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.craft-illustration-faint { stroke: color-mix(in srgb, var(--ink) 55%, transparent); }
+.craft-illustration-line { stroke: color-mix(in srgb, var(--ink) 70%, transparent); }
+.craft-illustration-mark { stroke: var(--accent); }
+.craft-illustration-hover { fill: color-mix(in srgb, var(--accent) 18%, transparent); }
+.craft-illustration-press { fill: var(--accent); stroke: var(--accent); }
+
+.craft-illustration-caption {
+  font-family: var(--hand);
+  font-size: var(--font-size-20);
+  font-weight: 500;
+  fill: var(--muted);
+}
+
+/* ---------- 4. Spec and code ---------- */
+
+.craft-illustration-tag { fill: var(--accent); }
+
+.craft-illustration-name,
+.craft-illustration-measure {
+  font-family: var(--mono);
+  font-size: var(--font-size-10);
+}
+
+.craft-illustration-name { fill: var(--white); }
+.craft-illustration-measure { fill: var(--accent); }
+.craft-illustration-button { fill: var(--ink); }
+.craft-illustration-label { fill: var(--white); }
+.craft-illustration-selection { fill: none; stroke: var(--accent); }
+.craft-illustration-handles { fill: var(--white); stroke: var(--accent); }
+.craft-illustration-redline { fill: none; stroke: var(--accent); }
+
+.craft-illustration-window { fill: var(--white); stroke: var(--border); }
+.craft-illustration-buttons { fill: color-mix(in srgb, var(--muted) 35%, transparent); }
+
+.craft-illustration-plain,
+.craft-illustration-property {
+  font-family: var(--mono);
+  font-size: var(--font-size-14);
+}
+
+.craft-illustration-plain { fill: var(--ink); }
+.craft-illustration-property { fill: var(--muted); }
+.craft-illustration-selector { fill: var(--accent); }

@@ -1,0 +1,31 @@
+/* ============================================
+   ABOUT STACK (src/components/AboutStack.astro, public/js/about-stack.js)
+   The space between the cards is the scroll that slides one over the other.
+   The stack places its cards: from 750px, without reduced motion, each one
+   sticks under the header, one step lower per index (--about-stack-index,
+   set by AboutCard), and shrinks while the next one covers it
+   (--about-stack-scale, set by public/js/about-stack.js).
+============================================ */
+
+.about-stack {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 750px) {
+  .about-stack { gap: var(--space-5); }
+}
+
+@media (min-width: 750px) and (prefers-reduced-motion: no-preference) {
+  /* li, not *: one more level of specificity than .about-card, whose
+     position: relative comes later in style.css */
+  .about-stack > li {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4) + var(--about-stack-index) * var(--space-3));
+    transform-origin: 50% 0;
+    scale: var(--about-stack-scale, 1);
+  }
+}

@@ -1,0 +1,53 @@
+/* ============================================
+   ABOUT CARD (src/components/AboutCard.astro)
+   The text holds the middle; the illustration stays on the edges, cut by
+   the card, over a dot grid that fades out behind the text.
+   AboutStack places it: sticky, one step lower per index, shrinking while
+   the next card covers it (about-stack.css).
+============================================ */
+
+.about-card {
+  --size-card-height: 520px; /* room for the illustration around the text */
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: var(--space-8) var(--space-3) calc(var(--space-8) + var(--space-5));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--white);
+}
+
+@media (min-width: 750px) {
+  .about-card {
+    min-height: var(--size-card-height);
+    padding: var(--space-8) var(--space-7);
+  }
+}
+
+.about-card-illustration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.about-card-illustration::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--border) 1px, transparent 1.5px) 0 0 / var(--space-3) var(--space-3);
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 50%, black 100%);
+          mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 50%, black 100%);
+}
+
+.about-card-text {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  max-width: 44rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.about-card-title { text-wrap: balance; }

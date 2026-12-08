@@ -1,0 +1,82 @@
+/* ============================================
+   MINDSET ILLUSTRATION (src/components/MindsetIllustration.astro)
+   Three pieces on the edges of the card, placed from its corners
+   (the card's illustration layer is their containing block):
+   the sketch on the left, the journey top right, the code bottom right.
+   Between 750 and 1279px they move outwards to keep clear of the text;
+   below 750px only the journey and a corner of the code remain.
+============================================ */
+
+/* ---------- Placement ---------- */
+
+.mindset-illustration-sketch,
+.mindset-illustration-journey,
+.mindset-illustration-code {
+  position: absolute;
+  height: auto;
+}
+
+.mindset-illustration-sketch { display: none; }
+.mindset-illustration-journey { width: 160px; top: var(--space-1); right: var(--space-1); }
+.mindset-illustration-code { width: 200px; right: -40px; bottom: -40px; transform: rotate(3deg); }
+
+@media (min-width: 750px) {
+  .mindset-illustration-sketch { display: block; width: 200px; left: -90px; top: 50%; transform: translateY(-50%) rotate(-4deg); }
+  .mindset-illustration-journey { width: 190px; top: var(--space-3); right: var(--space-3); }
+  .mindset-illustration-code { width: 230px; right: -110px; bottom: -40px; }
+}
+
+@media (min-width: 1280px) {
+  .mindset-illustration-sketch { width: 260px; left: -18px; }
+  .mindset-illustration-journey { width: 270px; top: var(--space-4); right: var(--space-6); }
+  .mindset-illustration-code { width: 300px; right: -34px; bottom: -26px; }
+}
+
+/* ---------- Drawing ---------- */
+
+.mindset-illustration-line { stroke: color-mix(in srgb, var(--ink) 75%, transparent); }
+.mindset-illustration-faint { stroke: color-mix(in srgb, var(--ink) 45%, transparent); }
+.mindset-illustration-hatch { stroke: color-mix(in srgb, var(--muted) 45%, transparent); }
+.mindset-illustration-paper { fill: var(--white); }
+.mindset-illustration-start { fill: color-mix(in srgb, var(--ink) 70%, transparent); }
+.mindset-illustration-mark { stroke: var(--accent); }
+.mindset-illustration-highlight { fill: color-mix(in srgb, var(--accent) 16%, transparent); }
+
+.mindset-illustration-note {
+  font-family: var(--hand);
+  font-size: var(--font-size-24);
+  font-weight: 500;
+  fill: var(--accent);
+}
+
+.mindset-illustration-question {
+  font-family: var(--hand);
+  font-size: var(--font-size-20);
+  font-weight: 500;
+  fill: color-mix(in srgb, var(--ink) 75%, transparent);
+  text-anchor: middle;
+}
+
+/* ---------- Code ---------- */
+
+.mindset-illustration-window { fill: var(--ink); }
+.mindset-illustration-buttons { fill: color-mix(in srgb, var(--white) 25%, transparent); }
+
+.mindset-illustration-comment,
+.mindset-illustration-plain {
+  font-family: var(--mono);
+  font-size: var(--font-size-14);
+}
+
+.mindset-illustration-comment { fill: color-mix(in srgb, var(--white) 55%, transparent); }
+.mindset-illustration-plain { fill: var(--white); }
+.mindset-illustration-keyword { fill: var(--accent); }
+.mindset-illustration-caret { fill: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mindset-illustration-caret { animation: mindset-illustration-blink 1s steps(1) infinite; }
+}
+
+@keyframes mindset-illustration-blink {
+  50% { opacity: 0; }
+}

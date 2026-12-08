@@ -4,6 +4,7 @@
    elements are not on the page.
 ============================================ */
 
+import { initAboutStack } from './about-stack.js';
 import { initAiWriting } from './ai-writing.js';
 import { initAuditTour } from './audit-tour.js';
 import { initBackLink } from './back-link.js';
@@ -55,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHighlights();
   initCursorLabel();
   initCarousel();
+  initAboutStack();
   initPhotoActions();
   initComponentSpec();
   initPhotoGallery();

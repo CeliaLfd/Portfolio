@@ -2,7 +2,7 @@
    HOME (src/pages/index.astro)
    1. Sections
    2. Intro
-   3. Two hats
+   3. About: the two hats (statement and roles under ComponentComparison)
    4. Off frame
    5. Contact
 ============================================ */
@@ -17,8 +17,6 @@
 @media (min-width: 750px) {
   .home-section { padding: var(--space-9) 0; }
 }
-
-.home-section.is-card { background: var(--card); }
 
 /* Label above a title, drawn like the edge print of a film */
 .home-label {
@@ -54,7 +52,7 @@
   margin-top: var(--space-5);
 }
 
-/* ---------- 3. Two hats ---------- */
+/* ---------- 3. About: the two hats ---------- */
 
 .home-statement .home-code {
   font-family: var(--mono);

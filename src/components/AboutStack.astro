@@ -1,0 +1,13 @@
+---
+/* ============================================
+   ABOUT STACK — the cards of the About section, stacked as you scroll:
+   each one sticks under the header, the next one covers it, and the
+   covered card shrinks a little (public/js/about-stack.js).
+   Below 750px, and with reduced motion, the cards simply follow each other.
+   Styles: src/styles/components/about-stack.css
+============================================ */
+---
+
+<ol class="about-stack" data-about-stack data-component="AboutStack">
+  <slot />
+</ol>

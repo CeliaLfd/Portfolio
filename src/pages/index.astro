@@ -1,18 +1,20 @@
 ---
 /* ============================================
-   HOME — one page, six sections (data-reading-progress-step, read by ReadingProgress)
-   01 Intro · 02 Selected work · 03 Two hats · 04 Experience
-   05 Off frame · 06 Contact
+   HOME — one page, five sections (data-reading-progress-step, read by ReadingProgress)
+   01 Intro · 02 Selected work · 03 About · 04 Off frame · 05 Contact
    Styles: src/styles/pages/home.css + one file per component
 ============================================ */
+import AboutCard from "../components/AboutCard.astro";
+import AboutStack from "../components/AboutStack.astro";
 import Button from "../components/Button.astro";
 import Carousel from "../components/Carousel.astro";
 import CaseStudyCard from "../components/CaseStudyCard.astro";
 import CaseStudyNext from "../components/CaseStudyNext.astro";
 import ComponentComparison from "../components/ComponentComparison.astro";
 import ContactCard from "../components/ContactCard.astro";
-import ExperienceTimeline from "../components/ExperienceTimeline.astro";
+import CraftIllustration from "../components/CraftIllustration.astro";
 import Highlight from "../components/Highlight.astro";
+import MindsetIllustration from "../components/MindsetIllustration.astro";
 import PhotoGallery from "../components/PhotoGallery.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import Layout from "../layouts/Layout.astro";
@@ -33,29 +35,6 @@ const photoCount = Object.keys(
 ).length;
 
 const prints = [tram, arch, tent, mosque, ridge];
-
-const jobs = [
-  {
-    company: "Link Value",
-    role: "Product Designer & Front-end Engineer",
-    start: 2016,
-    end: 2022,
-    textEn:
-      "Six years with both hats on B2B SaaS products and internal tools, including Dawex's insights dashboard and the front-end of Arte.tv's design system.",
-    textFr:
-      "Six ans avec la double casquette sur des produits SaaS B2B et des outils métier, dont le dashboard d'insights de Dawex et le front-end du design system d'Arte.tv.",
-  },
-  {
-    company: "Epigene Labs",
-    role: "Senior Product Designer & Front-end Engineer",
-    start: 2022,
-    end: 2026,
-    textEn:
-      "Four years as the first designer, hired as a front-end engineer, on a B2B oncology data platform: the UI/UX redesign I initiated, the product's first design system, and a Data Explorer rebuilt for 20,000+ datasets.",
-    textFr:
-      "Quatre ans comme seule designer, recrutée comme développeuse front-end, sur une plateforme B2B de données en oncologie : la refonte UI/UX que j'ai initiée, le premier design system du produit, et un Data Explorer repensé pour plus de 20 000 datasets.",
-  },
-];
 ---
 
 <Layout title="Célia Lafond — Senior Product Designer & Frontend Engineer">
@@ -163,84 +142,117 @@ const jobs = [
       </li>
     </Carousel>
 
-    <!-- 03 · Two hats: one component, designed (Figma) and built (live) -->
-    <section class="home-section" id="hats" data-reading-progress-step="03">
+    <!-- 03 · About: who I am (two stacked cards), the two hats shown on one
+         component, then the years of experience -->
+    <section class="home-section" id="about" data-reading-progress-step="03">
       <div class="container stack gap-5">
-        <SectionHeader number="03A" />
-        <p class="home-statement text-display">
-          <span class="en">
-            I design it. <span class="home-code">I build it.</span>
-          </span>
-          <span class="fr">
-            Je le conçois. <span class="home-code">Je le code.</span>
-          </span>
-        </p>
-        <ComponentComparison>
-          <div slot="designer">
-            <h3 class="home-role">Designer</h3>
-            <p class="text-body text-muted">
+        <SectionHeader number="03A" titleEn="About" titleFr="À propos" />
+        <div class="stack gap-8">
+          <AboutStack>
+            <AboutCard index={0}>
+              <MindsetIllustration slot="illustration" />
+              <p class="about-card-title text-title-small">
+                <span class="en">Between design and tech, I never picked a side.</span>
+                <span class="fr">Entre le design et la tech, je n'ai jamais choisi.</span>
+              </p>
+              <p class="text-body text-muted">
+                <span class="en">
+                  My path was never a straight line: I kept moving between the
+                  two, from one team and one product to the next. That's where
+                  my way of working comes from. I adapt quickly, I take the
+                  initiative when something needs to move, and I stay on both
+                  fronts so I can connect them. And I get people on board along
+                  the way.
+                </span>
+                <span class="fr">
+                  Mon parcours n'a jamais été une ligne droite&nbsp;: je suis
+                  passée de l'un à l'autre, d'une équipe et d'un produit à
+                  l'autre. C'est de là que vient ma façon de travailler. Je
+                  m'adapte vite, je prends les devants quand quelque chose doit
+                  avancer, et je reste sur les deux fronts pour pouvoir les
+                  relier. Et j'embarque les gens avec moi en chemin.
+                </span>
+              </p>
+            </AboutCard>
+            <AboutCard index={1}>
+              <CraftIllustration slot="illustration" />
+              <p class="about-card-title text-title-small">
+                <span class="en">When design and code are in the same hands, less gets lost along the way.</span>
+                <span class="fr">Quand le design et le code sont dans les mêmes mains, moins de choses se perdent en route.</span>
+              </p>
+              <p class="text-body text-muted">
+                <span class="en">
+                  So I bring developers into the thinking and the workshops
+                  from the start, not at the end of the chain: we work through
+                  the tricky parts together, and delivery flows better. I
+                  create interactions that bring the interface to life, and I
+                  care about design quality down to the pixel, because that's
+                  where an interface becomes a pleasure to use. I like aiming
+                  high, and I stay curious about what could make it better.
+                </span>
+                <span class="fr">
+                  Alors j'associe les devs à la réflexion et aux workshops dès
+                  le départ, pas en bout de chaîne&nbsp;: on avance ensemble
+                  sur les points délicats, et la livraison est plus fluide. Je
+                  crée des interactions qui nourrissent l'interface, et la
+                  qualité de design me tient à cœur, jusqu'au pixel, parce que
+                  c'est là qu'une interface devient agréable à utiliser.
+                  J'aime viser haut, et je reste curieuse de ce qui pourrait
+                  la rendre meilleure.
+                </span>
+              </p>
+            </AboutCard>
+          </AboutStack>
+
+          <!-- Two hats: one component, designed (Figma) and built (live) -->
+          <div class="stack gap-5">
+            <p class="home-statement text-title">
               <span class="en">
-                I start from the problem, not from the screen: understanding
-                user needs and business goals, choosing the right methods for
-                each project, prototyping and iterating. Every decision has a
-                reason, from the flow down to each state of a component, to
-                craft interactive experiences that are simple to understand and
-                a pleasure to use.
+                I design it. <span class="home-code">I build it.</span>
               </span>
               <span class="fr">
-                Je pars du problème, pas de l'écran&nbsp;: comprendre les
-                besoins des utilisateurs et les enjeux métier, choisir les
-                bonnes méthodes pour chaque projet, prototyper et itérer. Chaque
-                décision a sa raison, du parcours jusqu'aux états d'un
-                composant, pour des expériences interactives simples à
-                comprendre et agréables à utiliser.
+                Je le conçois. <span class="home-code">Je le code.</span>
               </span>
             </p>
+            <ComponentComparison>
+              <div slot="designer">
+                <h3 class="home-role">Designer</h3>
+                <p class="text-body-small text-muted">
+                  <span class="en">
+                    Understanding the need, choosing the right method,
+                    prototyping and iterating, down to each state of the
+                    component.
+                  </span>
+                  <span class="fr">
+                    Comprendre le besoin, choisir la bonne méthode,
+                    prototyper, itérer, jusqu'à chaque état du composant.
+                  </span>
+                </p>
+              </div>
+              <div slot="engineer">
+                <h3 class="home-role home-code">&lt;Engineer /&gt;</h3>
+                <p class="text-body-small text-muted">
+                  <span class="en">
+                    Built in React, TypeScript and ReScript, with the same
+                    components and tokens as in Figma.
+                  </span>
+                  <span class="fr">
+                    Codé en React, TypeScript et ReScript, avec les mêmes
+                    composants et les mêmes tokens que dans Figma.
+                  </span>
+                </p>
+              </div>
+            </ComponentComparison>
           </div>
-          <div slot="engineer">
-            <h3 class="home-role home-code">&lt;Engineer /&gt;</h3>
-            <p class="text-body text-muted">
-              <span class="en">
-                I build what I design, in React, TypeScript and ReScript, with
-                the same components and tokens as in Figma. Detail-oriented, I
-                don't stop at 90%: fluid transitions between states, natural
-                motion, accessibility, and nothing ships until it feels right.
-              </span>
-              <span class="fr">
-                Je code ce que je conçois, en React, TypeScript et ReScript,
-                avec les mêmes composants et les mêmes tokens que dans Figma.
-                Attentive au détail, je ne m'arrête pas à 90&nbsp;%&nbsp;:
-                transitions fluides entre les états, animations naturelles,
-                accessibilité, et rien ne part en production tant que ce n'est
-                pas juste.
-              </span>
-            </p>
-          </div>
-        </ComponentComparison>
+
+        </div>
       </div>
     </section>
 
-    <!-- 04 · Experience -->
-    <section
-      class="home-section is-card"
-      id="experience"
-      data-reading-progress-step="04"
-    >
+    <!-- 04 · Off frame: photography, the personal touch -->
+    <section class="home-section" id="off" data-reading-progress-step="04">
       <div class="container stack gap-5">
-        <SectionHeader
-          number="04A"
-          titleEn="Experience"
-          titleFr="Parcours"
-          countEn="2016 → 2026"
-        />
-        <ExperienceTimeline jobs={jobs} />
-      </div>
-    </section>
-
-    <!-- 05 · Off frame: photography, the personal touch -->
-    <section class="home-section" id="off" data-reading-progress-step="05">
-      <div class="container stack gap-5">
-        <SectionHeader number="05A" titleEn="Off frame" titleFr="Hors cadre" />
+        <SectionHeader number="04A" titleEn="Off frame" titleFr="Hors cadre" />
         <p class="home-lead text-body-large">
           <span class="en">
             When I'm not designing, I'm behind a camera. Take a shot to develop
@@ -263,11 +275,11 @@ const jobs = [
       </div>
     </section>
 
-    <!-- 06 · Contact -->
-    <section class="home-contact" id="contact" data-reading-progress-step="06">
+    <!-- 05 · Contact -->
+    <section class="home-contact" id="contact" data-reading-progress-step="05">
       <div class="container">
         <p class="home-label text-meta">
-          ▸ 06A&ensp;<span class="en">Next frame</span>
+          ▸ 05A&ensp;<span class="en">Next frame</span>
           <span class="fr">Vue suivante</span>
         </p>
         <ContactCard>
