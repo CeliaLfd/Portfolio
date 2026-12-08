@@ -54,9 +54,7 @@
   transform: rotate(0deg) translateY(-4px);
 }
 
-.workshop-notes-question {
-  margin: 0 0 var(--space-1);
-}
+
 
 /* ---------- Entrance: notes land one after the other (guard: see base.css) ---------- */
 

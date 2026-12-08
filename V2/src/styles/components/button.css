@@ -4,7 +4,7 @@
 ============================================ */
 
 .button {
-  justify-self: start;
+  align-self: start;
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
