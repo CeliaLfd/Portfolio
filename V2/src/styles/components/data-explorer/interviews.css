@@ -99,13 +99,13 @@
   height: var(--space-1);
   border-radius: 50%;
   background: var(--muted);
-  animation: cs-de-typing 1s ease-in-out infinite;
+  animation: interviews-typing 1s ease-in-out infinite;
 }
 
 .interviews-dots span:nth-child(2) { animation-delay: 0.15s; }
 .interviews-dots span:nth-child(3) { animation-delay: 0.3s; }
 
-@keyframes cs-de-typing {
+@keyframes interviews-typing {
   0%, 100% { transform: none; opacity: 1; }
   50% { transform: translateY(-4px); opacity: 0.4; }
 }

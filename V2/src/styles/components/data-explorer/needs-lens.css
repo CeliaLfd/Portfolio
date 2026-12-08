@@ -130,7 +130,7 @@
     border-radius: var(--radius);
     background: var(--accent-darker);
     color: var(--on-accent);
-    animation: cs-de-note-in 0.4s ease 0.25s both;
+    animation: needs-lens-note-in 0.4s ease 0.25s both;
   }
 
   .has-js .needs-lens [data-needs-lens-note="business"] {
@@ -144,7 +144,7 @@
   }
 }
 
-@keyframes cs-de-note-in {
+@keyframes needs-lens-note-in {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
