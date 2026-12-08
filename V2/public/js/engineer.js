@@ -1,5 +1,5 @@
 /* ============================================
-   ENGINEER VIEW (ViewSwitch.astro, EngineerView.astro, src/styles/components/engineer.css)
+   ENGINEER VIEW (ViewSwitch.astro, Engineer.astro, src/styles/components/engineer.css)
    The visitor reads the site as a designer or as an engineer.
    - Switch: buttons, E to toggle, Esc to leave; kept for the visit
      (sessionStorage, applied before the first paint by Layout.astro)
@@ -84,7 +84,7 @@ function nameComponents() {
     if (el.parentElement.closest('[data-component]')) return;
     el.dataset.engineerNamed = '';
     const tag = document.createElement('span');
-    tag.className = 'eng-name';
+    tag.className = 'engineer-name';
     tag.dataset.engineerName = '';
     tag.setAttribute('aria-hidden', 'true');
     tag.textContent = `<${name} />`;
@@ -105,7 +105,7 @@ function drawDistances(layer) {
       const gap = Math.round((b.top - a.bottom) * 100) / 100;
       if (gap < 8) continue;
       const line = document.createElement('div');
-      line.className = 'eng-redline';
+      line.className = 'engineer-redline';
       line.style.top = `${a.bottom + scrollY}px`;
       line.style.left = `${b.left + scrollX - 14}px`;
       line.style.height = `${gap}px`;
@@ -211,7 +211,7 @@ function tokenPx(el, name) {
   return v;
 }
 
-const token = (name) => `<span class="eng-tip-token">${name}</span>`;
+const token = (name) => `<span class="engineer-token">${name}</span>`;
 
 function lengthToken(value, kind, el, props) {
   const v = round(parseFloat(value));
@@ -224,7 +224,7 @@ function lengthToken(value, kind, el, props) {
 
 function colorToken(value, el, props, inherit) {
   const name = declared(el, props, inherit) || tokens.color.get(value);
-  return `<span class="eng-swatch" style="background:${value}"></span>${name ? token(name) : value}`;
+  return `<span class="engineer-swatch" style="background:${value}"></span>${name ? token(name) : value}`;
 }
 
 /* ---------- Hover inspector ---------- */
@@ -264,7 +264,7 @@ function initInspector() {
 function pick(node) {
   let n = node;
   while (n && n !== document.body) {
-    if (n.closest?.('.eng-inspect, .eng-grid, .eng-layer')) return null;
+    if (n.closest?.('[data-engineer-inspector], [data-engineer-grid], [data-engineer-layer]')) return null;
     if (n instanceof SVGElement && n.ownerSVGElement) n = n.ownerSVGElement;
     else if (n.matches('span.en, span.fr, [data-engineer-name]') && n.parentElement) n = n.parentElement;
     else return n;
@@ -277,7 +277,7 @@ function inspect(node) {
   const r = node.getBoundingClientRect();
   const cs = getComputedStyle(node);
   const rows = [];
-  const row = (k, v) => rows.push(`<div><span class="eng-tip-key">${k}</span>${v}</div>`);
+  const row = (k, v) => rows.push(`<div><span class="engineer-key">${k}</span>${v}</div>`);
 
   const hasText = [...node.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())
     || [...node.children].some((c) => c.matches('span.en, span.fr'));
@@ -307,7 +307,7 @@ function inspect(node) {
   padBox.style.borderWidth = pads.map((v) => `${v}px`).join(' ');
   drawTracks(node);
 
-  tip.innerHTML = `<div>${nameOf(node)}</div><div class="eng-tip-size">${round(r.width)} × ${round(r.height)}</div>${rows.join('')}`;
+  tip.innerHTML = `<div>${nameOf(node)}</div><div class="engineer-size">${round(r.width)} × ${round(r.height)}</div>${rows.join('')}`;
   inspector.hidden = false;
   const x = Math.min(Math.max(8, r.left), innerWidth - tip.offsetWidth - 8);
   let y = r.bottom + 10;
@@ -337,7 +337,7 @@ function drawTracks(node) {
   let x = r.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
   tracks.replaceChildren(...cols.map((w) => {
     const col = document.createElement('div');
-    col.className = 'eng-track';
+    col.className = 'engineer-track';
     place(col, { left: x, top: r.top, width: w, height: r.height });
     x += w + gap;
     return col;

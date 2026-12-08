@@ -13,6 +13,7 @@
 @import './components/camera.css';
 @import './components/odometer.css';
 @import './components/engineer.css';
+@import './components/view-switch.css';
 @import './components/section-header.css';
 @import './components/highlight.css';
 @import './components/slider.css';

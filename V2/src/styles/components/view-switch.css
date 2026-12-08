@@ -1,0 +1,43 @@
+/* ============================================
+   VIEW SWITCH (src/components/ViewSwitch.astro, public/js/engineer.js)
+   The V1 Inspect toggle, split in two: designer or engineer view.
+============================================ */
+
+.view-switch {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-family: var(--mono);
+  font-size: var(--font-size-12);
+}
+
+.view-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-0) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--duration) ease, background-color var(--duration) ease;
+}
+
+.view-switch button:hover { color: var(--ink); }
+.view-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.view-switch [data-reading-value="designer"][aria-pressed="true"] { background: var(--ink); color: var(--background); }
+/* Darker accent: white text keeps its contrast */
+.view-switch [data-reading-value="engineer"][aria-pressed="true"] { background: var(--engineer-strong); color: var(--on-accent); }
+
+.view-switch svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.view-switch-handle { fill: var(--background); }
+.view-switch [aria-pressed="true"] .view-switch-handle { fill: var(--engineer-strong); }
+
+@media (max-width: 749px) {
+  .view-switch button { padding-inline: var(--space-1); }
+}

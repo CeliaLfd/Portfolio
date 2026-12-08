@@ -6,7 +6,7 @@ Same stack as V1. Standalone Astro project: run commands from `V2/`. Not deploye
 
 - One palette, the V1's: the semantic tokens of `src/styles/tokens.css` (`--background`, `--ink`, `--accent`…). Components only use these names. Light only.
 - Two reading views on `html[data-reading]`: `designer` (default) and `engineer`. Switch in the header (`ViewSwitch`), E to toggle, Esc to leave; kept for the visit (sessionStorage), set before the first paint by the inline script in `src/layouts/Layout.astro`.
-- Engineer view (`public/js/engineer.js`, `src/styles/components/engineer.css`, `EngineerView.astro`), colors of the V1 Inspect mode. Always on: the grid, the names of the outermost `data-component` (atoms listed in `ATOMS` excluded), the distances between the children of each section's `.container`. On mouse hover only: the inspector (size, font, color, background, padding, gap, radius, with their tokens). Never show contrast ratios or WCAG levels.
+- Engineer view (`public/js/engineer.js`, `src/styles/components/engineer.css`, `Engineer.astro`), colors of the V1 Inspect mode. Always on: the grid, the names of the outermost `data-component` (atoms listed in `ATOMS` excluded), the distances between the children of each section's `.container`. On mouse hover only: the inspector (size, font, color, background, padding, gap, radius, with their tokens). Never show contrast ratios or WCAG levels.
 
 ## CSS naming
 
