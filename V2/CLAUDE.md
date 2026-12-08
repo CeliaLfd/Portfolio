@@ -28,5 +28,5 @@ Closed lists (lexicon, abbreviations, element words, variants, composition, util
 
 ## Component tokens
 
-- A standalone component has its own tokens, named category-concept-variant (`--color-surface-inverse`, `--radius-item`). Reference: `src/styles/components/photo-actions.css`.
+- A standalone component has its own tokens, named category-concept-variant (`--color-surface-hover`, `--radius-item`). Reference: `src/styles/components/photo-actions.css`.
 - `ComponentSpec` reads its values from the CSS (`public/js/component-spec.js`): never write them by hand in the markup.

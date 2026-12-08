@@ -12,18 +12,18 @@
 
 .photo-actions {
   /* WCAG contrast, checked against every surface the color sits on:
-     text-on-inverse        16.9:1 surface · 10.0:1 hover
-     text-on-inverse-muted   8.6:1 surface ·  5.1:1 hover · 7.6:1 field (AA ≥ 4.5)
-     border-inverse          3.7:1 surface ·  3.2:1 field (the comment
-                             field's edge, AA for UI parts ≥ 3)
-     surface-inverse-hover   1.7:1 surface: a hover you can see */
-  --color-surface-inverse: #18181B;
-  --color-surface-inverse-hover: #3F3F46;
-  --color-surface-inverse-field: #232326;
-  --color-border-inverse: #71717A;
-  --color-text-on-inverse: #FAFAFA;
-  --color-text-on-inverse-muted: #B4B4BC;
-  --color-action-on-inverse: #FAFAFA;
+     text           16.9:1 surface · 10.0:1 hover
+     text-muted      8.6:1 surface ·  5.1:1 hover · 7.6:1 field (AA ≥ 4.5)
+     border          3.7:1 surface ·  3.2:1 field (the comment
+                     field's edge, AA for UI parts ≥ 3)
+     surface-hover   1.7:1 surface: a hover you can see */
+  --color-surface: #18181B;
+  --color-surface-hover: #3F3F46;
+  --color-surface-field: #232326;
+  --color-border: #71717A;
+  --color-text: #FAFAFA;
+  --color-text-muted: #B4B4BC;
+  --color-action: #FAFAFA;
   --color-text-on-action: #18181B;
 
   /* Spacing: the global scale (--space-0 → --space-3: 4, 8, 12, 16) */
@@ -80,8 +80,8 @@
   left: 50%;
   overflow: hidden;
   border-radius: var(--radius-surface-closed);
-  background: var(--color-surface-inverse);
-  color: var(--color-text-on-inverse);
+  background: var(--color-surface);
+  color: var(--color-text);
   box-shadow: var(--shadow-surface);
   translate: -50% 0;
   transition:
@@ -96,7 +96,7 @@
 :where(.photo-actions) :where(button, input, textarea) { font: inherit; color: inherit; }
 
 .photo-actions :focus-visible {
-  outline: 2px solid var(--color-text-on-inverse);
+  outline: 2px solid var(--color-text);
   outline-offset: 2px;
 }
 
@@ -162,7 +162,7 @@
   transition: scale var(--duration-fast) ease-out;
 }
 
-.photo-actions-action:hover { background: var(--color-surface-inverse-hover); }
+.photo-actions-action:hover { background: var(--color-surface-hover); }
 .photo-actions-action:active { scale: 0.96; }
 
 /* ---------- 4. Panels ---------- */
@@ -203,7 +203,7 @@
   margin-right: var(--space-1);
   padding: var(--inset-segment);
   border-radius: var(--radius-item);
-  background: var(--color-surface-inverse-field);
+  background: var(--color-surface-field);
 }
 
 .photo-actions-tab,
@@ -222,14 +222,14 @@
   height: calc(var(--size-tab) - 2 * var(--inset-segment));
   border-radius: calc(var(--radius-item) - var(--inset-segment));
   background: none;
-  color: var(--color-text-on-inverse-muted);
+  color: var(--color-text-muted);
 }
 
-.photo-actions-tab:hover { background: var(--color-surface-inverse-hover); color: var(--color-text-on-inverse); }
+.photo-actions-tab:hover { background: var(--color-surface-hover); color: var(--color-text); }
 
 /* The current action: light on dark, 15:1 against the track */
 .photo-actions-tab[aria-pressed="true"] {
-  background: var(--color-action-on-inverse);
+  background: var(--color-action);
   color: var(--color-text-on-action);
 }
 
@@ -244,8 +244,8 @@
   left: 0;
   padding: var(--space-0) var(--space-1);
   border-radius: calc(var(--radius-item) - var(--inset-segment));
-  background: var(--color-surface-inverse);
-  color: var(--color-text-on-inverse);
+  background: var(--color-surface);
+  color: var(--color-text);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
   font-size: var(--font-size-extra-small);
   line-height: var(--line-height-12);
@@ -266,10 +266,10 @@
   width: var(--size-tab);
   height: var(--size-tab);
   border-radius: var(--radius-item);
-  background: var(--color-surface-inverse-hover);
+  background: var(--color-surface-hover);
 }
 
-.photo-actions-close:hover { background: var(--color-border-inverse); }
+.photo-actions-close:hover { background: var(--color-border); }
 .photo-actions-close svg { width: var(--size-close-icon); height: var(--size-close-icon); }
 
 /* Share */
@@ -279,7 +279,7 @@
   gap: var(--space-1);
   padding: var(--space-0) var(--space-0) var(--space-0) var(--inset-text);
   border-radius: var(--radius-control);
-  background: var(--color-surface-inverse-field);
+  background: var(--color-surface-field);
 }
 
 .photo-actions-url {
@@ -288,7 +288,7 @@
   font-family: var(--mono);
   font-size: var(--font-size-extra-small);
   line-height: var(--line-height-12);
-  color: var(--color-text-on-inverse-muted);
+  color: var(--color-text-muted);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -301,7 +301,7 @@
   padding: 6px var(--space-2);
   border: 0;
   border-radius: var(--radius-item);
-  background: var(--color-action-on-inverse);
+  background: var(--color-action);
   color: var(--color-text-on-action);
   font-size: var(--font-size-small);
   font-weight: 600;
@@ -354,7 +354,7 @@
   cursor: pointer;
 }
 
-.photo-actions-item:hover { background: var(--color-surface-inverse-hover); }
+.photo-actions-item:hover { background: var(--color-surface-hover); }
 
 .photo-actions-count {
   margin-left: auto;
@@ -362,7 +362,7 @@
   font-size: 11px;
   line-height: var(--line-height-10);
   font-variant-numeric: tabular-nums;
-  color: var(--color-text-on-inverse-muted);
+  color: var(--color-text-muted);
 }
 
 .photo-actions-check {
@@ -371,7 +371,7 @@
   flex: none;
   width: 16px;
   height: 16px;
-  border: 1.5px solid var(--color-text-on-inverse-muted);
+  border: 1.5px solid var(--color-text-muted);
   border-radius: 5px;
   transition: background-color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
 }
@@ -388,30 +388,30 @@
   transition: scale 180ms var(--ease-out);
 }
 
-[aria-pressed="true"] > .photo-actions-check { border-color: var(--color-action-on-inverse); background: var(--color-action-on-inverse); }
+[aria-pressed="true"] > .photo-actions-check { border-color: var(--color-action); background: var(--color-action); }
 [aria-pressed="true"] > .photo-actions-check::after { scale: 1; }
 
 .photo-actions-textarea {
   width: 100%;
   padding: var(--space-1) calc(var(--inset-text) - 1px); /* - the border: text on the text line */
-  border: 1px solid var(--color-border-inverse);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: var(--color-surface-inverse-field);
+  background: var(--color-surface-field);
   font-size: var(--font-size-medium);
   line-height: var(--line-height-14);
   resize: none;
   transition: border-color var(--duration-fast) ease-out;
 }
 
-.photo-actions-textarea::placeholder { color: var(--color-text-on-inverse-muted); }
-.photo-actions-textarea:focus-visible { outline: none; border-color: var(--color-text-on-inverse); }
+.photo-actions-textarea::placeholder { color: var(--color-text-muted); }
+.photo-actions-textarea:focus-visible { outline: none; border-color: var(--color-text); }
 
 /* Last line of the panel: text, so it sits on the text line at the bottom too */
 .photo-actions-note {
   margin: 0 var(--inset-text) var(--inset-text);
   font-size: var(--font-size-extra-small);
   line-height: var(--line-height-12);
-  color: var(--color-text-on-inverse-muted);
+  color: var(--color-text-muted);
 }
 
 /* Comment */
@@ -422,7 +422,7 @@
   font-family: var(--mono);
   font-size: 11px;
   line-height: var(--line-height-10);
-  color: var(--color-text-on-inverse-muted);
+  color: var(--color-text-muted);
 }
 .photo-actions-send:disabled { opacity: 0.35; cursor: not-allowed; }
 
