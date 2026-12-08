@@ -90,7 +90,7 @@
   "cssComponents": [
     "back-link", "case-study-header", "chapter", "subsection", "pull-quote",
     "screenshot", "screenshots", "cards", "video-control", "odometer", "link",
-    "scale-band", "timeline", "needs-lens"
+    "scale-band", "timeline", "needs-lens", "interviews", "workshop-notes"
   ],
 
   "keptNames": [],

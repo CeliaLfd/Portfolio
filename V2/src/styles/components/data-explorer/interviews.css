@@ -1,8 +1,9 @@
 /* ============================================
-   DATA EXPLORER — USER INTERVIEWS
+   INTERVIEWS (Data Explorer, public/js/interviews.js)
+   User quotes as message bubbles: typing dots, the words, then the takeaway.
 ============================================ */
 
-.cs-de-interviews {
+.interviews {
   --interviews-gap: var(--space-3);
   --interviews-columns: 1;
   display: flex;
@@ -11,26 +12,26 @@
   gap: var(--interviews-gap);
 }
 
-.cs-de-interviews > .cs-de-quote {
+.interviews > .interviews-quote {
   flex: 0 0 calc((100% - (var(--interviews-columns) - 1) * var(--interviews-gap)) / var(--interviews-columns));
 }
 
 @media (min-width: 720px) {
-  .cs-de-interviews {
+  .interviews {
     --interviews-columns: 2;
     --interviews-gap: var(--space-4);
   }
 }
 
 @media (min-width: 1080px) {
-  .cs-de-interviews {
+  .interviews {
     --interviews-columns: 3;
   }
 }
 
 /* ---------- Card (message bubble) ---------- */
 
-.cs-de-quote {
+.interviews-quote {
   --bubble: var(--card);
   position: relative;
   padding: var(--space-4);
@@ -41,7 +42,7 @@
 }
 
 /* Message tail, bottom left */
-.cs-de-quote::after {
+.interviews-quote::after {
   content: "";
   position: absolute;
   left: calc(var(--space-1) * -1);
@@ -54,16 +55,16 @@
   pointer-events: none;
 }
 
-.cs-de-quote-text {
+.interviews-text {
   position: relative;
   margin: 0;
 }
 
-.cs-de-quote-text p {
+.interviews-text p {
   margin: 0;
 }
 
-.cs-de-quote-label {
+.interviews-label {
   display: flex;
   align-items: center;
   gap: var(--space-1);
@@ -73,19 +74,19 @@
   color: var(--muted);
 }
 
-.cs-de-quote-label::before {
+.interviews-label::before {
   content: "→";
   color: var(--accent);
 }
 
-.cs-de-interviews-note {
+.interviews-note {
   margin-top: var(--space-3);
   color: var(--muted);
 }
 
 /* ---------- Typing dots ---------- */
 
-.cs-de-quote-dots {
+.interviews-dots {
   display: none;
   position: absolute;
   top: var(--space-1);
@@ -93,7 +94,7 @@
   gap: var(--space-0);
 }
 
-.cs-de-quote-dots span {
+.interviews-dots span {
   width: var(--space-1);
   height: var(--space-1);
   border-radius: 50%;
@@ -101,8 +102,8 @@
   animation: cs-de-typing 1s ease-in-out infinite;
 }
 
-.cs-de-quote-dots span:nth-child(2) { animation-delay: 0.15s; }
-.cs-de-quote-dots span:nth-child(3) { animation-delay: 0.3s; }
+.interviews-dots span:nth-child(2) { animation-delay: 0.15s; }
+.interviews-dots span:nth-child(3) { animation-delay: 0.3s; }
 
 @keyframes cs-de-typing {
   0%, 100% { transform: none; opacity: 1; }
@@ -111,55 +112,55 @@
 
 /* ---------- Takeaway unfold ---------- */
 
-.cs-de-quote-take {
+.interviews-takeaway {
   display: grid;
   grid-template-rows: 1fr;
   transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cs-de-quote-take > div {
+.interviews-takeaway > div {
   overflow: hidden;
 }
 
 /* ---------- Animation states (guard: see base.css) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .has-js .cs-de-interviews .cs-de-quote {
+  .has-js .interviews .interviews-quote {
     opacity: 0;
     transform: translateY(16px);
     transition: opacity 0.35s ease-out,
       transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .has-js .cs-de-interviews .cs-de-quote.is-in {
+  .has-js .interviews .interviews-quote.is-in {
     opacity: 1;
     transform: none;
   }
 
-  .has-js .cs-de-interviews .cs-de-quote-text p {
+  .has-js .interviews .interviews-text p {
     opacity: 0;
     transform: translateY(4px);
     transition: opacity 0.3s ease-out, transform 0.3s ease-out;
   }
 
-  .has-js .cs-de-interviews .cs-de-quote-dots {
+  .has-js .interviews .interviews-dots {
     display: flex;
   }
 
-  .has-js .cs-de-interviews .cs-de-quote.is-said .cs-de-quote-text p {
+  .has-js .interviews .interviews-quote.is-said .interviews-text p {
     opacity: 1;
     transform: none;
   }
 
-  .has-js .cs-de-interviews .cs-de-quote.is-said .cs-de-quote-dots {
+  .has-js .interviews .interviews-quote.is-said .interviews-dots {
     display: none;
   }
 
-  .has-js .cs-de-interviews .cs-de-quote-take {
+  .has-js .interviews .interviews-takeaway {
     grid-template-rows: 0fr;
   }
 
-  .has-js .cs-de-interviews .cs-de-quote.is-open .cs-de-quote-take {
+  .has-js .interviews .interviews-quote.is-open .interviews-takeaway {
     grid-template-rows: 1fr;
   }
 }

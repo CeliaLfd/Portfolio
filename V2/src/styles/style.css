@@ -55,8 +55,8 @@
 @import './components/data-explorer/scale-band.css';
 @import './components/data-explorer/timeline.css';
 @import './components/data-explorer/needs-lens.css';
-@import './components/data-explorer/cs-dataexplorer-interviews.css';
-@import './components/data-explorer/cs-dataexplorer-workshop.css';
+@import './components/data-explorer/interviews.css';
+@import './components/data-explorer/workshop-notes.css';
 @import './components/data-explorer/cs-dataexplorer-decisions.css';
 @import './components/design-system/cs-designsystem-audit.css';
 @import './components/ai-assistant/cs-aiassistant.css';
