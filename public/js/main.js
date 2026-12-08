@@ -21,7 +21,6 @@ import { initImageViewers } from './image-viewer.js';
 import { initInterviews } from './interviews.js';
 import { initLang, setLang } from './lang.js';
 import { initNeedsLens } from './needs-lens.js';
-import { initHighlights } from './highlight.js';
 import { initPhotoActions } from './photo-actions.js';
 import { initPlayOnView } from './play-on-view.js';
 import { initContactCards } from './contact-card.js';
@@ -53,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Home
   initReadingProgress();
-  initHighlights();
   initCursorLabel();
   initCarousel();
   initAboutStack();
