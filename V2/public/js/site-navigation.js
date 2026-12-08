@@ -1,7 +1,9 @@
 /* ============================================
    SITE NAVIGATION (src/components/SiteNavigation.astro, src/styles/components/site-navigation.css)
-   A drop leaves the current page's bar for the hovered or focused link,
-   like a drop of water pulling away from the surface, and merges back
+   A drop leaves the current link's bar for the hovered or focused link,
+   like a drop of water pulling away from the surface, and merges back.
+   On a page holding the sections the links lead to (home), the current
+   link follows the section in view (aria-current="location").
 ============================================ */
 
 /* Drawn in an SVG over the nav (the bar itself stays in CSS, a[aria-current="page"]::after):
@@ -21,8 +23,9 @@ const easeInOut = (k) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
 
 export function initSiteNavigation() {
   const nav = document.querySelector('[data-site-navigation]');
-  const active = nav?.querySelector('a[aria-current="page"]');
-  if (!nav || !active) return;
+  if (!nav) return;
+  // No current link while no section of the nav is in view: no bar then
+  let active = nav.querySelector('a[aria-current]');
 
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
@@ -45,9 +48,13 @@ export function initSiteNavigation() {
   const SNAP = SWELL + R * 2.5; // the neck breaks past this distance
   const GAP = SNAP + 1.5; // where the drop is free
 
-  /* Geometry of the bar, read from the active link */
-  let g;
+  /* Geometry of the bar, read from the active link (null without one) */
+  let g = null;
   const measure = () => {
+    if (!active) {
+      g = null;
+      return;
+    }
     const after = getComputedStyle(active, '::after');
     const left = active.offsetLeft + parseFloat(after.left);
     const right = active.offsetLeft + active.offsetWidth - parseFloat(after.right);
@@ -55,6 +62,11 @@ export function initSiteNavigation() {
     g = { y, left: left + BAR, right: right - BAR, center: (left + right) / 2 };
   };
   const centerOf = (link) => link.offsetLeft + link.offsetWidth / 2;
+  // Height of the bar under any link, for the drop when no link is current
+  const dropY = () => {
+    const link = nav.querySelector('a');
+    return link.offsetTop + link.offsetHeight - parseFloat(css.getPropertyValue('--bar-y')) - BAR;
+  };
   const sideOf = (x) => (x >= g.center ? 1 : -1);
   const endOf = (side) => (side > 0 ? g.right : g.left);
 
@@ -62,6 +74,17 @@ export function initSiteNavigation() {
   const s = { x: 0, r: 0, r1: BAR, attached: true, stretch: 0 };
 
   const render = () => {
+    if (!g) {
+      // No bar: a lone drop, already in accent
+      drop.setAttribute('cx', s.x);
+      drop.setAttribute('cy', dropY());
+      drop.setAttribute('rx', s.r);
+      drop.setAttribute('ry', s.r);
+      neck.setAttribute('d', '');
+      swell.setAttribute('r', 0);
+      svg.style.setProperty('--progress', 1);
+      return;
+    }
     const side = sideOf(s.x);
     const end = endOf(side);
     // Distance beyond the end of the bar (0 while over it)
@@ -182,6 +205,12 @@ export function initSiteNavigation() {
     if (link === active) return back();
     measure();
     const x = centerOf(link);
+    if (!g) {
+      // No bar to leave: the drop appears under the link, then travels
+      if (s.r > 0 && !reduceMotion()) run([travel(x)]);
+      else settle(x, R, false);
+      return;
+    }
     if (reduceMotion()) return settle(x, R, false);
     if (s.attached) run([detach(sideOf(x)), travel(x)]);
     else run([travel(x)]);
@@ -189,6 +218,7 @@ export function initSiteNavigation() {
 
   const back = () => {
     measure();
+    if (!g) return settle(s.x, 0, true);
     if (reduceMotion()) return settle(g.center, 0, true);
     if (s.attached) {
       if (s.r > 0) run([merge(sideOf(s.x))]);
@@ -199,8 +229,12 @@ export function initSiteNavigation() {
     run([travel(endOf(side) + side * (BAR + R * 2.5 - 0.5), easeInOut), merge(side)]);
   };
 
-  measure();
-  settle(g.center, 0, true);
+  // At rest: the drop is absorbed into the bar of the current link
+  const rest = () => {
+    measure();
+    settle(g ? g.center : 0, 0, true);
+  };
+  rest();
 
   nav.querySelectorAll('a').forEach((link) =>
     link.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && go(link)),
@@ -217,12 +251,46 @@ export function initSiteNavigation() {
   // Widths change with the language, the window and the font: re-measure at rest
   const resync = () => {
     if (!s.attached || seg) return;
-    measure();
-    settle(g.center, 0, true);
+    rest();
   };
   window.addEventListener('resize', resync);
+
+  // The current link changes with the section in view; at rest the bar moves
+  // at once, during a hover the drop merges into the new bar when it comes back
+  followSections(nav, (link) => {
+    if (link === active) return;
+    nav.querySelectorAll('a[aria-current]').forEach((a) => a.removeAttribute('aria-current'));
+    if (link) link.setAttribute('aria-current', 'location');
+    active = link;
+    resync();
+  });
   document.fonts?.ready.then(resync);
   new MutationObserver(resync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+}
+
+/* ---------- Current section ----------
+   Links that lead to a section of this page (/#work on the home page):
+   the current one is the section crossing a line at 40% of the viewport. */
+function followSections(nav, setActive) {
+  const targets = new Map();
+  nav.querySelectorAll('a[href*="#"]').forEach((link) => {
+    const url = new URL(link.href);
+    const section = url.pathname === location.pathname && document.getElementById(url.hash.slice(1));
+    if (section) targets.set(section, link);
+  });
+  if (!targets.size || !('IntersectionObserver' in window)) return;
+
+  const inView = new Set();
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+      // The last one in document order if two touch the line
+      const section = [...targets.keys()].filter((t) => inView.has(t)).pop();
+      setActive(section ? targets.get(section) : null);
+    },
+    { rootMargin: '-40% 0px -59% 0px' },
+  );
+  targets.forEach((_, section) => io.observe(section));
 }
 
 /* Metaball bridge between two circles (c1, r1) and (c2, r2): the two curved

@@ -1,6 +1,7 @@
 /* ============================================
    SITE NAVIGATION (src/components/SiteNavigation.astro, public/js/site-navigation.js)
-   A bar under the current page; a drop travels from it to the hovered link.
+   A bar under the current page or the section in view; a drop travels
+   from it to the hovered link.
 ============================================ */
 
 .site-navigation {
@@ -24,12 +25,12 @@
   transition: color var(--duration) ease;
 }
 
-.site-navigation a[aria-current="page"] { color: var(--ink); }
+.site-navigation a[aria-current] { color: var(--ink); }
 
 .site-navigation a:hover { color: var(--accent); }
 
-/* Current page: a thin bar under the text */
-.site-navigation a[aria-current="page"]::after {
+/* Current page or section in view: a thin bar under the text */
+.site-navigation a[aria-current]::after {
   content: "";
   position: absolute;
   left: 0;
@@ -54,7 +55,7 @@
 }
 
 /* The bar turns accent when its link is hovered: the water follows */
-.site-navigation:has(a[aria-current="page"]:hover) .site-navigation-drop { --water: var(--accent); }
+.site-navigation:has(a[aria-current]:hover) .site-navigation-drop { --water: var(--accent); }
 
 .site-navigation-water { fill: var(--water); }
 
