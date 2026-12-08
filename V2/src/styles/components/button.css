@@ -16,7 +16,8 @@
   font: inherit;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--duration) ease, color var(--duration) ease, box-shadow var(--duration) ease;
+  transition: background-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out), scale var(--duration-fast) var(--ease-out);
 }
 
 .button svg {
@@ -33,6 +34,11 @@
   background: var(--accent);
   color: var(--on-accent);
   box-shadow: none;
+}
+
+/* Pressed: a slight press-down, feedback as soon as the click starts */
+.button:active {
+  scale: 0.97;
 }
 
 /* Secondary: outlined, for actions next to an ink pill */

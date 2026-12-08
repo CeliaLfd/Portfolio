@@ -154,7 +154,7 @@ export function initSiteNavigation() {
 
   // The drop forms at the end of the bar, stretches, snaps
   const detach = (side) => ({
-    dur: 340,
+    dur: 160,
     onStart: () => {
       if (s.r === 0) s.x = endOf(side) - side * BAR;
     },
@@ -169,18 +169,18 @@ export function initSiteNavigation() {
 
   // Free drop moving to x; the surface settles behind it
   const travel = (x, ease = easeOut) => ({
-    dur: clamp(160 + Math.abs(x - s.x) * 1.4, 200, 420),
+    dur: clamp(100 + Math.abs(x - s.x) * 0.8, 120, 220),
     apply: (k, f, ms) => {
       s.x = lerp(f.x, x, ease(k));
       s.r = lerp(f.r, R, k);
-      s.r1 = lerp(f.r1, BAR, easeOut(Math.min(1, ms / 220)));
+      s.r1 = lerp(f.r1, BAR, easeOut(Math.min(1, ms / 120)));
     },
   });
 
   // Within reach of the surface, the neck forms, the drop is pulled in,
   // keeps its size until it touches the bar, then is absorbed
   const merge = (side) => ({
-    dur: 320,
+    dur: 220,
     onStart: () => (s.attached = true),
     apply: (k, f) => {
       s.x = lerp(f.x, endOf(side) - side * BAR, easeInOut(k));

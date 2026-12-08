@@ -15,6 +15,7 @@
   --accent-darker: hsl(13 100% 42%);
   --on-accent:     hsl(0 0% 100%);
   --accent-inverse: var(--accent);
+  --duration-fast: 150ms;   /* press feedback */
   --duration:      200ms;
   --duration-slow: 320ms;
   /* Strong ease-out: starts fast, settles softly (elements entering or changing state) */
