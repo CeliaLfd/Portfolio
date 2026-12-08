@@ -187,8 +187,8 @@ for (const file of walk(join(root, 'src'), '.astro')) {
   const source = readFileSync(file, 'utf8');
   for (const cls of new Set(markupClasses(source))) {
     checkName(cls, where, 'class');
-    // An element styled by its text role only keeps its component class, unstyled
-    const ownElement = [...componentNames].some((c) => cls.startsWith(c + '-'));
+    // A component root or an element styled by its text role only keeps its class, unstyled
+    const ownElement = componentNames.has(cls) || [...componentNames].some((c) => cls.startsWith(c + '-'));
     if (!definedClasses.has(cls) && !isState(cls) && !ownElement) {
       report('undefined class', where, `.${cls} is styled nowhere: a JS hook must be a data-* attribute`);
     }

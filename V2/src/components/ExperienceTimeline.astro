@@ -1,8 +1,8 @@
 ---
 /* ============================================
-   EXPERIENCE RULER — years as a Figma-like ruler, one segment per job,
+   EXPERIENCE TIMELINE — years as a Figma-like ruler, one segment per job,
    and the jobs below, each as wide as its time span.
-   Styles: src/styles/components/experience.css
+   Styles: src/styles/components/experience-timeline.css
 ============================================ */
 interface Job {
   company: string;
@@ -29,31 +29,31 @@ const at = (year: number) => ((year - first) / years.length) * 100;
 const columns = ordered.map((j) => `${j.end - j.start}fr`).join(" ");
 ---
 
-<div class="experience" data-component="ExperienceRuler">
-  <div class="experience-ruler" aria-hidden="true">
+<div class="experience-timeline" data-component="ExperienceTimeline">
+  <div class="experience-timeline-ruler" aria-hidden="true">
     {
       ordered.map((job, i) => (
         <span
-          class:list={["experience-segment text-meta-small", { "is-latest": i === ordered.length - 1 }]}
+          class:list={["experience-timeline-segment text-meta-small", { "is-latest": i === ordered.length - 1 }]}
           style={`--from: ${at(job.start)}%; --to: ${at(job.end)}%`}
         >
           {job.company} · {job.start} – {job.end}
         </span>
       ))
     }
-    <ol class="experience-ticks text-meta-small" style={`--years: ${years.length}`}>
+    <ol class="experience-timeline-ticks text-meta-small" style={`--years: ${years.length}`}>
       {years.map((y) => <li>{y}</li>)}
     </ol>
   </div>
 
-  <ul class="experience-jobs" style={`--columns: ${columns}`}>
+  <ul class="experience-timeline-jobs" style={`--columns: ${columns}`}>
     {
       ordered.map((job) => (
-        <li class="experience-job">
-          <h3 class="experience-company text-title">{job.company}</h3>
-          <p class="experience-role text-meta">{job.role}</p>
-          <p class="experience-years text-meta">{job.start} – {job.end}</p>
-          <p class="experience-text text-body-small">
+        <li class="experience-timeline-job">
+          <h3 class="experience-timeline-company text-title">{job.company}</h3>
+          <p class="experience-timeline-role text-meta">{job.role}</p>
+          <p class="experience-timeline-years text-meta">{job.start} – {job.end}</p>
+          <p class="experience-timeline-text text-body-small">
             <span class="en">{job.textEn}</span>
             <span class="fr">{job.textFr}</span>
           </p>

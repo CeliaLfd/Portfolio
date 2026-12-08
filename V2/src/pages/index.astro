@@ -6,7 +6,7 @@
    Styles: src/styles/pages/home.css + one file per component
 ============================================ */
 import Button from "../components/Button.astro";
-import ExperienceRuler from "../components/ExperienceRuler.astro";
+import ExperienceTimeline from "../components/ExperienceTimeline.astro";
 import Carousel from "../components/Carousel.astro";
 import CaseStudyNext from "../components/CaseStudyNext.astro";
 import Highlight from "../components/Highlight.astro";
@@ -171,7 +171,7 @@ const jobs = [
     <section class="home-section is-card" id="experience" data-frame="04">
       <div class="container">
         <SectionHeader number="04A" titleEn="Experience" titleFr="Parcours" countEn="2016 → 2026" />
-        <ExperienceRuler jobs={jobs} />
+        <ExperienceTimeline jobs={jobs} />
       </div>
     </section>
 

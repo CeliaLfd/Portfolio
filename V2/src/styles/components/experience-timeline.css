@@ -1,15 +1,15 @@
 /* ============================================
-   EXPERIENCE RULER (src/components/ExperienceRuler.astro)
+   EXPERIENCE TIMELINE (src/components/ExperienceTimeline.astro)
    Segments sit between --from and --to (% of the ruler); the jobs below
    share the width in proportion to their years (--columns).
 ============================================ */
 
-.experience-ruler {
+.experience-timeline-ruler {
   position: relative;
   padding-top: var(--space-5);
 }
 
-.experience-segment {
+.experience-timeline-segment {
   position: absolute;
   top: 0;
   left: var(--from);
@@ -24,12 +24,12 @@
   white-space: nowrap;
 }
 
-.experience-segment.is-latest {
+.experience-timeline-segment.is-latest {
   background: var(--ink);
   color: var(--background);
 }
 
-.experience-ticks {
+.experience-timeline-ticks {
   display: grid;
   grid-template-columns: repeat(var(--years), 1fr);
   margin: 0;
@@ -38,13 +38,13 @@
   border-top: 1px solid var(--ink);
 }
 
-.experience-ticks li {
+.experience-timeline-ticks li {
   position: relative;
   padding-top: var(--space-3);
   color: var(--muted);
 }
 
-.experience-ticks li::before {
+.experience-timeline-ticks li::before {
   content: "";
   position: absolute;
   top: 0;
@@ -56,10 +56,10 @@
 
 @media (max-width: 749px) {
   /* Every other year on small screens */
-  .experience-ticks li:nth-child(even) { color: transparent; }
+  .experience-timeline-ticks li:nth-child(even) { color: transparent; }
 }
 
-.experience-jobs {
+.experience-timeline-jobs {
   display: grid;
   gap: var(--space-5);
   margin: var(--space-6) 0 0;
@@ -68,24 +68,24 @@
 }
 
 @media (min-width: 750px) {
-  .experience-jobs { grid-template-columns: var(--columns) 1fr; }
+  .experience-timeline-jobs { grid-template-columns: var(--columns) 1fr; }
 }
 
 
-.experience-company {
+.experience-timeline-company {
   margin-bottom: var(--space-1);
 }
 
-.experience-role {
+.experience-timeline-role {
   margin-bottom: var(--space-0);
   color: var(--accent-darker);
 }
 
-.experience-years {
+.experience-timeline-years {
   margin-bottom: var(--space-1);
   color: var(--muted);
 }
 
-.experience-text {
+.experience-timeline-text {
   color: var(--muted);
 }
