@@ -81,7 +81,7 @@
     "text-display-large", "text-display",
     "text-title-large", "text-title", "text-lead", "text-title-small",
     "text-quote", "text-quote-small",
-    "text-body-large", "text-body", "text-subtitle", "text-body-small",
+    "text-body-large", "text-subtitle-large", "text-body", "text-subtitle", "text-body-small",
     "text-label", "text-caption", "text-caption-small", "text-overline",
     "text-meta", "text-meta-small",
     "text-accent", "text-emphasis", "text-muted"

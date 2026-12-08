@@ -83,6 +83,15 @@
   letter-spacing: normal;
 }
 
+/* Sans title, inside a card or a note (workshop questions, blockers) */
+.text-subtitle-large {
+  font-family: var(--sans);
+  font-size: var(--font-size-20);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+
 /* Same as the body: for text set inside another role */
 .text-body {
   font-family: var(--sans);
