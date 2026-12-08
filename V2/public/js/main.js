@@ -17,7 +17,7 @@ import { initDoubleExposure } from './double-exposure.js';
 import { initPhotoActions } from './photo-actions.js';
 import { initComponentSpec } from './component-spec.js';
 import { initPhotoGallery } from './photo-gallery.js';
-import { initPostcards } from './postcard.js';
+import { initContactCards } from './contact-card.js';
 import { initBeforeAfter } from './before-after.js';
 import { initSliderWheel } from './slider-wheel.js';
 import { initScaleBand } from './scale-band.js';
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPhotoActions();
   initComponentSpec();
   initPhotoGallery();
-  initPostcards();
+  initContactCards();
 
   // Case studies
   initBeforeAfter();
