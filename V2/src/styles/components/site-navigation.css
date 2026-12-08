@@ -11,11 +11,12 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  /* Room between links: no click lands on the wrong one */
+  gap: var(--space-4);
 }
 
 @media (min-width: 750px) {
-  .site-navigation { gap: var(--space-4); }
+  .site-navigation { gap: var(--space-5); }
 }
 
 .site-navigation a {
@@ -26,6 +27,18 @@
 }
 
 .site-navigation a[aria-current] { color: var(--ink); }
+
+/* Hit area of at least 44 × 44 px (Apple Human Interface Guidelines),
+   centered on the link, without changing its layout or the bar */
+.site-navigation a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  translate: -50% -50%;
+}
 
 .site-navigation a:hover { color: var(--accent); }
 
