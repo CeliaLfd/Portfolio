@@ -17,6 +17,8 @@
   --accent-inverse: var(--accent);
   --duration:      200ms;
   --duration-slow: 320ms;
+  /* Strong ease-out: starts fast, settles softly (elements entering or changing state) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: light;
 
   /* Aliases kept for existing components */

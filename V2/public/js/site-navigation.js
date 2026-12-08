@@ -257,13 +257,22 @@ export function initSiteNavigation() {
 
   // The current link changes with the section in view; at rest the bar moves
   // at once, during a hover the drop merges into the new bar when it comes back
-  followSections(nav, (link) => {
+  const following = followSections(nav, (link) => {
     if (link === active) return;
     nav.querySelectorAll('a[aria-current]').forEach((a) => a.removeAttribute('aria-current'));
     if (link) link.setAttribute('aria-current', 'location');
     active = link;
     resync();
   });
+
+  // Scrolling up: the bars move the other way (site-navigation.css)
+  if (following) {
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      if (window.scrollY !== lastY) nav.classList.toggle('is-backward', window.scrollY < lastY);
+      lastY = window.scrollY;
+    }, { passive: true });
+  }
   document.fonts?.ready.then(resync);
   new MutationObserver(resync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 }
@@ -278,7 +287,7 @@ function followSections(nav, setActive) {
     const section = url.pathname === location.pathname && document.getElementById(url.hash.slice(1));
     if (section) targets.set(section, link);
   });
-  if (!targets.size || !('IntersectionObserver' in window)) return;
+  if (!targets.size || !('IntersectionObserver' in window)) return false;
 
   const inView = new Set();
   const io = new IntersectionObserver(
@@ -291,6 +300,7 @@ function followSections(nav, setActive) {
     { rootMargin: '-40% 0px -59% 0px' },
   );
   targets.forEach((_, section) => io.observe(section));
+  return true;
 }
 
 /* Metaball bridge between two circles (c1, r1) and (c2, r2): the two curved

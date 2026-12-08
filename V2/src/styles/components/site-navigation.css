@@ -23,7 +23,7 @@
   position: relative;
   padding: var(--space-1) 0;
   color: var(--muted);
-  transition: color var(--duration) ease;
+  transition: color var(--duration) var(--ease-out);
 }
 
 .site-navigation a[aria-current] { color: var(--ink); }
@@ -43,8 +43,9 @@
 .site-navigation a:hover { color: var(--accent); }
 
 /* Current page or section in view: a thin bar under the text.
-   Every link has it, folded: it draws from the left when the link becomes
-   current, and leaves to the right when it stops being current. */
+   Every link has it, folded. It follows the reading move: going forward
+   (scrolling down), the new bar draws from the left and the old one leaves
+   to the right; going back (.is-backward, site-navigation.js), the reverse. */
 .site-navigation a::after {
   content: "";
   position: absolute;
@@ -63,8 +64,11 @@
   transform-origin: left;
 }
 
+.site-navigation.is-backward a::after { transform-origin: left; }
+.site-navigation.is-backward a[aria-current]::after { transform-origin: right; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .site-navigation a::after { transition: scale var(--duration-slow) ease-out; }
+  .site-navigation a::after { transition: scale var(--duration) var(--ease-out); }
 }
 
 /* The drop (site-navigation.js): pulls away from the bar like water, travels to the
