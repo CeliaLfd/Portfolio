@@ -1,17 +1,16 @@
 /* ============================================
    PHOTO ACTIONS (src/components/PhotoActions.astro, public/js/photo-actions.js)
    1. Tokens: the component's own, neutral, independent of the site palette.
-      Also set on the spec (ComponentSpec), so its chips show the same values.
+      The spec (ComponentSpec) reads them from its frozen copies.
    2. Surface: one shape, sized by the script from the view it shows
    3. Bar
-   4. Panels: head, Share, Save, Comment
+   4. Panels: header, Share, Save, Comment
    5. Frozen copies (mode="bar" / mode="save") for the spec
 ============================================ */
 
 /* ---------- 1. Tokens ---------- */
 
-.photo-actions,
-.component-spec {
+.photo-actions {
   /* WCAG contrast, checked against every surface the color sits on:
      text-on-inverse        16.9:1 surface · 10.0:1 hover
      text-on-inverse-muted   8.6:1 surface ·  5.1:1 hover · 7.6:1 field (AA ≥ 4.5)
@@ -110,7 +109,7 @@
 
 /* Optical centering: the speech bubble carries its weight in its top part
    (the tail is thin), so it looks too high when centered on its box */
-.photo-actions svg.is-comment { translate: 0 1px; }
+.photo-actions [data-photo-actions-open="comment"] svg { translate: 0 1px; }
 
 .photo-actions-view {
   position: absolute;
@@ -175,7 +174,7 @@
 
 .photo-actions-panel:focus { outline: none; }
 
-.photo-actions-head { display: flex; align-items: center; gap: 2px; }
+.photo-actions-header { display: flex; align-items: center; gap: 2px; }
 
 /* Text boxes trimmed to the letters (cap height to baseline), so text
    centers optically on the icons and sits exactly on the padding */
@@ -295,9 +294,9 @@
 /* Inside the link field, the focus ring stays clear of the field's edge */
 .photo-actions-link :focus-visible { outline-offset: 1px; }
 .photo-actions-copy svg { width: 14px; height: 14px; stroke-width: 2.2; }
-.photo-actions-copy-done { opacity: 0; translate: 0 6px; }
-.photo-actions-copy.is-done .photo-actions-copy-label { opacity: 0; translate: 0 -6px; }
-.photo-actions-copy.is-done .photo-actions-copy-done { opacity: 1; translate: 0 0; }
+.photo-actions-confirmation { opacity: 0; translate: 0 6px; }
+.photo-actions-copy.is-done .photo-actions-label { opacity: 0; translate: 0 -6px; }
+.photo-actions-copy.is-done .photo-actions-confirmation { opacity: 1; translate: 0 0; }
 
 /* Save: a row's hover is a box (on the padding line); its checkbox and
    count are glyphs (on the text line, with the title and the cross) */
@@ -382,7 +381,7 @@
 }
 
 /* Comment */
-.photo-actions-foot { display: flex; align-items: center; justify-content: space-between; }
+.photo-actions-footer { display: flex; align-items: center; justify-content: space-between; }
 
 .photo-actions-hint {
   margin-left: var(--inset-text);
@@ -392,7 +391,7 @@
 }
 .photo-actions-send:disabled { opacity: 0.35; cursor: not-allowed; }
 
-.photo-actions-send-busy {
+.photo-actions-spinner {
   width: 14px;
   height: 14px;
   border: 2px solid currentColor;
@@ -401,8 +400,8 @@
   opacity: 0;
 }
 
-.photo-actions-send.is-busy .photo-actions-send-label { opacity: 0; }
-.photo-actions-send.is-busy .photo-actions-send-busy { opacity: 1; animation: photo-actions-spin 0.7s linear infinite; }
+.photo-actions-send.is-busy .photo-actions-label { opacity: 0; }
+.photo-actions-send.is-busy .photo-actions-spinner { opacity: 1; animation: photo-actions-spin 0.7s linear infinite; }
 
 @keyframes photo-actions-spin { to { rotate: 1turn; } }
 
@@ -416,13 +415,13 @@
 }
 
 .photo-actions-sent[hidden] { display: none; }
-.photo-actions-panel.is-sent > :not(.photo-actions-head):not(.photo-actions-sent) { display: none; }
+.photo-actions-panel.is-sent > :not(.photo-actions-header):not(.photo-actions-sent) { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .photo-actions-surface,
   .photo-actions-view,
   .photo-actions-view.is-active { transition: none; }
-  .photo-actions-send.is-busy .photo-actions-send-busy { animation: none; }
+  .photo-actions-send.is-busy .photo-actions-spinner { animation: none; }
 }
 
 /* ---------- 5. Frozen copies for the spec ---------- */

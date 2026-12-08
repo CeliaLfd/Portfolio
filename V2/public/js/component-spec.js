@@ -4,17 +4,17 @@
      on screen, redrawn when the layout changes
    - The spacing chip also gets its measure: a bracket across the panel's
      padding, as wide as its token
-   - Token values (420ms) are read from the component's CSS
+   - Token values (420ms) and swatch colors are read from the component's CSS
 ============================================ */
 
 // What each chip points at, in the frozen copies
 const TARGETS = {
-  bar: '[data-spec-target="bar"] .photo-actions-surface',
-  panel: '[data-spec-target="panel"] .photo-actions-surface',
-  label: '[data-spec-target="bar"] [data-spec="label"]',
-  check: '[data-spec-target="panel"] [data-spec="check"]',
-  muted: '[data-spec-target="panel"] [data-spec="muted"]',
-  motion: '[data-spec-target="motion"]',
+  bar: '[data-component-spec-area="bar"] [data-photo-actions-surface]',
+  panel: '[data-component-spec-area="panel"] [data-photo-actions-surface]',
+  label: '[data-component-spec-area="bar"] [data-component-spec-point="label"]',
+  check: '[data-component-spec-area="panel"] [data-component-spec-point="check"]',
+  muted: '[data-component-spec-area="panel"] [data-component-spec-point="muted"]',
+  motion: '[data-component-spec-area="motion"]',
 };
 
 const ARROW =
@@ -25,12 +25,16 @@ const offset = (value, size) => (value.endsWith('%') ? (size * parseFloat(value)
 
 export function initComponentSpec() {
   document.querySelectorAll('[data-component-spec]').forEach((spec) => {
-    const svg = spec.querySelector('[data-spec-lines]');
-    const chips = [...spec.querySelectorAll('[data-spec-tag]')];
-    const styles = getComputedStyle(spec);
+    const svg = spec.querySelector('[data-component-spec-lines]');
+    const chips = [...spec.querySelectorAll('[data-component-spec-tag]')];
+    // Token values live on the frozen copies of the component
+    const styles = getComputedStyle(spec.querySelector('[data-component="PhotoActions"]') ?? spec);
 
-    spec.querySelectorAll('[data-token-value]').forEach((el) => {
-      el.textContent = styles.getPropertyValue(el.dataset.tokenValue).trim();
+    spec.querySelectorAll('[data-component-spec-value]').forEach((el) => {
+      el.textContent = styles.getPropertyValue(el.dataset.componentSpecValue).trim();
+    });
+    spec.querySelectorAll('[data-component-spec-swatch]').forEach((el) => {
+      el.style.setProperty('--swatch', styles.getPropertyValue(el.dataset.componentSpecSwatch).trim());
     });
 
     function draw() {
@@ -40,19 +44,19 @@ export function initComponentSpec() {
       let out = ARROW;
 
       chips.forEach((chip) => {
-        const target = spec.querySelector(TARGETS[chip.dataset.target]);
+        const target = spec.querySelector(TARGETS[chip.dataset.componentSpecTarget]);
         if (!target) return;
         const t = target.getBoundingClientRect();
         const c = chip.getBoundingClientRect();
-        const [ax, ay] = chip.dataset.at.split(' ');
+        const [ax, ay] = chip.dataset.componentSpecAt.split(' ');
         const x1 = c.right - box.left + 4;
         const y1 = c.top - box.top + c.height / 2;
         const x2 = t.left - box.left + offset(ax, t.width);
         const y2 = t.top - box.top + offset(ay, t.height);
         out += `<circle class="is-dot" cx="${x1}" cy="${y1}" r="2" /><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#spec-arrow)" />`;
 
-        if (chip.dataset.gap) {
-          const pad = parseFloat(styles.getPropertyValue(chip.dataset.gap));
+        if (chip.dataset.componentSpecGap) {
+          const pad = parseFloat(styles.getPropertyValue(chip.dataset.componentSpecGap));
           const x = t.left - box.left;
           out += `<path class="is-gap" d="M${x} ${y2 - 4} V${y2 + 4} M${x} ${y2} H${x + pad} M${x + pad} ${y2 - 4} V${y2 + 4}" />`;
         }

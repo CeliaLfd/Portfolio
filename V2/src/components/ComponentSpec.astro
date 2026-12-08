@@ -28,20 +28,20 @@ const TOKENS = [
   <ul class="component-spec-tags" aria-label="Design tokens of the component">
     {
       TOKENS.map((t) => (
-        <li class="component-spec-tag" data-spec-tag data-target={t.target} data-at={t.at} data-gap={t.gap}>
-          {t.swatch && <i class="component-spec-swatch" style={`--swatch: var(${t.swatch})`} aria-hidden="true" />}
+        <li class="component-spec-tag" data-component-spec-tag data-component-spec-target={t.target} data-component-spec-at={t.at} data-component-spec-gap={t.gap}>
+          {t.swatch && <i class="component-spec-swatch" data-component-spec-swatch={t.swatch} aria-hidden="true" />}
           <span>{t.name}</span>
-          {t.value && <span class="component-spec-value" data-token-value={t.value} />}
+          {t.value && <span class="component-spec-value" data-component-spec-value={t.value} />}
         </li>
       ))
     }
   </ul>
 
   <div class="component-spec-board" aria-hidden="true">
-    <div data-spec-target="bar"><PhotoActions mode="bar" /></div>
-    <div class="component-spec-motion" data-spec-target="motion"><span>on click</span></div>
-    <div data-spec-target="panel"><PhotoActions mode="save" /></div>
+    <div data-component-spec-area="bar"><PhotoActions mode="bar" /></div>
+    <div class="component-spec-motion" data-component-spec-area="motion"><span>on click</span></div>
+    <div data-component-spec-area="panel"><PhotoActions mode="save" /></div>
   </div>
 
-  <svg class="component-spec-lines" data-spec-lines aria-hidden="true"></svg>
+  <svg class="component-spec-lines" data-component-spec-lines aria-hidden="true"></svg>
 </div>

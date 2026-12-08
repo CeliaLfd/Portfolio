@@ -50,11 +50,11 @@ const CLOSE = "M5 5l10 10M15 5 5 15";
   <div class:list={["photo-actions-surface", { "is-open": mode === "save" }]} data-photo-actions-surface>
     {
       mode !== "save" && (
-        <div class="photo-actions-view photo-actions-bar is-active" data-photo-actions-bar data-view="bar" role="toolbar" aria-label="Photo actions">
+        <div class="photo-actions-view photo-actions-bar is-active" data-photo-actions-bar data-photo-actions-view="bar" role="toolbar" aria-label="Photo actions">
           {ACTIONS.map((a, i) => (
-            <button type="button" class="photo-actions-action" data-open={a.id}>
-              <svg class={`is-${a.id}`} viewBox="0 0 20 20" aria-hidden="true"><path d={a.icon} /></svg>
-              <span data-spec={i === 0 ? "label" : undefined}>{a.label}</span>
+            <button type="button" class="photo-actions-action" data-photo-actions-open={a.id}>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d={a.icon} /></svg>
+              <span data-component-spec-point={i === 0 ? "label" : undefined}>{a.label}</span>
             </button>
           ))}
         </div>
@@ -65,22 +65,22 @@ const CLOSE = "M5 5l10 10M15 5 5 15";
       PANELS.map((p) => (
         <div
           class:list={["photo-actions-view", "photo-actions-panel", { "is-active": !live }]}
-          data-view={p.id}
+          data-photo-actions-view={p.id}
           role="dialog"
           aria-label={p.label}
           tabindex={live ? "-1" : undefined}
           inert={live}
         >
-          <div class="photo-actions-head">
+          <div class="photo-actions-header">
             <p class="photo-actions-photo">{PHOTO.title}</p>
             <div class="photo-actions-tabs" role="group" aria-label="Actions">
               {ACTIONS.map((a) => (
-                <button type="button" class="photo-actions-tab" data-photo-actions-tab data-open={a.id} aria-label={a.label} aria-pressed={String(a.id === p.id)}>
-                  <svg class={`is-${a.id}`} viewBox="0 0 20 20" aria-hidden="true"><path d={a.icon} /></svg>
+                <button type="button" class="photo-actions-tab" data-photo-actions-tab data-photo-actions-open={a.id} aria-label={a.label} aria-pressed={String(a.id === p.id)}>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d={a.icon} /></svg>
                 </button>
               ))}
             </div>
-            <button type="button" class="photo-actions-close" data-close aria-label="Close">
+            <button type="button" class="photo-actions-close" data-photo-actions-close aria-label="Close">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d={CLOSE} /></svg>
             </button>
           </div>
@@ -89,9 +89,9 @@ const CLOSE = "M5 5l10 10M15 5 5 15";
             <>
               <div class="photo-actions-link">
                 <span class="photo-actions-url">{PHOTO.url}</span>
-                <button type="button" class="photo-actions-copy" data-copy={`https://${PHOTO.url}`} data-autofocus>
-                  <span class="photo-actions-copy-label">Copy</span>
-                  <span class="photo-actions-copy-done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={CHECK} /></svg>Copied</span>
+                <button type="button" class="photo-actions-copy" data-photo-actions-copy={`https://${PHOTO.url}`} data-photo-actions-autofocus>
+                  <span class="photo-actions-label">Copy</span>
+                  <span class="photo-actions-confirmation"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={CHECK} /></svg>Copied</span>
                 </button>
               </div>
             </>
@@ -99,32 +99,32 @@ const CLOSE = "M5 5l10 10M15 5 5 15";
 
           {p.id === "save" && (
             <>
-              <ul class="photo-actions-list" data-albums>
+              <ul class="photo-actions-list" data-photo-actions-albums>
                 {ALBUMS.map((album, i) => (
                   <li>
-                    <button type="button" class="photo-actions-item" data-photo-actions-item aria-pressed={String(album.saved)} data-autofocus={i === 0 ? "" : undefined}>
-                      <span class="photo-actions-check" aria-hidden="true" data-spec={i === 0 ? "check" : undefined} />
+                    <button type="button" class="photo-actions-item" data-photo-actions-item aria-pressed={String(album.saved)} data-photo-actions-autofocus={i === 0 ? "" : undefined}>
+                      <span class="photo-actions-check" aria-hidden="true" data-component-spec-point={i === 0 ? "check" : undefined} />
                       <span class="photo-actions-name">{album.name}</span>
                       <span class="photo-actions-count" data-photo-actions-count>{album.count}</span>
                     </button>
                   </li>
                 ))}
               </ul>
-              <p class="photo-actions-note" data-save-note data-spec="muted" aria-live="polite">Saved in 1 album</p>
+              <p class="photo-actions-note" data-photo-actions-note data-component-spec-point="muted" aria-live="polite">Saved in 1 album</p>
             </>
           )}
 
           {p.id === "comment" && (
             <>
-              <textarea class="photo-actions-textarea" rows="3" placeholder="Say something nice…" aria-label="Comment" data-comment data-autofocus />
-              <div class="photo-actions-foot">
+              <textarea class="photo-actions-textarea" rows="3" placeholder="Say something nice…" aria-label="Comment" data-photo-actions-comment data-photo-actions-autofocus />
+              <div class="photo-actions-footer">
                 <span class="photo-actions-hint">⌘ Enter</span>
-                <button type="button" class="photo-actions-send" data-send disabled>
-                  <span class="photo-actions-send-label">Send</span>
-                  <span class="photo-actions-send-busy" aria-hidden="true" />
+                <button type="button" class="photo-actions-send" data-photo-actions-send disabled>
+                  <span class="photo-actions-label">Send</span>
+                  <span class="photo-actions-spinner" aria-hidden="true" />
                 </button>
               </div>
-              <p class="photo-actions-sent" data-sent hidden>
+              <p class="photo-actions-sent" data-photo-actions-sent hidden>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d={CHECK} /></svg>Comment sent
               </p>
             </>

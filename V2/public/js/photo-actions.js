@@ -16,7 +16,7 @@ export function initPhotoActions() {
 
 function setup(root) {
   const surface = root.querySelector('[data-photo-actions-surface]');
-  const views = Object.fromEntries([...root.querySelectorAll('[data-view]')].map((v) => [v.dataset.view, v]));
+  const views = Object.fromEntries([...root.querySelectorAll('[data-photo-actions-view]')].map((v) => [v.dataset.photoActionsView, v]));
   let current = 'bar';
   let opener = null;
 
@@ -36,12 +36,12 @@ function setup(root) {
       view.inert = key !== name;
     });
     surface.classList.toggle('is-open', name !== 'bar');
-    root.querySelectorAll('[data-photo-actions-tab]').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.open === name)));
+    root.querySelectorAll('[data-photo-actions-tab]').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.photoActionsOpen === name)));
     fit();
     if (!focus) return;
     const view = views[name];
     const target = keyboard
-      ? view.querySelector('[data-autofocus]:not([hidden])') || view.querySelector('button, input, textarea')
+      ? view.querySelector('[data-photo-actions-autofocus]:not([hidden])') || view.querySelector('button, input, textarea')
       : view.querySelector('textarea') || view;
     setTimeout(() => target?.focus({ preventScroll: true }), reduceMotion() ? 0 : 160);
   }
@@ -49,17 +49,17 @@ function setup(root) {
   function close() {
     if (current === 'bar') return;
     show('bar', { focus: false });
-    root.querySelector(`[data-photo-actions-bar] [data-open="${opener}"]`)?.focus({ preventScroll: true });
+    root.querySelector(`[data-photo-actions-bar] [data-photo-actions-open="${opener}"]`)?.focus({ preventScroll: true });
   }
 
   root.addEventListener('click', (e) => {
-    const open = e.target.closest('[data-open]');
+    const open = e.target.closest('[data-photo-actions-open]');
     if (open) {
-      if (current === 'bar') opener = open.dataset.open;
+      if (current === 'bar') opener = open.dataset.photoActionsOpen;
       // A click fired by Enter or Space has no pointer detail
-      show(open.dataset.open, { keyboard: e.detail === 0 });
+      show(open.dataset.photoActionsOpen, { keyboard: e.detail === 0 });
     }
-    if (e.target.closest('[data-close]')) close();
+    if (e.target.closest('[data-photo-actions-close]')) close();
   });
 
   root.addEventListener('keydown', (e) => {
@@ -73,18 +73,18 @@ function setup(root) {
   });
 
   // Share
-  const copy = root.querySelector('[data-copy]');
+  const copy = root.querySelector('[data-photo-actions-copy]');
   let copyTimer = 0;
   copy?.addEventListener('click', () => {
-    navigator.clipboard?.writeText(copy.dataset.copy).catch(() => {});
+    navigator.clipboard?.writeText(copy.dataset.photoActionsCopy).catch(() => {});
     copy.classList.add('is-done');
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => copy.classList.remove('is-done'), 1600);
   });
 
   // Save
-  const list = root.querySelector('[data-albums]');
-  const note = root.querySelector('[data-save-note]');
+  const list = root.querySelector('[data-photo-actions-albums]');
+  const note = root.querySelector('[data-photo-actions-note]');
 
   const updateNote = () => {
     const n = list.querySelectorAll('[aria-pressed="true"]').length;
@@ -103,9 +103,9 @@ function setup(root) {
 
   // Comment
   const panel = views.comment;
-  const field = root.querySelector('[data-comment]');
-  const send = root.querySelector('[data-send]');
-  const sent = root.querySelector('[data-sent]');
+  const field = root.querySelector('[data-photo-actions-comment]');
+  const send = root.querySelector('[data-photo-actions-send]');
+  const sent = root.querySelector('[data-photo-actions-sent]');
 
   field?.addEventListener('input', () => (send.disabled = !field.value.trim()));
   field?.addEventListener('keydown', (e) => {
