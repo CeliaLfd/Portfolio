@@ -274,20 +274,20 @@ const auditScreens = [
 ---
 
 <Layout
-  expectId="cs-cover"
+  expectId="case-study-cover"
   title="Design System | Epigene Labs | Célia Lafond"
   description="Building mCUBE's first design system at Epigene Labs, from a UI/UX audit to a complete, scalable system shared across Figma and code."
 >
-  <main id="main" class="cs-page container">
-    <div class="cs-page-hero">
-      <a href="/" class="cs-back text-caption" data-back-link>
+  <main id="main" class="case-study-page container">
+    <div class="case-study-header">
+      <a href="/" class="back-link text-caption" data-back-link>
         <svg viewBox="0 0 24 24"
           ><polyline points="15 18 9 12 15 6"></polyline></svg
         >
         <span class="en">Work</span>
         <span class="fr">Projets</span>
       </a>
-      <h1 class="cs-page-title text-title-large" data-reveal>
+      <h1 class="case-study-header-title text-title-large" data-reveal>
         <span class="en"
           >Building mCUBE's first design system,<br />from audit to code</span
         >
@@ -295,19 +295,19 @@ const auditScreens = [
           >Construire le premier design system de mCUBE,<br />de l'audit au code</span
         >
       </h1>
-      <p class="cs-page-company text-body-small" data-reveal>Epigene Labs &middot; 2022 – 2026</p>
+      <p class="case-study-header-company text-body-small" data-reveal>Epigene Labs &middot; 2022 – 2026</p>
 
       <!-- Same transition name as the home card cover (transitions.css) -->
-      <div id="cs-cover" class="cs-hero-image" data-reveal data-view-transition-cover style="view-transition-name: cover-epigene-design-system">
+      <div id="case-study-cover" class="case-study-header-cover" data-reveal data-view-transition-cover style="view-transition-name: cover-epigene-design-system">
         <img
           src={asset("cover-design-system.webp")}
           alt="mCUBE: Design System"
           data-alt-fr="mCUBE : Design System"
-          onerror="this.parentElement.innerHTML='<div class=&quot;cs-img-placeholder&quot;>mCUBE: Design System</div>'"
+          onerror="this.parentElement.innerHTML='<div class=&quot;screenshot-placeholder&quot;>mCUBE: Design System</div>'"
         />
       </div>
-      <div class="cs-hero-summary" data-reveal>
-        <div class="cs-summary-col">
+      <div class="case-study-header-summary" data-reveal>
+        <div class="case-study-header-column">
           <Card
             titleEn="Product"
             titleFr="Produit"
@@ -340,7 +340,7 @@ const auditScreens = [
             />
           </Card>
         </div>
-        <div class="cs-summary-col">
+        <div class="case-study-header-column">
           <Card>
             <SummaryItem
               titleEn="Problem"
@@ -364,14 +364,14 @@ const auditScreens = [
         </div>
       </div>
     </div>
-    <div class="cs-main">
-      <section class="cs-section" data-reveal id="context">
-        <h2 class="cs-section-heading text-overline">
+    <div class="case-study-page-body">
+      <section class="chapter" data-reveal id="context">
+        <h2 class="chapter-title text-overline">
           <span class="en">Context</span>
           <span class="fr">Contexte</span>
         </h2>
         <div class="grid align-baseline">
-          <p class="cs-section-heading-legend text-lead">
+          <p class="chapter-lead text-lead">
             <span class="en">
               Epigene Labs is a <span class="text-accent">biotech startup</span> specializing
               in <span class="text-accent">precision oncology</span>.
@@ -404,14 +404,14 @@ const auditScreens = [
         </div>
       </section>
 
-      <section class="cs-section" data-reveal id="problem">
-        <h2 class="cs-section-heading text-overline">
+      <section class="chapter" data-reveal id="problem">
+        <h2 class="chapter-title text-overline">
           <span class="en">Problem</span>
           <span class="fr">Problème</span>
         </h2>
-        <div class="cs-section-content">
+        <div class="chapter-body">
           <div class="grid align-baseline">
-            <p class="cs-section-heading-legend text-lead">
+            <p class="chapter-lead text-lead">
               <span class="en">
                 A solid product, but <span class="text-accent"
                   >no foundation</span
@@ -444,43 +444,43 @@ const auditScreens = [
           </div>
           <!-- Before screenshots, hidden while the audit walkthrough is in progress
           <div
-            class="cs-img-wrapper cs-img-grid cs-img-grid-2"
+            class="screenshots"
             data-slider
           >
-            <div class="cs-img" data-lightbox>
+            <div class="screenshot" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
                 src={asset("design-system-problem-before-1.webp")}
                 alt="UI Audit epigene labs"
-                onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder text-caption" style="aspect-ratio:4/3">UI Audit</div>&apos;'
+                onerror='this.parentElement.innerHTML=&apos;<div class="screenshot-placeholder text-caption" style="aspect-ratio:4/3">UI Audit</div>&apos;'
               />
             </div>
-            <div class="cs-img" data-lightbox>
+            <div class="screenshot" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
                 src={asset("design-system-problem-before-2.webp")}
                 alt="UI Audit epigene labs"
-                onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder text-caption" style="aspect-ratio:4/3">UI Audit</div>&apos;'
+                onerror='this.parentElement.innerHTML=&apos;<div class="screenshot-placeholder text-caption" style="aspect-ratio:4/3">UI Audit</div>&apos;'
               />
             </div>
-            <div class="cs-img" data-lightbox>
+            <div class="screenshot" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
                 src={asset("design-system-problem-before-3.webp")}
                 alt="UI Audit epigene labs"
-                onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder text-caption" style="aspect-ratio:4/3">UI Audit</div>&apos;'
+                onerror='this.parentElement.innerHTML=&apos;<div class="screenshot-placeholder text-caption" style="aspect-ratio:4/3">UI Audit</div>&apos;'
               />
             </div>
-            <div class="cs-img" data-lightbox>
+            <div class="screenshot" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
                 src={asset("design-system-problem-before-4.webp")}
                 alt="UI Audit epigene labs"
-                onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder text-caption" style="aspect-ratio:4/3">UI Audit</div>&apos;'
+                onerror='this.parentElement.innerHTML=&apos;<div class="screenshot-placeholder text-caption" style="aspect-ratio:4/3">UI Audit</div>&apos;'
               />
             </div>
           </div>
@@ -488,9 +488,9 @@ const auditScreens = [
         </div>
       </section>
 
-      <section class="cs-section" data-reveal id="audit">
-        <div class="cs-section-content">
-          <h2 class="cs-section-heading-legend text-lead text-align-center">
+      <section class="chapter" data-reveal id="audit">
+        <div class="chapter-body">
+          <h2 class="chapter-lead text-lead text-align-center">
             <span class="en"
               ><span class="text-accent">Auditing</span> what was there</span
             >
@@ -509,9 +509,9 @@ const auditScreens = [
               utilisateurs.
             </p>
           </div>
-          <div class="cs-subsections">
+          <div class="chapter-subsections">
             <div class="stack gap-3">
-              <h3 class="cs-subsection-subheading text-subtitle" data-subheading-highlight>
+              <h3 class="subsection-title text-subtitle" data-marker>
                 <span class="en">One flow, problems found everywhere</span>
                 <span class="fr"
                   >Un parcours, des problèmes présents partout</span
@@ -538,7 +538,7 @@ const auditScreens = [
             <!-- What the audit revealed: two causes lead to one consequence -->
             <div class="stack gap-5">
               <div class="stack gap-3">
-                <h3 class="cs-subsection-subheading text-subtitle text-align-center" data-subheading-highlight>
+                <h3 class="subsection-title text-subtitle text-align-center" data-marker>
                   <span class="en">What the audit revealed</span>
                   <span class="fr">Ce que l'audit a révélé</span>
                 </h3>
@@ -554,7 +554,7 @@ const auditScreens = [
                 </p>
               </div>
               <div class="stack gap-1">
-                <div class="cs-cards cs-cards-2">
+                <div class="cards">
                   <Card variant="quiet">
                     <div class="stack gap-1">
                       <div class="stack gap-0 align-start">
@@ -673,7 +673,7 @@ const auditScreens = [
             </div>
 
             <div class="stack gap-3">
-              <h3 class="cs-subsection-subheading text-subtitle text-align-center" data-subheading-highlight>
+              <h3 class="subsection-title text-subtitle text-align-center" data-marker>
                 <span class="en">What the audit covered</span>
                 <span class="fr">Ce que couvrait l'audit</span>
               </h3>
@@ -756,14 +756,14 @@ const auditScreens = [
           </div>
         </div>
       </section>
-      <section class="cs-section" data-reveal id="goals">
-        <h2 class="cs-section-heading text-overline">
+      <section class="chapter" data-reveal id="goals">
+        <h2 class="chapter-title text-overline">
           <span class="en">Goals</span>
           <span class="fr">Objectifs</span>
         </h2>
-        <div class="cs-section-content">
+        <div class="chapter-body">
           <div class="grid align-baseline">
-            <p class="cs-section-heading-legend text-lead">
+            <p class="chapter-lead text-lead">
               <span class="en">
                 <span class="text-accent">Give the product and the team</span> a <span
                   class="text-accent">coherent foundation</span
@@ -892,14 +892,14 @@ const auditScreens = [
         </div>
       </section>
 
-      <section class="cs-section" data-reveal id="solution">
-        <h2 class="cs-section-heading text-overline">
+      <section class="chapter" data-reveal id="solution">
+        <h2 class="chapter-title text-overline">
           <span class="en">Solution: key projects</span>
           <span class="fr">Solution&nbsp;: chantiers clés</span>
         </h2>
-        <div class="cs-section-content">
+        <div class="chapter-body">
           <div class="grid align-baseline">
-            <p class="cs-section-heading-legend text-lead">
+            <p class="chapter-lead text-lead">
               <span class="en">
                 A <span class="text-accent">design system</span> sized for the product
                 and the team, built to grow with both.
@@ -910,8 +910,8 @@ const auditScreens = [
               </span>
             </p>
           </div>
-          <div class="cs-subsections">
-            <div class="cs-subsection split align-center">
+          <div class="chapter-subsections">
+            <div class="subsection split align-center">
               <div>
                 <h3 class="text-title-small">
                   <span class="en">Foundations</span>
@@ -929,7 +929,7 @@ const auditScreens = [
                   composants s'appuient.
                 </p>
               </div>
-              <div class="cs-img hollow" data-lightbox>
+              <div class="screenshot screenshot-quiet" data-lightbox>
                 <video
                   src={asset("design-system-core.mp4")}
                   data-placeholder={asset("design-system-core.webp")}
@@ -943,7 +943,7 @@ const auditScreens = [
                   preload="metadata"></video>
               </div>
             </div>
-            <div class="cs-subsection split align-center">
+            <div class="subsection split align-center">
               <div>
                 <h3 class="text-title-small">
                   <span class="en">Design tokens</span>
@@ -974,7 +974,7 @@ const auditScreens = [
                   moins d'allers-retours et des décisions plus rapides.
                 </p>
               </div>
-              <div class="cs-img hollow" data-lightbox>
+              <div class="screenshot screenshot-quiet" data-lightbox>
                 <video
                   src={asset("design-system-tokens.mp4")}
                   data-placeholder={asset("design-system-tokens.webp")}
@@ -989,7 +989,7 @@ const auditScreens = [
               </div>
             </div>
 
-            <div class="cs-subsection">
+            <div class="subsection">
               <div class="grid">
                 <div>
                   <h3 class="text-title-small">
@@ -1039,7 +1039,7 @@ const auditScreens = [
               </div>
             </div>
 
-            <div class="cs-subsection split align-center">
+            <div class="subsection split align-center">
               <div>
                 <h3 class="text-title-small">
                   <span class="en">One system, two sides</span>
@@ -1063,14 +1063,14 @@ const auditScreens = [
                   source partagée.
                 </p>
               </div>
-              <div class="cs-img hollow" data-lightbox>
+              <div class="screenshot screenshot-quiet" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("design-system-figma-storybook.webp")}
                   alt="Figma next to Storybook"
                   data-alt-fr="Figma à côté de Storybook"
-                  onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder text-caption" style="aspect-ratio:4/3">Figma / Storybook</div>&apos;'
+                  onerror='this.parentElement.innerHTML=&apos;<div class="screenshot-placeholder text-caption" style="aspect-ratio:4/3">Figma / Storybook</div>&apos;'
                 />
               </div>
             </div>
@@ -1078,12 +1078,12 @@ const auditScreens = [
         </div>
       </section>
 
-      <section class="cs-section" data-reveal id="impact">
-        <h2 class="cs-section-heading text-overline">
+      <section class="chapter" data-reveal id="impact">
+        <h2 class="chapter-title text-overline">
           <span class="en">What the system changed</span>
           <span class="fr">Ce que le système a changé</span>
         </h2>
-        <div class="cs-section-content">
+        <div class="chapter-body">
           <!-- Each effect comes with what supports it (no usage metrics were tracked) -->
           <p>
             <span class="en"
@@ -1253,13 +1253,13 @@ const auditScreens = [
             afterAlt="My Analyses, after"
             afterAltFr="My Analyses, après"
           >
-            <p class="cs-img-legend text-caption">
+            <p class="screenshot-caption text-caption">
               <span class="en">My Analyses · List view</span>
               <span class="fr">My Analyses · Vue liste</span>
             </p>
           </BeforeAfter>
-          <div class="cs-pullquote text-align-center">
-            <p class="cs-pullquote-heading text-quote">
+          <div class="pull-quote text-align-center">
+            <p class="pull-quote-text text-quote">
               <span class="en">
                 “Streamlined exploration through the company's user-friendly web
                 app.”
@@ -1269,7 +1269,7 @@ const auditScreens = [
                 user-friendly de l'entreprise.&nbsp;»
               </span>
             </p>
-            <p class="cs-img-legend text-caption">
+            <p class="screenshot-caption text-caption">
               <span class="en"
                 >Epigene's official communications, December 2025: design had
                 become a selling point.</span
@@ -1283,19 +1283,19 @@ const auditScreens = [
         </div>
       </section>
 
-      <section class="cs-section" data-reveal id="looking-back">
-        <h2 class="cs-section-heading text-overline">
+      <section class="chapter" data-reveal id="looking-back">
+        <h2 class="chapter-title text-overline">
           <span class="en">Looking back</span>
           <span class="fr">Avec du recul</span>
         </h2>
         <!-- Each lesson: what happened, what I decided, what I take from it -->
-        <div class="cs-subsections">
+        <div class="chapter-subsections">
           <div class="stack gap-3">
-            <h3 class="cs-subsection-subheading text-subtitle" data-subheading-highlight>
+            <h3 class="subsection-title text-subtitle" data-marker>
               <span class="en">What I learned</span>
               <span class="fr">Ce que j'ai appris</span>
             </h3>
-            <div class="cs-cards cs-cards-3">
+            <div class="cards cards-compact">
               <Card
                 titleEn="Make the problems visible first"
                 titleFr="Rendre les problèmes visibles d'abord"
@@ -1317,11 +1317,11 @@ const auditScreens = [
             </div>
           </div>
           <div class="stack gap-3">
-            <h3 class="cs-subsection-subheading text-subtitle" data-subheading-highlight>
+            <h3 class="subsection-title text-subtitle" data-marker>
               <span class="en">What I'd improve next</span>
               <span class="fr">Ce que j'améliorerais ensuite</span>
             </h3>
-            <div class="cs-cards cs-cards-2">
+            <div class="cards">
               <Card
                 variant="quiet"
                 titleEn="Add a semantic layer as the team grows"

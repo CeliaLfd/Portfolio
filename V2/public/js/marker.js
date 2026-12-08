@@ -1,9 +1,10 @@
 /* ============================================
-   SUBHEADING HIGHLIGHT (marker drawn on scroll)
+   MARKER — the stroke under a subsection title (subsection.css),
+   drawn when the title enters view
 ============================================ */
 
-export function initSubheadingHighlight() {
-  const titles = document.querySelectorAll('[data-subheading-highlight]');
+export function initMarkers() {
+  const titles = document.querySelectorAll('[data-marker]');
   if (!titles.length) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;

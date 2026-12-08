@@ -1,7 +1,23 @@
 /* ============================================
-   MOBILE SLIDER — [data-slider]
+   SCREENSHOTS
+   Two screenshots side by side, stacked below 720px. With data-slider:
+   a horizontal scroll-snap slider below 750px instead (slider.js).
+============================================ */
+
+.screenshots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-1);
+}
+
+@media (max-width: 720px) {
+  .screenshots { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   MOBILE SLIDER — .screenshots[data-slider]
    Horizontal scroll-snap slider below 750px,
-   bleeding to the viewport edges out of .cs-page padding.
+   bleeding to the viewport edges out of the page padding.
 
    Only applied when CSS Scroll Snap (standard syntax) is supported;
    other browsers keep the default stacked layout.
@@ -11,15 +27,14 @@
    - physical properties instead of logical ones (margin-inline: Safari 14.1+)
    - an ::after spacer for the right edge instead of padding-right
      (padding-end of scroll containers is ignored by older browsers)
-   - .cs-img-grid in the selectors: case-study.css (loaded later) sets
-     .cs-img-grid { display: grid }, which would win at equal specificity
+   - [data-slider] in the selectors: it beats .screenshots { display: grid }
 ============================================ */
 
 /* 749px = --breakpoint-mobile - 1 */
 @media (max-width: 749px) {
   @supports (scroll-snap-type: x mandatory) and (scroll-snap-align: start) {
-    .cs-img-grid[data-slider] {
-      --slider-gutter: var(--layout-gutter); /* = .cs-page horizontal padding */
+    .screenshots[data-slider] {
+      --slider-gutter: var(--layout-gutter); /* = page horizontal padding */
       --slider-gap: var(--space-1);
 
       display: -webkit-box;
@@ -48,13 +63,13 @@
     }
 
     /* Inset ring: the slider bleeds to the viewport edges */
-    .cs-img-grid[data-slider]:focus-visible { outline-offset: -2px; }
+    .screenshots[data-slider]:focus-visible { outline-offset: -2px; }
 
-    .cs-img-grid[data-slider]::-webkit-scrollbar {
+    .screenshots[data-slider]::-webkit-scrollbar {
       display: none;
     }
 
-    .cs-img-grid[data-slider] > * {
+    .screenshots[data-slider] > * {
       -webkit-box-flex: 0;
       -ms-flex: 0 0 90%;
       flex: 0 0 90%;
@@ -63,7 +78,7 @@
     }
 
     /* Right spacing after the last item (gap already adds --slider-gap before it) */
-    .cs-img-grid[data-slider]::after {
+    .screenshots[data-slider]::after {
       content: "";
       -webkit-box-flex: 0;
       -ms-flex: 0 0 calc(var(--slider-gutter) - var(--slider-gap));

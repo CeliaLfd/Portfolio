@@ -4,7 +4,7 @@
    Horizontal trackpad gestures stay native.
 ============================================ */
 
-export function initSliderWheel() {
+export function initSliders() {
   const sliders = document.querySelectorAll('[data-slider]');
   if (!sliders.length) return;
 

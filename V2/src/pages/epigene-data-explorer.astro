@@ -63,21 +63,21 @@ const steps: {
 ---
 
 <Layout
-  expectId="cs-cover"
+  expectId="case-study-cover"
   title="Data Explorer Redesign | Epigene Labs | Célia Lafond"
   titleFr="Refonte du Data Explorer | Epigene Labs | Célia Lafond"
   description="How I redesigned the Data Explorer at Epigene Labs to surface 20,000+ datasets and align the interface with a new data strategy."
 >
-  <main id="main" class="cs-page container">
-    <div class="cs-page-hero">
-      <a href="/" class="cs-back text-caption" data-back-link>
+  <main id="main" class="case-study-page container">
+    <div class="case-study-header">
+      <a href="/" class="back-link text-caption" data-back-link>
         <svg viewBox="0 0 24 24"
           ><polyline points="15 18 9 12 15 6"></polyline></svg
         >
         <span class="en">Work</span>
         <span class="fr">Projets</span>
       </a>
-      <h1 class="cs-page-title text-title-large" data-reveal>
+      <h1 class="case-study-header-title text-title-large" data-reveal>
         <span class="en"
           >Redesigning the Data Explorer to handle 10× more datasets, from 2,000
           to 20,000+</span
@@ -87,19 +87,19 @@ const steps: {
           de 2&nbsp;000 à plus de 20&nbsp;000</span
         >
       </h1>
-      <p class="cs-page-company text-body-small" data-reveal>Epigene Labs &middot; 2025</p>
+      <p class="case-study-header-company text-body-small" data-reveal>Epigene Labs &middot; 2025</p>
       <!-- Same transition name as the home card cover (transitions.css) -->
-      <div id="cs-cover" class="cs-hero-image" data-reveal data-view-transition-cover style="view-transition-name: cover-epigene-data-explorer">
+      <div id="case-study-cover" class="case-study-header-cover" data-reveal data-view-transition-cover style="view-transition-name: cover-epigene-data-explorer">
         <img
           src={asset("cover-data-explorer.webp")}
           alt="Data Explorer: redesigned interface"
           data-alt-fr="Data Explorer : l'interface repensée"
-          onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\'>Data Explorer: V2</div>'"
+          onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\'>Data Explorer: V2</div>'"
         />
       </div>
 
-      <div class="cs-hero-summary" data-reveal>
-        <div class="cs-summary-col">
+      <div class="case-study-header-summary" data-reveal>
+        <div class="case-study-header-column">
           <Card
             titleEn="Product"
             titleFr="Produit"
@@ -132,7 +132,7 @@ const steps: {
             />
           </Card>
         </div>
-        <div class="cs-summary-col">
+        <div class="case-study-header-column">
           <Card>
             <SummaryItem
               titleEn="Problem"
@@ -156,15 +156,15 @@ const steps: {
         </div>
       </div>
     </div>
-    <div class="cs-main">
-      <section class="cs-section" data-reveal id="context">
-        <h2 class="cs-section-heading text-overline">
+    <div class="case-study-page-body">
+      <section class="chapter" data-reveal id="context">
+        <h2 class="chapter-title text-overline">
           <span class="en">Context</span>
           <span class="fr">Contexte</span>
         </h2>
-        <div class="cs-subsections">
+        <div class="chapter-subsections">
           <div class="stack row-gap-3">
-            <p class="cs-section-heading-legend text-lead">
+            <p class="chapter-lead text-lead">
               <span class="en">
                 Epigene Labs had over <span class="text-accent"
                   >20,000 cancer omics datasets</span
@@ -219,7 +219,7 @@ const steps: {
               </p>
             </div>
           </div>
-          <div class="cs-section-content">
+          <div class="chapter-body">
             <div class="cs-de-scale-band" data-scale-band>
               <div class="cs-de-scale-col" data-side="before">
                 <p class="cs-label text-overline">
@@ -328,14 +328,14 @@ const steps: {
           </div>
         </div>
       </section>
-      <section class="cs-section" data-reveal id="problem">
-        <h2 class="cs-section-heading text-overline">
+      <section class="chapter" data-reveal id="problem">
+        <h2 class="chapter-title text-overline">
           <span class="en">Problem</span>
           <span class="fr">Problème</span>
         </h2>
-        <div class="cs-subsections">
+        <div class="chapter-subsections">
           <div class="grid align-baseline">
-            <p class="cs-section-heading-legend text-lead">
+            <p class="chapter-lead text-lead">
               <span class="en"
                 >The explorer relied on users <span class="text-accent"
                   >already knowing what they were looking for</span
@@ -366,7 +366,7 @@ const steps: {
           </div>
           <div class="stack gap-5">
             <div class="stack gap-3">
-              <h3 class="cs-subsection-subheading text-subtitle text-align-center" data-subheading-highlight>
+              <h3 class="subsection-title text-subtitle text-align-center" data-marker>
                 <span class="en">The need for a redesign</span>
                 <span class="fr">la nécessité d'une refonte</span>
               </h3>
@@ -476,7 +476,7 @@ const steps: {
           </div>
           <div class="stack gap-5">
             <div class="stack gap-3">
-              <h3 class="cs-subsection-subheading text-subtitle text-align-center" data-subheading-highlight>
+              <h3 class="subsection-title text-subtitle text-align-center" data-marker>
                 <span class="en">User interviews</span>
                 <span class="fr">Interviews utilisateurs</span>
               </h3>
@@ -689,13 +689,13 @@ const steps: {
         </div>
       </section>
 
-      <section class="cs-section" data-reveal id="approach">
-        <h2 class="cs-section-heading text-overline">
+      <section class="chapter" data-reveal id="approach">
+        <h2 class="chapter-title text-overline">
           <span class="en">Approach</span>
           <span class="fr">Approche</span>
         </h2>
-        <div class="cs-section-content">
-          <p class="cs-section-heading-legend text-lead">
+        <div class="chapter-body">
+          <p class="chapter-lead text-lead">
             <span class="en">
               Before designing anything, we <span class="text-accent"
                 >ran a cross-team workshop</span
@@ -714,7 +714,7 @@ const steps: {
             </span>
           </p>
           <div class="cs-de-workshop">
-            <h3 class="cs-subsection-subheading text-subtitle" data-subheading-highlight>
+            <h3 class="subsection-title text-subtitle" data-marker>
               <span class="en"
                 >Five of us, two questions, a lot of sticky notes</span
               >
@@ -850,9 +850,9 @@ const steps: {
           </p>
         </div>
       </section>
-      <section class="cs-section" data-reveal id="solution">
-        <div class="cs-subsections">
-          <p class="cs-section-heading-legend text-lead text-align-center">
+      <section class="chapter" data-reveal id="solution">
+        <div class="chapter-subsections">
+          <p class="chapter-lead text-lead text-align-center">
             <span class="en">
               <span class="text-accent">Six decisions</span>, each answering <span
                 class="text-accent"
@@ -866,9 +866,9 @@ const steps: {
               >.
             </span>
           </p>
-          <div class="cs-subsection">
+          <div class="subsection">
             <div class="stack gap-1">
-              <span class="cs-subsection-subheading text-overline" data-subheading-highlight>
+              <span class="subsection-title text-overline" data-marker>
                 <span class="en">Decision 01</span>
                 <span class="fr">Décision 01</span>
               </span>
@@ -925,20 +925,20 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img" data-lightbox>
+            <div class="screenshot" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
                 src={asset("data-explorer-solution-reviewed.webp")}
                 alt="Data Explorer: every dataset, clearly labeled"
                 data-alt-fr="Data Explorer : tous les datasets, clairement identifiés"
-                onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: every dataset, clearly labeled</div>'"
+                onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: every dataset, clearly labeled</div>'"
               />
             </div>
           </div>
-          <div class="cs-subsection">
+          <div class="subsection">
             <div class="stack gap-1">
-              <span class="cs-subsection-subheading text-overline" data-subheading-highlight>
+              <span class="subsection-title text-overline" data-marker>
                 <span class="en">Decision 02</span>
                 <span class="fr">Décision 02</span>
               </span>
@@ -987,32 +987,32 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img-grid cs-img-grid-2" data-slider>
-              <div class="cs-img" data-lightbox>
+            <div class="screenshots" data-slider>
+              <div class="screenshot" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("data-explorer-solution-richer-context-1.webp")}
                   alt="Data Explorer: a preview panel opens next to the dataset list, with the description, key information and clinical data elements"
                   data-alt-fr="Data Explorer : un panneau d'aperçu s'ouvre à côté de la liste des datasets, avec la description, les informations clés et les données cliniques"
-                  onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: a preview panel opens next to the dataset list, with the description, key information and clinical data elements</div>'"
+                  onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: a preview panel opens next to the dataset list, with the description, key information and clinical data elements</div>'"
                 />
               </div>
-              <div class="cs-img" data-lightbox>
+              <div class="screenshot" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("data-explorer-solution-richer-context-2.webp")}
                   alt="Data Explorer: close-up of the preview panel, from the description down to the Explore dataset and Add to bookmarks buttons"
                   data-alt-fr="Data Explorer : gros plan sur le panneau d'aperçu, de la description jusqu'aux boutons Explore dataset et Add to bookmarks"
-                  onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: close-up of the preview panel, from the description down to the Explore dataset and Add to bookmarks buttons</div>'"
+                  onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: close-up of the preview panel, from the description down to the Explore dataset and Add to bookmarks buttons</div>'"
                 />
               </div>
             </div>
           </div>
-          <div class="cs-subsection">
+          <div class="subsection">
             <div class="stack gap-1">
-              <span class="cs-subsection-subheading text-overline" data-subheading-highlight>
+              <span class="subsection-title text-overline" data-marker>
                 <span class="en">Decision 03</span>
                 <span class="fr">Décision 03</span>
               </span>
@@ -1051,7 +1051,7 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img" data-lightbox>
+            <div class="screenshot" data-lightbox>
               <video
                 src={asset("data-explorer-solution-smarter-search.mp4")}
                 data-placeholder={asset("data-explorer-solution-smarter-search.webp")}
@@ -1065,9 +1065,9 @@ const steps: {
                 preload="metadata"></video>
             </div>
           </div>
-          <div class="cs-subsection">
+          <div class="subsection">
             <div class="stack gap-1">
-              <span class="cs-subsection-subheading text-overline" data-subheading-highlight>
+              <span class="subsection-title text-overline" data-marker>
                 <span class="en">Decision 04</span>
                 <span class="fr">Décision 04</span>
               </span>
@@ -1194,32 +1194,32 @@ const steps: {
                 </li>
               </ol>
             </div>
-            <div class="cs-img-grid cs-img-grid-2" data-slider>
-              <div class="cs-img" data-lightbox>
+            <div class="screenshots" data-slider>
+              <div class="screenshot" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("data-explorer-solution-filters-1.webp")}
                   alt="Data Explorer: a tooltip explains the Biopsy site filter"
                   data-alt-fr="Data Explorer : une infobulle explique le filtre Biopsy site"
-                  onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: a tooltip explains the Biopsy site filter</div>'"
+                  onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: a tooltip explains the Biopsy site filter</div>'"
                 />
               </div>
-              <div class="cs-img" data-lightbox>
+              <div class="screenshot" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("data-explorer-solution-filters-2.webp")}
                   alt="Data Explorer: Technology and Cancer type filters applied, the counters drop to 3 datasets out of 20,450"
                   data-alt-fr="Data Explorer : filtres Technology et Cancer type appliqués, les compteurs passent à 3 datasets sur 20 450"
-                  onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: Technology and Cancer type filters applied, the counters drop to 3 datasets out of 20,450</div>'"
+                  onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: Technology and Cancer type filters applied, the counters drop to 3 datasets out of 20,450</div>'"
                 />
               </div>
             </div>
           </div>
-          <div class="cs-subsection">
+          <div class="subsection">
             <div class="stack gap-1">
-              <span class="cs-subsection-subheading text-overline" data-subheading-highlight>
+              <span class="subsection-title text-overline" data-marker>
                 <span class="en">Decision 05</span>
                 <span class="fr">Décision 05</span>
               </span>
@@ -1257,20 +1257,20 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img" data-lightbox>
+            <div class="screenshot" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
                 src={asset("data-explorer-solution-metrics.webp")}
                 alt="Data Explorer: metrics that show the scale"
                 data-alt-fr="Data Explorer : des métriques qui montrent l'échelle"
-                onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: metrics that show the scale</div>'"
+                onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: metrics that show the scale</div>'"
               />
             </div>
           </div>
-          <div class="cs-subsection">
+          <div class="subsection">
             <div class="stack gap-1">
-              <span class="cs-subsection-subheading text-overline" data-subheading-highlight>
+              <span class="subsection-title text-overline" data-marker>
                 <span class="en">Decision 06</span>
                 <span class="fr">Décision 06</span>
               </span>
@@ -1313,35 +1313,35 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img-grid cs-img-grid-2" data-slider>
-              <div class="cs-img" data-lightbox>
+            <div class="screenshots" data-slider>
+              <div class="screenshot" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("data-explorer-solution-bookmarks-1.webp")}
                   alt="Data Explorer: the bookmark button on a dataset row, with its Add to bookmarks tooltip"
                   data-alt-fr="Data Explorer : le bouton favori sur une ligne de dataset, avec son infobulle Add to bookmarks"
-                  onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: the bookmark button on a dataset row, with its Add to bookmarks tooltip</div>'"
+                  onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: the bookmark button on a dataset row, with its Add to bookmarks tooltip</div>'"
                 />
               </div>
-              <div class="cs-img" data-lightbox>
+              <div class="screenshot" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("data-explorer-solution-bookmarks-2.webp")}
                   alt="Data Explorer: the Bookmarks panel listing the saved datasets"
                   data-alt-fr="Data Explorer : le panneau Bookmarks liste les datasets enregistrés"
-                  onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: the Bookmarks panel listing the saved datasets</div>'"
+                  onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: the Bookmarks panel listing the saved datasets</div>'"
                 />
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section class="cs-section" data-reveal id="impact">
-        <h2 class="cs-section-heading text-overline">Impact</h2>
+      <section class="chapter" data-reveal id="impact">
+        <h2 class="chapter-title text-overline">Impact</h2>
         <div class="grid">
-          <p class="cs-section-heading-legend text-lead">
+          <p class="chapter-lead text-lead">
             <span class="en"
               >From 2,000 to 20,000+ datasets: <span class="text-accent"
                 >the redesign made that new scale explorable</span
@@ -1378,13 +1378,13 @@ const steps: {
           </div>
         </div>
       </section>
-      <section class="cs-section" data-reveal id="next">
-        <h2 class="cs-section-heading text-overline">
+      <section class="chapter" data-reveal id="next">
+        <h2 class="chapter-title text-overline">
           <span class="en">What we did next</span>
           <span class="fr">Ce qu'on a fait ensuite</span>
         </h2>
-        <div class="cs-section-content">
-          <p class="cs-section-heading-legend text-lead">
+        <div class="chapter-body">
+          <p class="chapter-lead text-lead">
             <span class="en"
               >The new filters made the structure clearer. <span
                 class="text-accent"
@@ -1402,7 +1402,7 @@ const steps: {
           </p>
           <article class="cs-de-next">
             <div class="cs-de-next-text">
-              <p class="cs-subsection-subheading text-overline" data-subheading-highlight>
+              <p class="subsection-title text-overline" data-marker>
                 <span class="en">Data Finder · AI assistant</span>
                 <span class="fr">Data Finder · Assistant IA</span>
               </p>
@@ -1435,7 +1435,7 @@ const steps: {
                 <span class="fr">Case study à venir</span>
               </span>
             </div>
-            <div class="cs-img" data-lightbox>
+            <div class="screenshot" data-lightbox>
               <video
                 src={asset("cover-ai-assistant.mp4")}
                 data-placeholder={asset("cover-ai-assistant.webp")}

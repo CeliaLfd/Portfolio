@@ -20,11 +20,11 @@ import { initComponentSpec } from './component-spec.js';
 import { initPhotoGallery } from './photo-gallery.js';
 import { initContactCards } from './contact-card.js';
 import { initBeforeAfter } from './before-after.js';
-import { initSliderWheel } from './slider-wheel.js';
+import { initSliders } from './slider.js';
 import { initScaleBand } from './scale-band.js';
 import { initTimeline } from './timeline.js';
 import { initNeedsLens } from './needs-lens.js';
-import { initSubheadingHighlight } from './subheading-highlight.js';
+import { initMarkers } from './marker.js';
 import { initInterviews } from './interviews.js';
 import { initWorkshopNotes } from './workshop-notes.js';
 import { initImageViewers } from './image-viewer.js';
@@ -64,11 +64,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Case studies
   initBeforeAfter();
-  initSliderWheel();
+  initSliders();
   initScaleBand();
   initTimeline();
   initNeedsLens();
-  initSubheadingHighlight();
+  initMarkers();
   initInterviews();
   initWorkshopNotes();
   initAuditTour();

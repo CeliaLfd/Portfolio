@@ -1,0 +1,51 @@
+/* ============================================
+   CHAPTER
+   A top-level part of a case study (Context, Problem, Research…): an
+   uppercase title (text-overline), a lead (text-lead), then subsections.
+============================================ */
+
+@media (min-width: 980px) {
+  .chapter {
+    --image-offset: var(--space-6);
+    margin-left: var(--image-offset);
+    margin-right: var(--image-offset);
+  }
+}
+
+@media (min-width: 1300px) {
+  .chapter {
+    --image-offset: var(--space-6);
+  }
+}
+
+.chapter-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Title, then a statement (text-overline, text-lead) */
+.chapter-title {
+  color: var(--accent-darker);
+  margin-bottom: var(--space-3);
+}
+
+.chapter-lead {
+  color: var(--muted);
+}
+
+.chapter p:last-child { margin-bottom: 0; }
+
+.chapter em { font-style: italic; }
+
+.chapter-subsections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6)
+}
+
+@media (min-width: 720px) {
+  .chapter-subsections {
+    gap: var(--space-8)
+  }
+}

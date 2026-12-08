@@ -17,7 +17,7 @@ interface Props {
 
 const { before, beforeAlt, beforeAltFr, after, afterAlt, afterAltFr } = Astro.props;
 const placeholder = (text: string) =>
-  `this.parentElement.innerHTML='<div class="cs-img-placeholder text-caption" style="aspect-ratio:16/9">${text}</div>'`;
+  `this.parentElement.innerHTML='<div class="screenshot-placeholder text-caption" style="aspect-ratio:16/9">${text}</div>'`;
 ---
 
 <div class="before-after" data-before-after data-component="BeforeAfter">

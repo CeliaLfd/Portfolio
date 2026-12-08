@@ -1,0 +1,44 @@
+/* ============================================
+   SCREENSHOT
+   An image or a still-looking video in a case study, opened in the
+   lightbox on desktop (image-viewer.js). Variant: quiet (outlined).
+============================================ */
+
+.screenshot {
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--background-image);
+}
+.screenshot-quiet {
+  border: 1px solid var(--border);
+}
+
+.screenshot-caption {text-align: center; color: var(--muted); margin-top: var(--space-1);}
+
+.screenshot img { width: 100%; height: auto; display: block; }
+
+/* Video rendered as a still-looking image: no controls, no interaction */
+.screenshot video {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.screenshot video::-webkit-media-controls { display: none !important; }
+.screenshot video::-webkit-media-controls-start-playback-button { display: none !important; }
+
+.screenshot-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+/* Opens in the lightbox (750px = --breakpoint-mobile) */
+@media (min-width: 750px) {
+  .screenshot img { cursor: zoom-in; }
+}

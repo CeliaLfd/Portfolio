@@ -1,0 +1,63 @@
+/* ============================================
+   SUBSECTION
+   A part of a chapter. Its title gets a marker stroke, drawn when it
+   enters view (marker.js).
+============================================ */
+
+.subsection {
+  display: inline-grid;
+  gap: var(--space-4) var(--space-5);
+}
+
+/* Subsection title, highlighted with an animated marker stroke.
+   The stroke is 12px high with half-circle ends (6px radius) and follows a
+   slight upward arc (3px). It is built from three background layers so the
+   ends keep their 6px radius whatever the title length:
+   left cap · stretched arc · right cap. Colour: --marker-base at 30%.
+   The layers are gradients, not data-URI SVGs, because an SVG in url()
+   cannot read CSS variables. */
+@property --marker-progress {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+.subsection-title {
+  --marker-base: var(--accent);
+  --marker-color: color-mix(in srgb, var(--marker-base) 30%, transparent);
+
+  --marker-cap-left: radial-gradient(circle 6px at 100% 9px, var(--marker-color) 5.5px, transparent 6px);
+  --marker-cap-right: radial-gradient(circle 6px at 0 9px, var(--marker-color) 5.5px, transparent 6px);
+  /* Slice of a large elliptical ring: outer edge 0 → 3px, inner edge 12 → 15px */
+  --marker-middle: radial-gradient(ellipse 354.4% 300px at 50% 300px,
+    transparent 95.9%, var(--marker-color) 96.1%, var(--marker-color) 99.9%, transparent 100.1%);
+  display: block;
+}
+
+.subsection-title > span {
+  --marker-progress: 1;
+  padding: 0 var(--space-0);
+  background-image: var(--marker-cap-left), var(--marker-middle), var(--marker-cap-right);
+  background-repeat: no-repeat;
+  background-size: 6px 15px, calc((100% - 12px) * var(--marker-progress)) 15px, 6px 15px;
+  background-position:
+    left 0 bottom 1px,
+    left 6px bottom 1px,
+    left calc(6px + (100% - 6px) * var(--marker-progress)) bottom 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Marker drawn left to right when the title enters view (guard: see base.css) */
+@media (prefers-reduced-motion: no-preference) {
+  .has-js .subsection-title > span {
+    --marker-progress: 0;
+    background-image: none;
+    transition: --marker-progress 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  }
+
+  .has-js .subsection-title.is-lit > span {
+    --marker-progress: 1;
+    background-image: var(--marker-cap-left), var(--marker-middle), var(--marker-cap-right);
+  }
+}

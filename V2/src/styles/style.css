@@ -16,7 +16,6 @@
 @import './components/view-switch.css';
 @import './components/section-header.css';
 @import './components/highlight.css';
-@import './components/slider.css';
 @import './components/site-header.css';
 @import './components/site-logo.css';
 @import './components/site-navigation.css';
@@ -32,6 +31,15 @@
 @import './components/component-comparison.css';
 @import './components/experience-timeline.css';
 @import './components/audit-tour.css';
+@import './components/back-link.css';
+@import './components/case-study-header.css';
+@import './components/chapter.css';
+@import './components/subsection.css';
+@import './components/pull-quote.css';
+@import './components/screenshot.css';
+@import './components/screenshots.css';
+@import './components/cards.css';
+@import './components/video-control.css';
 @import './components/photo-gallery.css';
 @import './components/contact-card.css';
 @import './components/before-after.css';
@@ -39,7 +47,7 @@
 /* Pages */
 @import './pages/transitions.css';
 @import './pages/home.css';
-@import './pages/case-study.css';
+@import './pages/case-study-page.css';
 @import './pages/fun.css';
 
 /* Blocks of one case study */

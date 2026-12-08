@@ -17,7 +17,7 @@ Closed lists (lexicon, abbreviations, element words, variants, composition, util
 - No abbreviations, in classes, tokens, data attributes and file names: `button`, `--space-1`, `visually-hidden`.
 - Single hyphens only: no `__`, no `--` in a class name.
 - Layers in `src/styles/`: `tokens.css`, `base.css`, `composition.css` (`stack`, `cluster`, `grid`, `split`), `utilities.css` (property and token: `gap-1`, `align-center`), `text.css` (text roles `text-*`), `components/` (blocks of one case study in `components/<case-study>/`), `pages/`.
-- A component has one name everywhere: `Name.astro`, `components/name.css`, `public/js/name.js`, `.name`, `data-component="Name"`.
+- A component has one name everywhere: `Name.astro`, `components/name.css`, `public/js/name.js`, `.name`, `data-component="Name"`. Blocks written as classes in page markup (`chapter`, `screenshot`…) or built by JS have no `.astro`: list them in `cssComponents`.
 - Classes: `.name`, `.name-element` (one word), `.name-variant` (closed list, always next to `.name`). States: `is-*`, `has-*`.
 - No component name starts with another component name followed by a hyphen.
 - Element words: one per role (`title`, never heading; `tag`, never pill…). Illustration elements may name what they depict (`contact-card-stamp`).

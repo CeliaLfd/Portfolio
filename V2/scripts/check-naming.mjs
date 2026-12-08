@@ -116,7 +116,8 @@ function rulesOf(css) {
     const start = m.index + m[0].length;
     const end = clean.slice(start).search(/[{}]/);
     const body = clean.slice(start, end === -1 ? undefined : start + end);
-    const classes = [...selector.replace(/\[[^\]]*\]/g, '').matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)].map((c) => c[1]);
+    // View transition classes (::view-transition-group(*.name)) are not CSS classes
+    const classes = [...selector.replace(/\[[^\]]*\]/g, '').replace(/::view-transition-[a-z-]+\([^)]*\)/g, '').matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)].map((c) => c[1]);
     rules.push({ classes, body });
   }
   return rules;
@@ -162,7 +163,7 @@ for (const file of styleFiles) {
     }
   }
 
-  if (layer === 'component' && !astroComponents.includes(name)) {
+  if (layer === 'component' && !astroComponents.includes(name) && !(config.cssComponents ?? []).includes(name)) {
     report('missing component', where, `no src/components/*.astro named "${name}"`);
   }
 }
@@ -210,7 +211,8 @@ for (const file of jsFiles) {
 
   for (const [, , selector] of source.matchAll(/\b(?:querySelector(?:All)?|closest|matches)\(\s*(['"`])(.*?)\1/g)) {
     // Language and composition classes name the structure, not the look: allowed (engineer view)
-    const classes = [...selector.replace(/\[[^\]]*\]/g, '').matchAll(/\.([a-zA-Z_][\w-]*)/g)].map((c) => c[1]);
+    // View transition classes (::view-transition-group(*.name)) are not CSS classes
+    const classes = [...selector.replace(/\[[^\]]*\]/g, '').replace(/::view-transition-[a-z-]+\([^)]*\)/g, '').matchAll(/\.([a-zA-Z_][\w-]*)/g)].map((c) => c[1]);
     if (classes.some((c) => !config.base.includes(c) && !config.composition.includes(c))) {
       report('JS targets a class', where, `${selector}: use a data-* attribute`);
     }

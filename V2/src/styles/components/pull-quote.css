@@ -1,0 +1,15 @@
+/* ============================================
+   PULL QUOTE
+   A quote set apart in a case study.
+============================================ */
+
+.pull-quote {
+  padding: var(--space-4) var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.pull-quote-text {
+  color: var(--ink);
+  margin-bottom: 0;
+}

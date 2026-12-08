@@ -20,21 +20,21 @@ const writingFr = [
 ---
 
 <Layout
-  expectId="cs-cover"
+  expectId="case-study-cover"
   title="Data Finder, AI Assistant | Epigene Labs | Célia Lafond"
   titleFr="Data Finder, assistant IA | Epigene Labs | Célia Lafond"
   description="Data Finder, the AI assistant I designed and built for mCUBE's Data Explorer: researchers describe what they need in plain language and get the matching filters."
 >
-  <main id="main" class="cs-page container">
-    <div class="cs-page-hero">
-      <a href="/" class="cs-back text-caption" data-back-link>
+  <main id="main" class="case-study-page container">
+    <div class="case-study-header">
+      <a href="/" class="back-link text-caption" data-back-link>
         <svg viewBox="0 0 24 24"
           ><polyline points="15 18 9 12 15 6"></polyline></svg
         >
         <span class="en">Work</span>
         <span class="fr">Projets</span>
       </a>
-      <h1 class="cs-page-title text-title-large" data-reveal>
+      <h1 class="case-study-header-title text-title-large" data-reveal>
         <span class="en"
           >Speeding up dataset discovery with an AI filter assistant</span
         >
@@ -42,9 +42,9 @@ const writingFr = [
           >Accélérer la découverte de datasets avec un assistant IA</span
         >
       </h1>
-      <p class="cs-page-company text-body-small" data-reveal>Epigene Labs &middot; 2026</p>
+      <p class="case-study-header-company text-body-small" data-reveal>Epigene Labs &middot; 2026</p>
       <!-- Same transition name as the home card cover (transitions.css) -->
-      <div id="cs-cover" class="cs-hero-image" data-reveal data-view-transition-cover style="view-transition-name: cover-epigene-ai-assistant">
+      <div id="case-study-cover" class="case-study-header-cover" data-reveal data-view-transition-cover style="view-transition-name: cover-epigene-ai-assistant">
         <video
           src={asset("cover-ai-assistant.mp4")}
           poster={asset("cover-ai-assistant.webp")}
@@ -60,8 +60,8 @@ const writingFr = [
           preload="auto"></video>
       </div>
 
-      <div class="cs-hero-summary" data-reveal>
-        <div class="cs-summary-col">
+      <div class="case-study-header-summary" data-reveal>
+        <div class="case-study-header-column">
           <Card
             titleEn="Product"
             titleFr="Produit"
@@ -94,7 +94,7 @@ const writingFr = [
             />
           </Card>
         </div>
-        <div class="cs-summary-col">
+        <div class="case-study-header-column">
           <Card>
             <SummaryItem
               titleEn="Problem"
@@ -119,9 +119,9 @@ const writingFr = [
       </div>
     </div>
 
-    <div class="cs-main">
-      <section class="cs-section" data-reveal id="in-progress">
-        <h2 class="cs-section-heading text-overline">
+    <div class="case-study-page-body">
+      <section class="chapter" data-reveal id="in-progress">
+        <h2 class="chapter-title text-overline">
           <span class="en">Case study in progress</span>
           <span class="fr">Case study en cours d'écriture</span>
         </h2>

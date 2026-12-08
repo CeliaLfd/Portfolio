@@ -9,7 +9,7 @@
    The opt-in (@view-transition) is inline in Layout.astro's <head>.
 ============================================ */
 
-[data-view-transition-cover] { view-transition-class: cs-cover; }
+[data-view-transition-cover] { view-transition-class: case-study-cover; }
 
 /* Page content: quick cross-fade */
 ::view-transition-old(root),
@@ -18,19 +18,19 @@
 }
 
 /* Cover: moves and resizes */
-::view-transition-group(*.cs-cover) {
+::view-transition-group(*.case-study-cover) {
   animation-duration: 0.5s;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* If card and hero proportions ever differ: crop instead of stretching */
-::view-transition-image-pair(*.cs-cover) {
+::view-transition-image-pair(*.case-study-cover) {
   overflow: clip;
   border-radius: var(--radius);
 }
 
-::view-transition-old(*.cs-cover),
-::view-transition-new(*.cs-cover) {
+::view-transition-old(*.case-study-cover),
+::view-transition-new(*.case-study-cover) {
   height: 100%;
   object-fit: cover;
   animation-duration: 0.3s;
