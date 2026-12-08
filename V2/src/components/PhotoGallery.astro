@@ -1,10 +1,10 @@
 ---
 /* ============================================
-   PRINT TABLE — a row of photo prints on a table, draggable
+   PHOTO GALLERY — a row of photos, drawn as prints on a table, draggable
    With `develop`, a camera sits next to the table
    and the prints wait as blank papers; each shot develops the next one
-   (print-table.js). Without JS the prints are simply shown.
-   Styles: src/styles/components/print-table.css (+ camera.css for the camera)
+   (photo-gallery.js). Without JS the prints are simply shown.
+   Styles: src/styles/components/photo-gallery.css (+ camera.css for the camera)
 ============================================ */
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
@@ -25,36 +25,36 @@ const TILT = [-4, 4, -2, 2, -3];
 const LIFT = [-10, 10, -6, 6, 0];
 ---
 
-<div class:list={["print-table", { "is-develop": develop }]} data-print-table data-component="PrintTable">
+<div class:list={["photo-gallery", { "is-develop": develop }]} data-photo-gallery data-component="PhotoGallery">
   {
     develop && (
-      <div class="print-table-camera">
+      <div class="photo-gallery-controls">
         {/* Handwritten note: a drawn arrow points to the camera (decorative,
             the button already has its label). Written once in view. */}
-        <p class="print-table-hint" data-print-hint aria-hidden="true">
-          <svg class="print-table-hint-arrow" viewBox="0 0 44 48">
+        <p class="photo-gallery-hint" data-photo-gallery-hint aria-hidden="true">
+          <svg class="photo-gallery-arrow" viewBox="0 0 44 48">
             <path pathLength="1" d="M42 9 C31 2 15 5 12 19 C10 28 13 35 18 41" />
             <path pathLength="1" d="M10.5 35.5 L18 41.5 L21.5 32" />
           </svg>
-          <span class="print-table-hint-text">
+          <span class="photo-gallery-note">
             <span class="en">click to print</span>
             <span class="fr">cliquez pour imprimer</span>
           </span>
         </p>
-        <Camera class="print-table-trigger" data-print-camera />
-        <p class="print-table-count text-meta" data-print-count />
+        <Camera class="photo-gallery-camera" data-photo-gallery-camera />
+        <p class="photo-gallery-count text-meta" data-photo-gallery-count />
       </div>
     )
   }
 
-  <ul class="print-table-surface">
+  <ul class="photo-gallery-list">
     {photos.map((src, i) => (
       <li
-        class="print-table-print"
-        data-print
+        class="photo-gallery-item"
+        data-photo-gallery-item
         style={`--rotation: ${TILT[i % TILT.length]}deg; --lift: ${LIFT[i % LIFT.length]}px`}
       >
-        <span class="print-table-photo">
+        <span class="photo-gallery-photo">
           <Image
             src={src}
             alt=""

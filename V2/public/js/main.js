@@ -16,7 +16,7 @@ import { initCarousel } from './carousel.js';
 import { initDoubleExposure } from './double-exposure.js';
 import { initPhotoActions } from './photo-actions.js';
 import { initComponentSpec } from './component-spec.js';
-import { initPrintTable } from './print-table.js';
+import { initPhotoGallery } from './photo-gallery.js';
 import { initPostcards } from './postcard.js';
 import { initBeforeAfter } from './before-after.js';
 import { initSliderWheel } from './slider-wheel.js';
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDoubleExposure();
   initPhotoActions();
   initComponentSpec();
-  initPrintTable();
+  initPhotoGallery();
   initPostcards();
 
   // Case studies

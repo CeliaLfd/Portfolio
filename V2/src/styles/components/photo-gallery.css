@@ -1,5 +1,5 @@
 /* ============================================
-   PRINT TABLE (src/components/PrintTable.astro, public/js/print-table.js)
+   PHOTO GALLERY (src/components/PhotoGallery.astro, public/js/photo-gallery.js)
    1. Layout: camera (develop mode) + table
    2. Table: a centered row with the same space above and below the prints
    3. Prints: --rotation tilt, --lift offset (symmetric), --offset-x / --offset-y drag.
@@ -8,33 +8,33 @@
 
 /* ---------- 1. Layout ---------- */
 
-.print-table {
-  --develop-duration: 300ms; /* paper turning white + blur clearing */
+.photo-gallery {
+  --duration-develop: 300ms; /* paper turning white + blur clearing */
   display: grid;
   gap: var(--space-4);
 }
 
 @media (min-width: 750px) {
-  .print-table.is-develop {
+  .photo-gallery.is-develop {
     grid-template-columns: minmax(200px, auto) minmax(0, 1fr);
     align-items: center;
   }
 }
 
-.print-table-camera {
+.photo-gallery-controls {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-1);
 }
 
-.print-table-trigger {
+.photo-gallery-camera {
   width: 120px;
   height: 92px;
 }
 
 /* Handwritten note above the camera: the arrow lands on top of it */
-.print-table-hint {
+.photo-gallery-hint {
   display: flex;
   align-items: flex-start;
   gap: var(--space-0);
@@ -44,7 +44,7 @@
   pointer-events: none;
 }
 
-.print-table-hint-arrow {
+.photo-gallery-arrow {
   flex: none;
   width: 44px;
   height: 48px;
@@ -56,7 +56,7 @@
   stroke-linejoin: round;
 }
 
-.print-table-hint-text {
+.photo-gallery-note {
   max-width: 6.5em;
   font-family: var(--hand);
   font-size: var(--font-size-24);
@@ -65,40 +65,40 @@
   rotate: -4deg;
 }
 
-/* Once in view (print-table.js): the note writes itself, then the arrow is
+/* Once in view (photo-gallery.js): the note writes itself, then the arrow is
    drawn toward the camera, then its head */
 @media (prefers-reduced-motion: no-preference) {
-  .has-js .print-table-hint-text { clip-path: inset(-0.4em 100% -0.4em -0.4em); }
+  .has-js .photo-gallery-note { clip-path: inset(-0.4em 100% -0.4em -0.4em); }
 
-  .has-js .print-table-hint-arrow path {
+  .has-js .photo-gallery-arrow path {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
   }
 
-  .has-js .print-table-hint.is-drawn .print-table-hint-text {
+  .has-js .photo-gallery-hint.is-drawn .photo-gallery-note {
     clip-path: inset(-0.4em);
     transition: clip-path 0.6s ease-in-out;
   }
 
-  .has-js .print-table-hint.is-drawn .print-table-hint-arrow path {
+  .has-js .photo-gallery-hint.is-drawn .photo-gallery-arrow path {
     stroke-dashoffset: 0;
     transition: stroke-dashoffset 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s;
   }
 
-  .has-js .print-table-hint.is-drawn .print-table-hint-arrow path + path {
+  .has-js .photo-gallery-hint.is-drawn .photo-gallery-arrow path + path {
     transition-duration: 0.2s;
     transition-delay: 0.95s;
   }
 }
 
-.print-table-count {
+.photo-gallery-count {
   min-height: 1lh;
   color: var(--muted);
 }
 
 /* ---------- 2. Table ---------- */
 
-.print-table-surface {
+.photo-gallery-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -113,9 +113,9 @@
 
 /* ---------- 3. Prints ---------- */
 
-.print-table-print {
-  --paper-blank: color-mix(in srgb, var(--surface), var(--ink) 8%);
-  --photo-blank: color-mix(in srgb, var(--surface), var(--ink) 14%);
+.photo-gallery-item {
+  --color-paper-blank: color-mix(in srgb, var(--surface), var(--ink) 8%);
+  --color-photo-blank: color-mix(in srgb, var(--surface), var(--ink) 14%);
   position: relative;
   flex: 0 0 19%;
   margin-inline: -0.5%; /* prints overlap a little, like on a table */
@@ -129,21 +129,21 @@
 }
 
 @media (max-width: 749px) {
-  .print-table-print {
+  .photo-gallery-item {
     flex-basis: 30%;
     padding: 2% 2% 8%;
   }
 }
 
-.print-table-print:active { cursor: grabbing; }
+.photo-gallery-item:active { cursor: grabbing; }
 
-.print-table-photo {
+.photo-gallery-photo {
   display: block;
   aspect-ratio: 4 / 5;
-  background: var(--photo-blank);
+  background: var(--color-photo-blank);
 }
 
-.print-table-print img {
+.photo-gallery-item img {
   display: block;
   width: 100%;
   height: 100%;
@@ -154,32 +154,28 @@
 /* ---------- 4. Develop ---------- */
 
 /* With JS, prints wait as blank papers until a shot develops them */
-.has-js .is-develop .print-table-print:not(.is-out) {
-  background: var(--paper-blank);
+.has-js .is-develop .photo-gallery-item:not(.is-out) {
+  background: var(--color-paper-blank);
   box-shadow: none;
   cursor: default;
   touch-action: auto; /* not draggable yet: leave touch scrolling alone */
 }
 
-.has-js .is-develop .print-table-print:not(.is-out) img { opacity: 0; }
+.has-js .is-develop .photo-gallery-item:not(.is-out) img { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* The paper turns white while the image comes up, blur clearing */
-  .has-js .is-develop .print-table-print {
-    transition: background-color var(--develop-duration) ease, box-shadow var(--develop-duration) ease;
+  .has-js .is-develop .photo-gallery-item {
+    transition: background-color var(--duration-develop) ease, box-shadow var(--duration-develop) ease;
   }
 
-  .has-js .is-develop .print-table-print.is-out img {
-    animation: print-develop var(--develop-duration) ease-out;
+  .has-js .is-develop .photo-gallery-item.is-out img {
+    animation: photo-gallery-develop var(--duration-develop) ease-out;
   }
 }
 
-@keyframes print-develop {
+@keyframes photo-gallery-develop {
   0% { opacity: 0; filter: grayscale(1) brightness(1.8) blur(3px); }
   40% { opacity: 0.6; filter: grayscale(0.7) brightness(1.35) blur(1px); }
   100% { opacity: 1; filter: none; }
-}
-
-@keyframes print-caption {
-  from { opacity: 0; }
 }

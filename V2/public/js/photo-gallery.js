@@ -1,18 +1,18 @@
 /* ============================================
-   PRINT TABLE (src/components/PrintTable.astro, src/styles/components/print-table.css)
-   - With a camera (data-print-camera): blank papers, each shot develops the
-     next one (print-table-develop.js)
+   PHOTO GALLERY (src/components/PhotoGallery.astro, src/styles/components/photo-gallery.css)
+   - With a camera (data-photo-gallery-camera): blank papers, each shot develops the
+     next one (photo-gallery-develop.js)
    - Without: the prints are already there
    Either way, a print can be dragged around and comes to the front.
 ============================================ */
 
-import { createDevelop, makeDraggable } from './print-table-develop.js';
+import { createDevelop, makeDraggable } from './photo-gallery-develop.js';
 import { setupCamera } from './camera.js';
 
-export function initPrintTable() {
-  document.querySelectorAll('[data-print-table]').forEach((table) => {
-    const prints = [...table.querySelectorAll('[data-print]')];
-    const camera = table.querySelector('[data-print-camera]');
+export function initPhotoGallery() {
+  document.querySelectorAll('[data-photo-gallery]').forEach((table) => {
+    const prints = [...table.querySelectorAll('[data-photo-gallery-item]')];
+    const camera = table.querySelector('[data-photo-gallery-camera]');
     if (!prints.length) return;
 
     if (!camera) {
@@ -22,10 +22,10 @@ export function initPrintTable() {
       return;
     }
 
-    const hint = table.querySelector('[data-print-hint]');
+    const hint = table.querySelector('[data-photo-gallery-hint]');
     if (hint) drawWhenSeen(hint);
 
-    const count = table.querySelector('[data-print-count]');
+    const count = table.querySelector('[data-photo-gallery-count]');
     const develop = createDevelop({ prints, count });
 
     develop.renderCount();

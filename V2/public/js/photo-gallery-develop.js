@@ -1,5 +1,5 @@
 /* ============================================
-   DEVELOP PRINTS — used by the home print table (print-table.js)
+   PHOTO GALLERY DEVELOP — used by the photo gallery (photo-gallery.js)
    - createDevelop: a set of blank prints; shoot() develops the next one
      (class is-out), renderCount() writes how many are left
    - makeDraggable: a print follows the pointer; offset kept in --offset-x / --offset-y
