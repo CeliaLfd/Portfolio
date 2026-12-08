@@ -84,12 +84,13 @@
     "text-body-large", "text-body", "text-subtitle", "text-body-small",
     "text-label", "text-caption", "text-caption-small", "text-overline",
     "text-meta", "text-meta-small",
-    "text-accent", "text-muted"
+    "text-accent", "text-emphasis", "text-muted"
   ],
 
   "cssComponents": [
     "back-link", "case-study-header", "chapter", "subsection", "pull-quote",
-    "screenshot", "screenshots", "cards", "video-control", "odometer", "link"
+    "screenshot", "screenshots", "cards", "video-control", "odometer", "link",
+    "scale-band", "timeline"
   ],
 
   "keptNames": [],
@@ -98,7 +99,7 @@
     "photo-actions", "contact-card", "camera", "engineer", "component-spec",
     "site-logo", "language-toggle", "view-switch",
     "home-statement", "home-role", "link",
-    "cs-de-scale-num", "cs-de-scale-x", "cs-ds-part-num", "audit-tour-pin",
+    "scale-band-number", "scale-band-multiplier", "cs-ds-part-num", "audit-tour-pin",
     "photo-gallery-note", "image-viewer-close"
   ],
 

@@ -52,7 +52,8 @@
 @import './pages/fun.css';
 
 /* Blocks of one case study */
-@import './components/data-explorer/cs-dataexplorer-scale.css';
+@import './components/data-explorer/scale-band.css';
+@import './components/data-explorer/timeline.css';
 @import './components/data-explorer/cs-dataexplorer-needs.css';
 @import './components/data-explorer/cs-dataexplorer-interviews.css';
 @import './components/data-explorer/cs-dataexplorer-workshop.css';

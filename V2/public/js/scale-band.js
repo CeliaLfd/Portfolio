@@ -30,8 +30,8 @@ export function initScaleBand() {
   }
 
   bands.forEach((band) => {
-    const before = band.querySelector('[data-side="before"]');
-    const after = band.querySelector('[data-side="after"]');
+    const before = band.querySelector('[data-scale-band-side="before"]');
+    const after = band.querySelector('[data-scale-band-side="after"]');
     const x = band.querySelector('[data-scale-band-multiplier]');
     const rollBefore = [...before.querySelectorAll('[data-count]')].map(counter);
     const rollAfter = [...after.querySelectorAll('[data-count]')].map(counter);

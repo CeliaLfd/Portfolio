@@ -220,16 +220,16 @@ const steps: {
             </div>
           </div>
           <div class="chapter-body">
-            <div class="cs-de-scale-band" data-scale-band>
-              <div class="cs-de-scale-col" data-side="before">
-                <p class="cs-label text-overline">
+            <div class="scale-band" data-scale-band>
+              <div class="scale-band-column" data-scale-band-side="before">
+                <p class="scale-band-label text-overline">
                   <span class="en">Before</span>
                   <span class="fr">Avant</span>
                 </p>
-                <div class="cs-de-scale-grid" data-scale-band-grid aria-hidden="true">
+                <div class="scale-band-grid" data-scale-band-grid aria-hidden="true">
                   {cells.map((i) => <span class:list={{ "is-on": i < 10 }} />)}
                 </div>
-                <p class="cs-de-scale-num">
+                <p class="scale-band-number">
                   <span class="en" data-count="2000" data-locale="en-US"
                     >2,000</span
                   >
@@ -237,7 +237,7 @@ const steps: {
                     >2&nbsp;000</span
                   >
                 </p>
-                <p class="cs-de-scale-cap text-caption">
+                <p class="scale-band-caption text-caption">
                   <span class="en"
                     >curated datasets, the catalog the explorer was built for</span
                   >
@@ -247,22 +247,22 @@ const steps: {
                   >
                 </p>
               </div>
-              <div class="cs-de-scale-mid">
-                <p class="cs-de-scale-x" data-scale-band-multiplier>10×</p>
-                <p class="cs-de-scale-cap text-caption">
+              <div class="scale-band-middle">
+                <p class="scale-band-multiplier" data-scale-band-multiplier>10×</p>
+                <p class="scale-band-caption text-caption">
                   <span class="en">more datasets<br />to handle</span>
                   <span class="fr">de datasets<br />à accueillir</span>
                 </p>
               </div>
-              <div class="cs-de-scale-col" data-side="after">
-                <p class="cs-label text-overline">
+              <div class="scale-band-column" data-scale-band-side="after">
+                <p class="scale-band-label text-overline">
                   <span class="en">New data strategy</span>
                   <span class="fr">Nouvelle stratégie data</span>
                 </p>
-                <div class="cs-de-scale-grid" data-scale-band-grid aria-hidden="true">
+                <div class="scale-band-grid" data-scale-band-grid aria-hidden="true">
                   {cells.map(() => <span class="is-on" />)}
                 </div>
-                <p class="cs-de-scale-num">
+                <p class="scale-band-number">
                   <span
                     class="en"
                     data-count="20000"
@@ -276,7 +276,7 @@ const steps: {
                     data-suffix="+">20&nbsp;000+</span
                   >
                 </p>
-                <p class="cs-de-scale-cap text-caption">
+                <p class="scale-band-caption text-caption">
                   <span class="en"
                     >datasets made available, unreviewed included</span
                   >
@@ -290,34 +290,34 @@ const steps: {
               <span class="en"
                 >An explorer <span class="text-accent"
                   >built for 2,000 curated datasets</span
-                ><span class="cs-accent">&nbsp;now had to handle 20,000+.</span
+                ><span class="text-emphasis">&nbsp;now had to handle 20,000+.</span
                 ></span
               >
               <span class="fr"
                 >Un explorer <span class="text-accent"
                   >pensé pour 2&nbsp;000 datasets curés
                 </span>
-                <span class="cs-accent"
+                <span class="text-emphasis"
                   >&nbsp;devait désormais en accueillir plus de 20&nbsp;000.</span
                 ></span
               >
             </p>
           </div>
-          <div class="cs-de-timeline" data-timeline>
-            <ol class="cs-de-timeline-cards">
+          <div class="timeline" data-timeline>
+            <ol class="timeline-list">
               {
                 steps.map((s, i) => (
-                  <li class="cs-de-timeline-card" style={`--index:${i}`}>
-                    <div class="cs-de-timeline-card-top">
-                      <span class="cs-de-timeline-icon" aria-hidden="true">
+                  <li class="timeline-item" style={`--index:${i}`}>
+                    <div class="timeline-header">
+                      <span class="timeline-icon" aria-hidden="true">
                         <Icon name={s.icon} />
                       </span>
                     </div>
-                    <h3 class="cs-de-timeline-title text-title-small">
+                    <h3 class="timeline-title text-title-small">
                       <span class="en">{s.en.title}</span>
                       <span class="fr">{s.fr.title}</span>
                     </h3>
-                    <p class="text-body-small cs-de-timeline-text">
+                    <p class="text-body-small timeline-text">
                       <span class="en">{s.en.text}</span>
                       <span class="fr">{s.fr.text}</span>
                     </p>

@@ -167,6 +167,11 @@
   color: var(--ink);
 }
 
+/* Accent color: the punchline of a statement, stronger than text-accent */
+.text-emphasis {
+  color: var(--accent);
+}
+
 .text-muted {
   color: var(--muted);
 }
