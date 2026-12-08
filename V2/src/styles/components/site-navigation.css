@@ -42,8 +42,10 @@
 
 .site-navigation a:hover { color: var(--accent); }
 
-/* Current page or section in view: a thin bar under the text */
-.site-navigation a[aria-current]::after {
+/* Current page or section in view: a thin bar under the text.
+   Every link has it, folded: it draws from the left when the link becomes
+   current, and leaves to the right when it stops being current. */
+.site-navigation a::after {
   content: "";
   position: absolute;
   left: 0;
@@ -52,6 +54,17 @@
   height: var(--bar-height);
   border-radius: 1px;
   background: currentColor;
+  scale: 0 1;
+  transform-origin: right;
+}
+
+.site-navigation a[aria-current]::after {
+  scale: 1;
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-navigation a::after { transition: scale var(--duration-slow) ease-out; }
 }
 
 /* The drop (site-navigation.js): pulls away from the bar like water, travels to the
