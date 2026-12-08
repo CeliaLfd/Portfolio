@@ -13,7 +13,7 @@ import PencilLoop from "../components/PencilLoop.astro";
 import PrintTable from "../components/PrintTable.astro";
 import Postcard from "../components/Postcard.astro";
 import CaseStudyCard from "../components/CaseStudyCard.astro";
-import SectionHead from "../components/SectionHead.astro";
+import SectionHeader from "../components/SectionHeader.astro";
 import TwoHats from "../components/TwoHats.astro";
 import Layout from "../layouts/Layout.astro";
 import { asset } from "../lib/asset";
@@ -143,7 +143,7 @@ const jobs = [
     <!-- 03 · Two hats: one component, designed (Figma) and built (live) -->
     <section class="home-section" id="hats" data-frame="03">
       <div class="container">
-        <SectionHead number="03A" titleEn="Two hats" titleFr="Deux casquettes" />
+        <SectionHeader number="03A" titleEn="Two hats" titleFr="Deux casquettes" />
         <p class="home-hats-title text-display">
           <span class="en">I design it. <span class="is-code">I build it.</span></span>
           <span class="fr">Je le conçois. <span class="is-code">Je le code.</span></span>
@@ -170,7 +170,7 @@ const jobs = [
     <!-- 04 · Experience -->
     <section class="home-section is-card" id="experience" data-frame="04">
       <div class="container">
-        <SectionHead number="04A" titleEn="Experience" titleFr="Parcours" countEn="2016 → 2026" />
+        <SectionHeader number="04A" titleEn="Experience" titleFr="Parcours" countEn="2016 → 2026" />
         <ExperienceRuler jobs={jobs} />
       </div>
     </section>
@@ -178,7 +178,7 @@ const jobs = [
     <!-- 05 · Off frame: photography, the personal touch -->
     <section class="home-section" id="off" data-frame="05">
       <div class="container">
-        <SectionHead number="05A" titleEn="Off frame" titleFr="Hors cadre" />
+        <SectionHeader number="05A" titleEn="Off frame" titleFr="Hors cadre" />
         <p class="home-lead text-body-large">
           <span class="en">When I'm not designing, I'm behind a camera. Take a shot to develop a print.</span>
           <span class="fr">Quand je ne conçois pas, je suis derrière un appareil photo. Déclenchez pour développer un tirage.</span>

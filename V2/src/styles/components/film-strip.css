@@ -29,12 +29,6 @@
 .film-strip::before { top: var(--space-1); }
 .film-strip::after { bottom: var(--space-1); }
 
-.film-strip .section-head-number { color: var(--accent-film); }
-.film-strip .section-head-count { color: var(--border); }
-
-/* The title stays closer to its frames than to the edge */
-.film-strip .section-head { margin-bottom: var(--space-4); }
-
 .film-strip-track {
   display: flex;
   gap: var(--space-4);

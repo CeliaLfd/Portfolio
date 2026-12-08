@@ -1,0 +1,35 @@
+---
+/* ============================================
+   SECTION HEADER — number, title, optional count
+   - inverse: on a dark background (Carousel)
+   - compact: closer to the content below (Carousel)
+   Styles: src/styles/components/section-header.css
+============================================ */
+interface Props {
+  number: string;
+  titleEn: string;
+  titleFr: string;
+  countEn?: string;
+  countFr?: string;
+  inverse?: boolean;
+  compact?: boolean;
+}
+
+const { number, titleEn, titleFr, countEn, countFr, inverse = false, compact = false } = Astro.props;
+---
+
+<div class:list={["section-header", { "section-header-inverse": inverse, "section-header-compact": compact }]} data-component="SectionHeader">
+  <span class="section-header-number text-meta" aria-hidden="true">▸ {number}</span>
+  <h2 class="section-header-title text-title">
+    <span class="en">{titleEn}</span>
+    <span class="fr">{titleFr}</span>
+  </h2>
+  {
+    countEn && (
+      <p class="section-header-count text-meta">
+        <span class="en">{countEn}</span>
+        <span class="fr">{countFr ?? countEn}</span>
+      </p>
+    )
+  }
+</div>

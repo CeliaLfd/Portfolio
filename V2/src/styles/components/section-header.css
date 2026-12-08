@@ -1,0 +1,30 @@
+/* ============================================
+   SECTION HEADER (src/components/SectionHeader.astro)
+   Variants: inverse (dark background), compact (closer to the content).
+============================================ */
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.section-header-number {
+  color: var(--accent-darker);
+}
+
+.section-header-count {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.section-header-compact { margin-bottom: var(--space-4); }
+
+.section-header-inverse .section-header-number { color: var(--accent-film); }
+.section-header-inverse .section-header-count { color: var(--border); }
+
+@media (max-width: 749px) {
+  .section-header-count { display: none; }
+}
