@@ -38,6 +38,7 @@ const ALBUMS = [
 
 const CHECK = "M4.5 10.5l3.5 3.5 7.5-8";
 const CLOSE = "M5 5l10 10M15 5 5 15";
+const isSavePanel = mode === "save";
 ---
 
 <div
@@ -47,7 +48,7 @@ const CLOSE = "M5 5l10 10M15 5 5 15";
   aria-hidden={live ? undefined : "true"}
   inert={!live}
 >
-  <div class:list={["photo-actions-surface", { "is-open": mode === "save" }]} data-photo-actions-surface>
+  <div class:list={["photo-actions-surface", { "is-open": isSavePanel }]} data-photo-actions-surface>
     {
       mode !== "save" && (
         <div class="photo-actions-view photo-actions-bar is-active" data-photo-actions-bar data-photo-actions-view="bar" role="toolbar" aria-label="Photo actions">

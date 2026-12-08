@@ -22,9 +22,12 @@ const {
   textEn,
   textFr,
 } = Astro.props;
+
+const isQuiet = variant === "quiet";
+const isPrimary = variant === "primary";
 ---
 
-<div class:list={["card", { "card-quiet": variant === "quiet", "card-primary": variant === "primary" }]} data-component="Card">
+<div class:list={["card", { "card-quiet": isQuiet, "card-primary": isPrimary }]} data-component="Card">
   <div class="stack gap-1">
     {
       titleEn && (
