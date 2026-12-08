@@ -36,7 +36,7 @@ function initFadeIn(page) {
 /* ---------- 2. Frame counter ---------- */
 
 function initFrameCounter(page) {
-  const counter = page.querySelector('[data-fun-frames-count]');
+  const counter = page.querySelector('[data-fun-number]');
   const radios = page.querySelectorAll('[data-fun-filter] input[type="radio"]');
   const photos = [...page.querySelectorAll('[data-fun-photo]')];
   if (!counter || !radios.length) return;
@@ -54,7 +54,7 @@ function initFrameCounter(page) {
   render(photos.length);
   // Live region set after the first render, so nothing is announced on load;
   // the whole line is read ("7 frames"), not just the number
-  const line = counter.closest('[data-fun-frames]') || counter;
+  const line = counter.closest('[data-fun-counter]') || counter;
   line.setAttribute('aria-live', 'polite');
   line.setAttribute('aria-atomic', 'true');
   radios.forEach((radio) =>
@@ -85,7 +85,7 @@ function initAutofocus(page) {
   // Mouse only: no cursor to replace on touch screens
   if (!frame || !grid || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-  page.classList.add('has-af');
+  page.classList.add('has-autofocus');
   let x = 0;
   let y = 0;
   let raf = 0;
@@ -110,13 +110,13 @@ function initAutofocus(page) {
   grid.querySelectorAll('[data-fun-photo] img').forEach((img) => {
     img.addEventListener('pointerenter', () => {
       clearTimers();
-      frame.className = 'fun-af is-visible is-hunting';
-      timers.push(setTimeout(() => (frame.className = 'fun-af is-visible'), 180));
-      timers.push(setTimeout(() => (frame.className = 'fun-af is-visible is-locked'), 420));
+      frame.className = 'fun-autofocus is-visible is-hunting';
+      timers.push(setTimeout(() => (frame.className = 'fun-autofocus is-visible'), 180));
+      timers.push(setTimeout(() => (frame.className = 'fun-autofocus is-visible is-locked'), 420));
     });
     img.addEventListener('pointerleave', () => {
       clearTimers();
-      frame.className = 'fun-af';
+      frame.className = 'fun-autofocus';
     });
   });
 }
