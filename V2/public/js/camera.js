@@ -1,5 +1,5 @@
 /* ============================================
-   CAMERA GLYPH (src/components/CameraGlyph.astro, src/styles/components/camera.css)
+   CAMERA (src/components/Camera.astro, src/styles/components/camera.css)
    setupCamera(button, { onShot }):
    hover half-closes the aperture; click presses the shutter, closes the
    aperture, fires the flash, calls onShot(), then reopens.
@@ -11,11 +11,11 @@ const easeOut = (k) => 1 - (1 - k) ** 3;
 const easeInOut = (k) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
 
 export function setupCamera(button, { onShot } = {}) {
-  const svg = button?.querySelector('[data-camera-glyph]');
-  const blades = button ? [...button.querySelectorAll('[data-blade]')] : [];
+  const svg = button?.querySelector('[data-camera-icon]');
+  const blades = button ? [...button.querySelectorAll('[data-camera-blade]')] : [];
   if (!svg || blades.length !== 6) return;
 
-  // Geometry comes from CameraGlyph.astro, so both sides stay in sync
+  // Geometry comes from Camera.astro, so both sides stay in sync
   const cx = Number(svg.dataset.cx);
   const cy = Number(svg.dataset.cy);
   const housing = Number(svg.dataset.housing);

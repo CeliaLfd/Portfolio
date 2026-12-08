@@ -1,11 +1,11 @@
 /* ============================================
-   CAMERA GLYPH (src/components/CameraGlyph.astro, public/js/camera.js)
-   Line camera drawn like a letter: currentColor, only the flash is in accent.
-   The trigger button (.camera-trigger) gets is-pressed / is-flashing.
-   Sizing is left to the page (fun.css, print-table.css).
+   CAMERA (src/components/Camera.astro, public/js/camera.js)
+   A button drawn as a line camera, like a letter: currentColor, only the
+   flash is in accent. It gets is-pressed / is-flashing.
+   Its parent sizes it (fun.css, photo-gallery.css).
 ============================================ */
 
-.camera-trigger {
+.camera {
   padding: 0;
   border: 0;
   font: inherit; /* buttons don't inherit the font size: em follows the context */
@@ -14,13 +14,13 @@
   cursor: pointer;
 }
 
-.camera-trigger:focus-visible {
+.camera:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: var(--space-0);
   border-radius: var(--radius);
 }
 
-.camera-glyph {
+.camera-icon {
   display: block;
   width: 100%;
   height: 100%;
@@ -55,28 +55,28 @@
 .camera-ring,
 .camera-ray,
 .camera-glow,
-.camera-button {
+.camera-shutter {
   transform-box: fill-box;
   transform-origin: center;
 }
 
 /* The flash window lights up while flashing (reset by camera.js after 1 s) */
-.camera-trigger.is-flashing .camera-flash { fill: var(--accent); }
+.camera.is-flashing .camera-flash { fill: var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Hover turns the focus ring (the aperture is tweened by camera.js) */
   .camera-ring { transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
-  .camera-button { transition: transform 0.1s ease; }
+  .camera-shutter { transition: transform 0.1s ease; }
   .camera-flash { transition: fill 0.1s ease; }
 
-  .camera-trigger:hover .camera-ring { transform: rotate(45deg); }
+  .camera:hover .camera-ring { transform: rotate(45deg); }
 
   /* Click: shutter button down, then the flash bursts out of its window */
-  .camera-trigger.is-pressed .camera-button { transform: translateY(2.5px); }
-  .camera-trigger.is-flashing .camera-ray {
+  .camera.is-pressed .camera-shutter { transform: translateY(2.5px); }
+  .camera.is-flashing .camera-ray {
     animation: camera-ray 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
   }
-  .camera-trigger.is-flashing .camera-glow {
+  .camera.is-flashing .camera-glow {
     animation: camera-glow 0.45s ease-out forwards;
   }
 }

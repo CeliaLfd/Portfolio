@@ -31,7 +31,7 @@
 }
 
 /* Camera button: glyph and states in camera.css, size follows the title */
-.fun-cam {
+.fun-camera {
   flex: none;
   display: grid;
   place-items: center;
