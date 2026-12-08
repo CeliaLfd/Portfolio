@@ -16,15 +16,6 @@
   }
 }
 
-.goals-label {
-  margin: 0 0 var(--space-1);
-}
-
-.goals-label::before {
-  content: "\2192\00a0";
-  color: var(--accent);
-}
-
 .goals-list {
   margin: 0;
   padding: 0;
