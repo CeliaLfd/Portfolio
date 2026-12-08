@@ -1,16 +1,16 @@
 /* ============================================
-   PENCIL LOOP (src/components/PencilLoop.astro, public/js/pencil-loop.js)
+   HIGHLIGHT (src/components/Highlight.astro, public/js/highlight.js)
    The SVG stretches with the text and its stroke keeps a constant width
    (non-scaling-stroke), so the dash length is measured on screen by
-   pencil-loop.js and stored in --length for the draw-on effect.
+   highlight.js and stored in --length for the draw-on effect.
 ============================================ */
 
-.pencil-loop {
+.highlight {
   position: relative;
   display: inline-block;
 }
 
-.pencil-loop svg {
+.highlight svg {
   position: absolute;
   inset: -30% -12%;
   width: 124%;
@@ -19,7 +19,7 @@
   pointer-events: none;
 }
 
-.pencil-loop path {
+.highlight path {
   fill: none;
   stroke: var(--accent);
   stroke-width: 2.6;
@@ -29,12 +29,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .has-js .pencil-loop path {
+  .has-js .highlight path {
     stroke-dasharray: calc(var(--length, 3000) * 1px);
     stroke-dashoffset: calc(var(--length, 3000) * 1px);
   }
 
-  .has-js .pencil-loop.is-drawn path {
+  .has-js .highlight.is-drawn path {
     stroke-dashoffset: 0;
     transition: stroke-dashoffset 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   }

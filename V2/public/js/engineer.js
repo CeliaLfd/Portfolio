@@ -11,7 +11,7 @@
 
 const KEY = 'portfolio-reading';
 // Small pieces named on hover only: the view stays light
-const ATOMS = ['Button', 'SectionHeader', 'PencilLoop', 'Camera', 'Icon'];
+const ATOMS = ['Button', 'SectionHeader', 'Highlight', 'Camera', 'Icon'];
 
 const root = document.documentElement;
 const isEngineer = () => root.dataset.reading === 'engineer';

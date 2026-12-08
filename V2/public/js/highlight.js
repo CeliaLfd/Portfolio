@@ -1,12 +1,12 @@
 /* ============================================
-   PENCIL LOOP (src/components/PencilLoop.astro, src/styles/components/pencil-loop.css)
+   HIGHLIGHT (src/components/Highlight.astro, src/styles/components/highlight.css)
    The loop stretches with its text and keeps a constant stroke width, so
    its dash length lives in screen pixels: measure it on screen (--length),
    then draw it once the text is in view.
 ============================================ */
 
-export function initPencilLoops() {
-  const loops = [...document.querySelectorAll('[data-pencil-loop]')];
+export function initHighlights() {
+  const loops = [...document.querySelectorAll('[data-highlight]')];
   if (!loops.length) return;
 
   const measure = () =>

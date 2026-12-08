@@ -10,7 +10,7 @@ import { initFrameCounter } from './frame-counter.js';
 import { initBackLink } from './back-link.js';
 import { initReveal } from './reveal.js';
 import { initPlayOnView } from './play-on-view.js';
-import { initPencilLoops } from './pencil-loop.js';
+import { initHighlights } from './highlight.js';
 import { initCursorLabel } from './cursor-label.js';
 import { initCarousel } from './carousel.js';
 import { initDoubleExposure } from './double-exposure.js';
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Home
   initFrameCounter();
-  initPencilLoops();
+  initHighlights();
   initCursorLabel();
   initCarousel();
   initDoubleExposure();
