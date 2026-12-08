@@ -1,45 +1,29 @@
 /* ============================================
-   CARD
-   Styles :
-    - filled
-    - Hollow
+   CARD (src/components/Card.astro)
+   Variants: quiet (outlined), primary (tinted with the accent).
+   --color-divider: the line between its summary items (summary-item.css).
 ============================================ */
 
 .card {
+  --color-divider: var(--background);
   border: 1px solid transparent;
   border-radius: var(--radius);
   padding: var(--space-4);
-}
-
-.card.filled {
   background: var(--surface);
 }
 
-.card.hollow {
+.card-quiet {
+  --color-divider: var(--border);
   background: var(--background-card);
   border-color: var(--border);
 }
 
-.card.accent {
+.card-primary {
   background: color-mix(in srgb, var(--accent) 7%, var(--background));
 }
 
-.card-heading-legend {
+.card-subtitle {
   color: var(--muted);
   font-style: italic;
   margin-left: var(--space-1);
-}
-
-.card-section + .card-section {
-  border-top: 1px solid var(--background);
-  margin-top: var(--space-3);
-  padding-top: var(--space-3);
-}
-
-.card.hollow .card-section + .card-section {
-  border-top-color: var(--border);
-}
-
-.card-section-label {
-  margin-top: var(--space-0);
 }

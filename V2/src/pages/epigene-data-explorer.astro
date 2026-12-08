@@ -2,7 +2,7 @@
 import { asset } from "../lib/asset";
 import Layout from "../layouts/Layout.astro";
 import Card from "../components/Card.astro";
-import CardSection from "../components/CardSection.astro";
+import SummaryItem from "../components/SummaryItem.astro";
 import ImageViewer from "../components/ImageViewer.astro";
 import Icon from "../components/Icon.astro";
 import Button from "../components/Button.astro";
@@ -109,23 +109,23 @@ const steps: {
             textFr="mCUBE est une plateforme d'oncologie de précision. Elle rassemble des données omiques en oncologie dans une ressource unifiée, offrant aux équipes R&D une lecture fine de la biologie tumorale. Le Data Explorer est la porte d'entrée de mCUBE : l'espace où les chercheurs explorent, filtrent et évaluent les datasets omiques."
           />
           <Card titleEn="Details" titleFr="Détails">
-            <CardSection
+            <SummaryItem
               textEn="Product Designer ∙ Frontend Engineer"
               captionEn="Role"
               captionFr="Rôle"
             />
-            <CardSection
+            <SummaryItem
               textEn="Figma ∙ FigJam ∙ React.js ∙ ReScript"
               captionEn="Tools / Stack"
               captionFr="Outils / Stack"
             />
-            <CardSection
+            <SummaryItem
               textEn="1 PM ∙ 1 designer (me) ∙ 2 front-end engineers (incl. me) ∙ 1 back-end engineer ∙ 3 domain experts"
               textFr="1 PM ∙ 1 designeuse (moi) ∙ 2 développeurs front-end (dont moi) ∙ 1 développeur back-end ∙ 3 experts métier"
               captionEn="Team"
               captionFr="Équipe"
             />
-            <CardSection
+            <SummaryItem
               textEn="Product Strategy ∙ Workshop Facilitation ∙ Prototyping ∙ Information Architecture ∙ Front-end development"
               textFr="Stratégie produit ∙ Animation de workshop ∙ Prototypage ∙ Architecture de l'information ∙ Développement Front-end"
               captionEn="Scope"
@@ -134,19 +134,19 @@ const steps: {
         </div>
         <div class="cs-summary-col">
           <Card>
-            <CardSection
+            <SummaryItem
               titleEn="Problem"
               titleFr="Problème"
               textEn="The V1 explorer exposed only a fraction of the available data, with no way to search by content, no structured filters, and no context on what a dataset contained."
               textFr="La version 1 du Data Explorer ne donnait accès qu'à une fraction des données disponibles, sans recherche par contenu, sans filtres structurés, et sans aucun contexte sur ce que contenait un dataset."
             />
-            <CardSection
+            <SummaryItem
               titleEn="Solution"
               titleFr="Solution"
               textEn="I redesigned the Data Explorer from the ground up, turning a limited, technically labeled list into a fully searchable discovery space covering 100% of Epigene's omic database."
               textFr="J'ai repensé le Data Explorer de fond en comble, transformant une liste restreinte aux labels techniques en un espace de découverte couvrant l'intégralité de la base de données omiques d'Epigene."
             />
-            <CardSection
+            <SummaryItem
               titleEn="Result"
               titleFr="Résultat"
               textEn="An explorer able to handle 10× more datasets: 20,000+, searchable by content rather than by memory, clearly split between reviewed and unreviewed, and a growing adoption after release."

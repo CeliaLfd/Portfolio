@@ -1,9 +1,10 @@
 ---
 import Bilingual from "./Bilingual.astro";
-import CardSection from "./CardSection.astro";
+import SummaryItem from "./SummaryItem.astro";
 
 interface Props {
-  variant?: "filled" | "hollow" | "accent";
+  /** quiet: outlined, primary: tinted with the accent */
+  variant?: "default" | "quiet" | "primary";
   titleEn?: string;
   titleFr?: string;
   legendEn?: string;
@@ -13,7 +14,7 @@ interface Props {
 }
 
 const {
-  variant = "filled",
+  variant = "default",
   titleEn,
   titleFr,
   legendEn,
@@ -23,21 +24,21 @@ const {
 } = Astro.props;
 ---
 
-<div class={`card ${variant}`} data-component="Card">
+<div class:list={["card", { "card-quiet": variant === "quiet", "card-primary": variant === "primary" }]} data-component="Card">
   <div class="stack gap-1">
     {
       titleEn && (
         <p class="text-title-small">
           <Bilingual en={titleEn} fr={titleFr} />
           {legendEn && (
-            <span class="card-heading-legend">
+            <span class="card-subtitle">
               <Bilingual en={legendEn} fr={legendFr} />
             </span>
           )}
         </p>
       )
     }
-    {textEn && <CardSection textEn={textEn} textFr={textFr} />}
+    {textEn && <SummaryItem textEn={textEn} textFr={textFr} />}
     <slot />
   </div>
 </div>

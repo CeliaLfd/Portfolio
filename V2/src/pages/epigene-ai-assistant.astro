@@ -2,7 +2,7 @@
 import { asset } from "../lib/asset";
 import Button from "../components/Button.astro";
 import Card from "../components/Card.astro";
-import CardSection from "../components/CardSection.astro";
+import SummaryItem from "../components/SummaryItem.astro";
 import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
 
@@ -71,23 +71,23 @@ const writingFr = [
             textFr="Data Finder est un assistant IA intégré au Data Explorer de mCUBE. Les chercheurs décrivent en langage naturel les données qu'ils cherchent, et il propose les filtres correspondants."
           />
           <Card titleEn="Details" titleFr="Détails">
-            <CardSection
+            <SummaryItem
               textEn="Product Designer ∙ Frontend Engineer"
               captionEn="Role"
               captionFr="Rôle"
             />
-            <CardSection
+            <SummaryItem
               textEn="Figma ∙ FigJam ∙ React.js ∙ ReScript"
               captionEn="Tools / Stack"
               captionFr="Outils / Stack"
             />
-            <CardSection
+            <SummaryItem
               textEn="1 PM ∙ 1 designer & front-end engineer (me) ∙ 1 back-end engineer ∙ 2 domain experts"
               textFr="1 PM ∙ 1 designeuse & développeuse front-end (moi) ∙ 1 développeur back-end ∙ 2 experts métier"
               captionEn="Team"
               captionFr="Équipe"
             />
-            <CardSection
+            <SummaryItem
               textEn="Product Design ∙ Workshop Facilitation ∙ Prototyping ∙ Front-end development"
               textFr="Product design ∙ Animation de workshop ∙ Prototypage ∙ Développement Front-end"
               captionEn="Scope"
@@ -96,19 +96,19 @@ const writingFr = [
         </div>
         <div class="cs-summary-col">
           <Card>
-            <CardSection
+            <SummaryItem
               titleEn="Problem"
               titleFr="Problème"
               textEn="With 20,000+ datasets and many scientific filters, finding the right data still meant knowing which filters to set, and how."
               textFr="Avec plus de 20 000 datasets et de nombreux filtres scientifiques, trouver les bonnes données demandait encore de savoir quels filtres régler, et comment."
             />
-            <CardSection
+            <SummaryItem
               titleEn="Solution"
               titleFr="Solution"
               textEn="I designed and built an AI assistant inside the Data Explorer: researchers describe what they need, the assistant suggests the matching filters, they refine and confirm, and the sidebar fills in for them."
               textFr={`J'ai conçu et développé un assistant IA dans le Data Explorer : les chercheurs décrivent leur besoin, l'assistant propose les filtres correspondants, ils les ajustent et les valident, et la sidebar se remplit pour eux.`}
             />
-            <CardSection
+            <SummaryItem
               titleEn="Result"
               titleFr="Résultat"
               textEn="An assistant now in production: researchers go from a plain-language question to ready-to-use filters, without knowing filter names, and keep the final say on every suggestion."

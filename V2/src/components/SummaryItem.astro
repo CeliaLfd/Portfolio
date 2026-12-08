@@ -1,4 +1,9 @@
 ---
+/* ============================================
+   SUMMARY ITEM — one entry of a case study summary card: an optional
+   title, a text, an optional caption (Role, Team…).
+   Styles: src/styles/components/summary-item.css
+============================================ */
 import Bilingual from "./Bilingual.astro";
 
 interface Props {
@@ -13,7 +18,7 @@ interface Props {
 const { titleEn, titleFr, textEn, textFr, captionEn, captionFr } = Astro.props;
 ---
 
-<div class="card-section" data-component="CardSection">
+<div class="summary-item" data-component="SummaryItem">
   <div class="stack gap-1">
     {
       titleEn && (
@@ -27,7 +32,7 @@ const { titleEn, titleFr, textEn, textFr, captionEn, captionFr } = Astro.props;
     </p>
     {
       captionEn && (
-        <p class="card-section-label text-label text-muted">
+        <p class="summary-item-caption text-label text-muted">
           <Bilingual en={captionEn} fr={captionFr} />
         </p>
       )

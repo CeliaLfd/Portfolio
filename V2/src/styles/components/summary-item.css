@@ -1,0 +1,14 @@
+/* ============================================
+   SUMMARY ITEM (src/components/SummaryItem.astro)
+   Items in a row are split by a line in the card's --color-divider.
+============================================ */
+
+.summary-item + .summary-item {
+  border-top: 1px solid var(--color-divider, var(--border));
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.summary-item-caption {
+  margin-top: var(--space-0);
+}

@@ -2,7 +2,7 @@
 import { asset } from "../lib/asset";
 import Layout from "../layouts/Layout.astro";
 import Card from "../components/Card.astro";
-import CardSection from "../components/CardSection.astro";
+import SummaryItem from "../components/SummaryItem.astro";
 import AuditTour from "../components/AuditTour.astro";
 import Icon from "../components/Icon.astro";
 
@@ -316,23 +316,23 @@ const auditScreens = [
             textFr="mCUBE est une plateforme d'analyse de données génomiques pour les chercheurs en oncologie. Elle a été construite par des ingénieurs, sans designer et sans aucune décision de design documentée. J'ai piloté la refonte, d'un audit UI jusqu'à un design system complet, implémenté directement dans la codebase."
           />
           <Card titleEn="Details" titleFr="Détails">
-            <CardSection
+            <SummaryItem
               textEn="Product Designer ∙ Frontend Engineer"
               captionEn="Role"
               captionFr="Rôle"
             />
-            <CardSection
+            <SummaryItem
               textEn="Figma ∙ React.js ∙ ReScript"
               captionEn="Tools / Stack"
               captionFr="Outils / Stack"
             />
-            <CardSection
+            <SummaryItem
               textEn="1 product designer & front-end engineer (me) ∙ VP & CTO as stakeholders"
               textFr="1 designeuse & développeuse front-end (moi) ∙ VP & CTO comme parties prenantes"
               captionEn="Team"
               captionFr="Équipe"
             />
-            <CardSection
+            <SummaryItem
               textEn="UX/UI Audit ∙ Design Systems ∙ Component Architecture"
               textFr="Audit UX/UI ∙ Design Systems ∙ Architecture de composants"
               captionEn="Scope"
@@ -341,19 +341,19 @@ const auditScreens = [
         </div>
         <div class="cs-summary-col">
           <Card>
-            <CardSection
+            <SummaryItem
               titleEn="Problem"
               titleFr="Problème"
               textEn="An interface never designed for the people using it: no landmarks in the flows, primary actions hidden, no feedback, and components that behaved differently from one screen to the next."
               textFr="Une interface jamais pensée pour ses utilisateurs : pas de repères dans les parcours, des actions principales cachées, aucun feedback, et des composants incohérents d'un écran à l'autre."
             />
-            <CardSection
+            <SummaryItem
               titleEn="Solution"
               titleFr="Solution"
               textEn="I built a complete design system from scratch: colors, typography, spacing, components, grid. Then I redesigned the product around it, implementing it directly in the front-end to keep design and code in sync."
               textFr="J'ai construit un design system complet de zéro : couleurs, typographie, espacement, composants, grille. Puis j'ai redesigné le produit autour de cette base, en l'implémentant directement en front-end pour garder design et code alignés."
             />
-            <CardSection
+            <SummaryItem
               titleEn="Result"
               titleFr="Résultat"
               textEn={`Design became a selling point. Users described the product as "user-friendly", and the term went into every marketing post and into pitches to leading biopharma organizations, alongside cloud architecture and data coverage. A rare differentiator in a field where design is often an afterthought.`}
@@ -554,7 +554,7 @@ const auditScreens = [
               </div>
               <div class="stack gap-1">
                 <div class="cs-cards cs-cards-2">
-                  <Card variant="hollow">
+                  <Card variant="quiet">
                     <div class="stack gap-1">
                       <div class="stack gap-0 align-start">
                         <span class="cs-ds-tour-tag text-caption-small">
@@ -589,7 +589,7 @@ const auditScreens = [
                       </p>
                     </div>
                   </Card>
-                  <Card variant="hollow">
+                  <Card variant="quiet">
                     <div class="stack gap-1">
                       <div class="stack gap-0 align-start">
                         <span class="cs-ds-tour-tag text-caption-small">
@@ -636,7 +636,7 @@ const auditScreens = [
                     <span class="fr">ce qui a mené à</span>
                   </span>
                 </div>
-                <Card variant="accent">
+                <Card variant="primary">
                   <div class="stack gap-1">
                     <div class="stack gap-0 align-start">
                       <span class="cs-ds-tour-tag text-caption-small">
@@ -1323,21 +1323,18 @@ const auditScreens = [
             </h3>
             <div class="cs-cards cs-cards-3">
               <Card
-                variant="filled"
                 titleEn="Make the problems visible first"
                 titleFr="Rendre les problèmes visibles d'abord"
                 textEn={`As the only designer, I couldn't just say the interface needed work. The audit put words on what was wrong, screen by screen, and gave the team a shared view of the problems. That's what made the case for a full redesign.`}
                 textFr={`Seule designer, je ne pouvais pas simplement dire que l'interface devait être retravaillée. L'audit a mis des mots sur ce qui n'allait pas, écran par écran, et donné à l'équipe une vision commune des problèmes. C'est ce qui a permis de défendre une refonte complète.`}
               />
               <Card
-                variant="filled"
                 titleEn="Start from the code"
                 titleFr="Partir du code"
                 textEn={`The code already relied on a design-system concept. Instead of designing a library in Figma and asking developers to follow, I started from what existed and mirrored its structure and names. Implementing the components myself is how I learned the codebase, and it kept design and code from drifting apart.`}
                 textFr={`Le code reposait déjà sur un concept de design system. Plutôt que de concevoir une librairie dans Figma et de demander aux développeurs de suivre, je suis partie de l'existant et j'en ai repris la structure et le nommage. Implémenter les composants moi-même m'a permis d'apprendre la codebase, et a évité que design et code s'éloignent.`}
               />
               <Card
-                variant="filled"
                 titleEn="Size the system to the team"
                 titleFr="Dimensionner le système à l'équipe"
                 textEn={`With two front-end developers, one of them me, owning the system, I kept the tokens at a primitive level. A semantic layer would have been a plus, but at our size the system could live without it, with no visual or code debt.`}
@@ -1352,14 +1349,14 @@ const auditScreens = [
             </h3>
             <div class="cs-cards cs-cards-2">
               <Card
-                variant="hollow"
+                variant="quiet"
                 titleEn="Add a semantic layer as the team grows"
                 titleFr="Ajouter une couche sémantique quand l'équipe grandit"
                 textEn={`Primitive tokens worked at our size, but the semantic level was sometimes missing when working with the other front-end developer. With more people or more products, naming tokens by role (text, border, surface) becomes necessary.`}
                 textFr={`Les tokens primitifs suffisaient à notre échelle, mais le niveau sémantique manquait parfois dans le travail avec l'autre développeur front. Avec plus de personnes ou plus de produits, nommer les tokens par leur rôle (texte, bordure, surface) devient nécessaire.`}
               />
               <Card
-                variant="hollow"
+                variant="quiet"
                 titleEn="Make the system its own product"
                 titleFr="Faire du système un produit à part entière"
                 textEn={`In Figma, I had already split the design system and mCUBE into two projects. The next step was to extract the system from mCUBE's code, so other products could use it.`}
