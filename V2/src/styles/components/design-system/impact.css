@@ -1,0 +1,61 @@
+/* ============================================
+   IMPACT (Design System, what the system changed)
+   One row per effect: effect on the left, what supports it on the right
+   (bubble like the Data Explorer decision sources).
+============================================ */
+
+.impact {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.impact-row {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border);
+}
+
+.impact-row:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 900px) {
+  .impact-row {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    column-gap: var(--space-7);
+    align-items: start;
+  }
+}
+
+.impact-text {
+  color: var(--muted);
+}
+
+.impact-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.impact-text a:hover {
+  color: var(--ink);
+}
+
+/* Proof bubble */
+.impact-proof {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius-large) var(--radius-large) var(--radius-large) 0;
+}
+
+.impact-label::before {
+  content: "\2192\00a0";
+  color: var(--accent);
+}

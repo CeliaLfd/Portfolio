@@ -60,5 +60,8 @@
 @import './components/data-explorer/decision.css';
 @import './components/data-explorer/blockers.css';
 @import './components/data-explorer/teaser.css';
-@import './components/design-system/cs-designsystem-audit.css';
+@import './components/design-system/audit-scope.css';
+@import './components/design-system/goals.css';
+@import './components/design-system/findings-link.css';
+@import './components/design-system/impact.css';
 @import './components/ai-assistant/cs-aiassistant.css';

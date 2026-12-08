@@ -1,0 +1,56 @@
+/* ============================================
+   AUDIT SCOPE (Design System, what the audit covered)
+   Numbered columns, no cards.
+============================================ */
+
+.audit-scope {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .audit-scope {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .audit-scope-item {
+    padding: 0 var(--space-5);
+    border-left: 1px solid var(--border);
+  }
+
+  .audit-scope-item:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .audit-scope-item:last-child {
+    padding-right: 0;
+  }
+}
+
+.audit-scope-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.audit-scope-number {
+  font-family: var(--serif);
+  letter-spacing: var(--letter-spacing-serif);
+  font-size: clamp(var(--font-size-32), 4vw, var(--font-size-48));
+  line-height: 1;
+  color: var(--accent);
+}
+
+.audit-scope-title {
+  margin: var(--space-1) 0 0;
+}
+
+.audit-scope-text {
+  margin: 0;
+  color: var(--muted);
+}

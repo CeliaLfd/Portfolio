@@ -625,14 +625,14 @@ const auditScreens = [
                     </div>
                   </Card>
                 </div>
-                <div class="cs-ds-findings-link">
+                <div class="findings-link">
                   <svg
-                    class="cs-ds-findings-link-arrow"
+                    class="findings-link-arrow"
                     viewBox="0 0 12 32"
                     aria-hidden="true"
                     ><path d="M6 0v30M1.5 25.5 6 30l4.5-4.5"></path></svg
                   >
-                  <span class="cs-ds-findings-link-label text-caption">
+                  <span class="findings-link-label text-caption">
                     <span class="en">which led to</span>
                     <span class="fr">ce qui a mené à</span>
                   </span>
@@ -678,14 +678,14 @@ const auditScreens = [
                 <span class="fr">Ce que couvrait l'audit</span>
               </h3>
               <!-- Three parts of the audit: numbered columns, no cards -->
-              <ol class="cs-ds-parts">
-                <li class="cs-ds-part">
-                  <span class="cs-ds-part-num" aria-hidden="true">01</span>
-                  <p class="cs-ds-part-title text-title-small">
+              <ol class="audit-scope">
+                <li class="audit-scope-item">
+                  <span class="audit-scope-number" aria-hidden="true">01</span>
+                  <p class="audit-scope-title text-title-small">
                     <span class="en">Usability problems</span>
                     <span class="fr">Les problèmes d'usage</span>
                   </p>
-                  <p class="text-body-small cs-ds-part-text">
+                  <p class="text-body-small audit-scope-text">
                     <span class="en"
                       >Screen by screen, from login to geneset creation: what
                       was observed, what it caused for users, and what could be
@@ -698,13 +698,13 @@ const auditScreens = [
                     >
                   </p>
                 </li>
-                <li class="cs-ds-part">
-                  <span class="cs-ds-part-num" aria-hidden="true">02</span>
-                  <p class="cs-ds-part-title text-title-small">
+                <li class="audit-scope-item">
+                  <span class="audit-scope-number" aria-hidden="true">02</span>
+                  <p class="audit-scope-title text-title-small">
                     <span class="en">Missing UI/UX principles</span>
                     <span class="fr">Les principes UI/UX manquants</span>
                   </p>
-                  <p class="text-body-small cs-ds-part-text">
+                  <p class="text-body-small audit-scope-text">
                     <span class="en"
                       >The basics to introduce, each with its benefit for users:
                       labeled action icons, explicit wording, loading
@@ -720,13 +720,13 @@ const auditScreens = [
                     >
                   </p>
                 </li>
-                <li class="cs-ds-part">
-                  <span class="cs-ds-part-num" aria-hidden="true">03</span>
-                  <p class="cs-ds-part-title text-title-small">
+                <li class="audit-scope-item">
+                  <span class="audit-scope-number" aria-hidden="true">03</span>
+                  <p class="audit-scope-title text-title-small">
                     <span class="en">Feature ideas</span>
                     <span class="fr">Des pistes de features</span>
                   </p>
-                  <p class="text-body-small cs-ds-part-text">
+                  <p class="text-body-small audit-scope-text">
                     <span class="en"
                       >Low-cost, high-impact additions, such as a support page
                       and a better analysis list.</span
@@ -787,21 +787,21 @@ const auditScreens = [
             </p>
           </div>
           <!-- Two scales: what the audit asked for (answers its two causes), what the context required (product and team) -->
-          <div class="cs-ds-goals">
-            <div class="cs-ds-goals-group">
-              <p class="text-overline text-muted cs-ds-impact-proof-label">
+          <div class="goals">
+            <div class="goals-group">
+              <p class="text-overline text-muted goals-label">
                 <span class="en">What the audit asked for</span>
                 <span class="fr">Ce que l'audit demandait</span>
               </p>
-              <ul class="cs-ds-goals-list">
-                <li class="cs-ds-goal">
-                  <span class="cs-ds-goal-icon"><Icon name="link" /></span>
+              <ul class="goals-list">
+                <li class="goals-item">
+                  <span class="goals-icon"><Icon name="link" /></span>
                   <div class="stack gap-0">
-                    <p class="cs-ds-goal-title text-title-small">
+                    <p class="goals-title text-title-small">
                       <span class="en">One source of truth</span>
                       <span class="fr">Une source unique de vérité</span>
                     </p>
-                    <p class="text-body-small cs-ds-goal-text">
+                    <p class="text-body-small goals-text">
                       <span class="en"
                         >{
                           `Design and code share one system: same tokens, same structure, same names. The code already relied on a design-system concept, and design had to speak the same language.`
@@ -815,14 +815,14 @@ const auditScreens = [
                     </p>
                   </div>
                 </li>
-                <li class="cs-ds-goal">
-                  <span class="cs-ds-goal-icon"><Icon name="grid" /></span>
+                <li class="goals-item">
+                  <span class="goals-icon"><Icon name="grid" /></span>
                   <div class="stack gap-0">
-                    <p class="cs-ds-goal-title text-title-small">
+                    <p class="goals-title text-title-small">
                       <span class="en">Consistency by default</span>
                       <span class="fr">La cohérence par défaut</span>
                     </p>
-                    <p class="text-body-small cs-ds-goal-text">
+                    <p class="text-body-small goals-text">
                       <span class="en"
                         >{
                           `Components carry the right patterns, from button hierarchy to states and labels. Every new screen starts consistent and guides users, with no extra effort.`
@@ -838,20 +838,20 @@ const auditScreens = [
                 </li>
               </ul>
             </div>
-            <div class="cs-ds-goals-group">
-              <p class="text-overline text-muted cs-ds-impact-proof-label">
+            <div class="goals-group">
+              <p class="text-overline text-muted goals-label">
                 <span class="en">What the context required</span>
                 <span class="fr">Ce que le contexte imposait</span>
               </p>
-              <ul class="cs-ds-goals-list">
-                <li class="cs-ds-goal">
-                  <span class="cs-ds-goal-icon"><Icon name="growth" /></span>
+              <ul class="goals-list">
+                <li class="goals-item">
+                  <span class="goals-icon"><Icon name="growth" /></span>
                   <div class="stack gap-0">
-                    <p class="cs-ds-goal-title text-title-small">
+                    <p class="goals-title text-title-small">
                       <span class="en">Built to grow</span>
                       <span class="fr">Pensé pour grandir</span>
                     </p>
-                    <p class="text-body-small cs-ds-goal-text">
+                    <p class="text-body-small goals-text">
                       <span class="en"
                         >{
                           `mCUBE was a small product with new flows ahead. The foundations had to absorb that growth without being rebuilt.`
@@ -865,14 +865,14 @@ const auditScreens = [
                     </p>
                   </div>
                 </li>
-                <li class="cs-ds-goal">
-                  <span class="cs-ds-goal-icon"><Icon name="bolt" /></span>
+                <li class="goals-item">
+                  <span class="goals-icon"><Icon name="bolt" /></span>
                   <div class="stack gap-0">
-                    <p class="cs-ds-goal-title text-title-small">
+                    <p class="goals-title text-title-small">
                       <span class="en">A small team, moving faster</span>
                       <span class="fr">Une petite équipe, plus rapide</span>
                     </p>
-                    <p class="text-body-small cs-ds-goal-text">
+                    <p class="text-body-small goals-text">
                       <span class="en"
                         >{
                           `With two front-end developers, every hour counts. Reusing blocks instead of rebuilding them speeds up design, prototyping and delivery, and cuts the back-and-forth between design and code.`
@@ -1095,14 +1095,14 @@ const auditScreens = [
               que nous avons pu observer, et comment nous le savons.</span
             >
           </p>
-          <ul class="cs-ds-impact">
-            <li class="cs-ds-impact-row">
+          <ul class="impact">
+            <li class="impact-row">
               <div class="stack gap-0">
                 <h3 class="text-title-small">
                   <span class="en">A consistent experience</span>
                   <span class="fr">Une expérience cohérente</span>
                 </h3>
-                <p class="text-body-small cs-ds-impact-text">
+                <p class="text-body-small impact-text">
                   <span class="en"
                     >The audit had found an interface that didn't guide and
                     changed from screen to screen. With shared rules, every
@@ -1117,8 +1117,8 @@ const auditScreens = [
                   >
                 </p>
               </div>
-              <p class="cs-ds-impact-proof text-body-small">
-                <span class="text-label text-muted cs-ds-impact-proof-label">
+              <p class="impact-proof text-body-small">
+                <span class="text-label text-muted impact-label">
                   <span class="en">How we know</span>
                   <span class="fr">Comment on le sait</span>
                 </span>
@@ -1133,14 +1133,14 @@ const auditScreens = [
                 >
               </p>
             </li>
-            <li class="cs-ds-impact-row">
+            <li class="impact-row">
               <div class="stack gap-0">
                 <h3 class="text-title-small">
                   <span class="en">A stronger, more mature brand image</span>
                   <span class="fr">Une image de marque renforcée et mature</span
                   >
                 </h3>
-                <p class="text-body-small cs-ds-impact-text">
+                <p class="text-body-small impact-text">
                   <span class="en"
                     >Design became a selling point. Ease of use sat alongside
                     cloud architecture and data coverage in pitches to biopharma
@@ -1156,8 +1156,8 @@ const auditScreens = [
                   >
                 </p>
               </div>
-              <p class="cs-ds-impact-proof text-body-small">
-                <span class="text-label text-muted cs-ds-impact-proof-label">
+              <p class="impact-proof text-body-small">
+                <span class="text-label text-muted impact-label">
                   <span class="en">How we know</span>
                   <span class="fr">Comment on le sait</span>
                 </span>
@@ -1172,7 +1172,7 @@ const auditScreens = [
                 >
               </p>
             </li>
-            <li class="cs-ds-impact-row">
+            <li class="impact-row">
               <div class="stack gap-0">
                 <h3 class="text-title-small">
                   <span class="en">A team that started working with design</span
@@ -1181,7 +1181,7 @@ const auditScreens = [
                     >Une équipe qui a commencé à travailler avec le design</span
                   >
                 </h3>
-                <p class="text-body-small cs-ds-impact-text">
+                <p class="text-body-small impact-text">
                   <span class="en"
                     >Before, there was no designer and no user research. The
                     audit gave the team words for what was wrong and made the
@@ -1196,8 +1196,8 @@ const auditScreens = [
                   >
                 </p>
               </div>
-              <p class="cs-ds-impact-proof text-body-small">
-                <span class="text-label text-muted cs-ds-impact-proof-label">
+              <p class="impact-proof text-body-small">
+                <span class="text-label text-muted impact-label">
                   <span class="en">How we know</span>
                   <span class="fr">Comment on le sait</span>
                 </span>
@@ -1209,13 +1209,13 @@ const auditScreens = [
                 >
               </p>
             </li>
-            <li class="cs-ds-impact-row">
+            <li class="impact-row">
               <div class="stack gap-0">
                 <h3 class="text-title-small">
                   <span class="en">A system that lasted</span>
                   <span class="fr">Un système qui dure</span>
                 </h3>
-                <p class="text-body-small cs-ds-impact-text">
+                <p class="text-body-small impact-text">
                   <span class="en"
                     >From 2022 to 2026, the product grew from one type of
                     analysis to three, plus a Data Explorer, without rebuilding
@@ -1228,8 +1228,8 @@ const auditScreens = [
                   >
                 </p>
               </div>
-              <p class="cs-ds-impact-proof text-body-small">
-                <span class="text-label text-muted cs-ds-impact-proof-label">
+              <p class="impact-proof text-body-small">
+                <span class="text-label text-muted impact-label">
                   <span class="en">How we know</span>
                   <span class="fr">Comment on le sait</span>
                 </span>

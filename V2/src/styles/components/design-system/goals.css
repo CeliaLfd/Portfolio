@@ -1,0 +1,65 @@
+/* ============================================
+   GOALS (Design System)
+   Two scales, each an icon list.
+   Icon tile matches the Data Explorer timeline icons.
+============================================ */
+
+.goals {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .goals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-7);
+  }
+}
+
+.goals-label {
+  margin: 0 0 var(--space-1);
+}
+
+.goals-label::before {
+  content: "\2192\00a0";
+  color: var(--accent);
+}
+
+.goals-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goals-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border);
+}
+
+.goals-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  border-radius: var(--radius-large);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+.goals-icon svg {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.goals-title {
+  margin: 0;
+}
+
+.goals-text {
+  margin: var(--space-0) 0 0;
+  color: var(--muted);
+}
