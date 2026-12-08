@@ -65,6 +65,7 @@
 .carousel-list.is-dragging {
   cursor: grabbing;
   scroll-snap-type: none;
+  user-select: none;
 }
 
 .carousel-list > li {
@@ -72,12 +73,25 @@
   scroll-snap-align: start;
 }
 
-/* Position on the strip */
+/* Position on the strip, and a slider: the padding widens the area to
+   grab, the negative margin keeps the layout of the strip unchanged */
 .carousel-scrubber {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: var(--space-0);
+  width: fit-content;
+  margin: calc(var(--space-2) * -1) auto;
+  padding: var(--space-2) var(--space-3);
+  cursor: grab;
+  touch-action: none;
+}
+
+.carousel-scrubber.is-dragging { cursor: grabbing; }
+
+.carousel-scrubber:focus-visible {
+  outline: 2px solid var(--accent-inverse);
+  outline-offset: calc(var(--space-0) * -1);
 }
 
 .carousel-scrubber i {

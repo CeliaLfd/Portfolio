@@ -3,7 +3,7 @@
    CAROUSEL — a band of items that scrolls sideways, drawn as a perforated film
    (art direction)
    Drag with the mouse, scroll or swipe; the scrubber shows the position
-   (carousel.js). Each child of the slot is one item (<li>).
+   (carousel.js), and is a slider for the mouse and the keyboard. Each child of the slot is one item (<li>).
    Styles: src/styles/components/carousel.css
 ============================================ */
 import SectionHeader from "./SectionHeader.astro";
@@ -26,8 +26,19 @@ const { id, step, number, titleEn, titleFr, countEn, countFr } = Astro.props;
     <SectionHeader number={number} titleEn={titleEn} titleFr={titleFr} countEn={countEn} countFr={countFr} inverse />
   </div>
   <!-- Focusable so keyboard users can scroll it with the arrow keys -->
-  <ul class="carousel-list" data-carousel-list tabindex="0" aria-label={titleEn} data-label-fr={titleFr}>
+  <ul class="carousel-list" id={`${id}-list`} data-carousel-list tabindex="0" aria-label={titleEn} data-label-fr={titleFr}>
     <slot />
   </ul>
-  <div class="carousel-scrubber" data-carousel-scrubber aria-hidden="true"></div>
+  <!-- Slider over the list's position: drag or click it, or focus it and
+       use the arrow keys (carousel.js sets its value) -->
+  <div
+    class="carousel-scrubber"
+    data-carousel-scrubber
+    role="slider"
+    tabindex="0"
+    aria-controls={`${id}-list`}
+    aria-orientation="horizontal"
+    aria-label={`${titleEn}: position`}
+    data-label-fr={`${titleFr} : position`}
+  ></div>
 </section>
