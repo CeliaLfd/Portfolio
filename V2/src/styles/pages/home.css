@@ -78,7 +78,7 @@
   letter-spacing: -0.02em;
 }
 
-/* The two texts sit under their panels (TwoHats, two-hats.css) */
+/* The two texts sit under their panels (ComponentComparison, component-comparison.css) */
 .home-hats-hat {
   margin-bottom: var(--space-1);
   font-family: var(--serif);

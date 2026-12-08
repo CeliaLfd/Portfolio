@@ -1,0 +1,32 @@
+---
+/* ============================================
+   COMPONENT COMPARISON — one component, designed and built
+   Left: its spec with the tokens it uses, as in Figma (ComponentSpec),
+   with the "designer" slot under it.
+   Right: the same component, live (PhotoActions), with the "engineer"
+   slot under it. Each text lines up with its own panel.
+   Both panels are neutral: the site palette doesn't touch them.
+   Styles: src/styles/components/component-comparison.css
+============================================ */
+import ComponentSpec from "./ComponentSpec.astro";
+import PhotoActions from "./PhotoActions.astro";
+---
+
+<div class="component-comparison" data-component="ComponentComparison">
+  <figure class="component-comparison-panel component-comparison-spec">
+    <figcaption class="component-comparison-tag text-meta-small">Figma</figcaption>
+    <ComponentSpec />
+  </figure>
+
+  <figure class="component-comparison-panel component-comparison-live">
+    <figcaption class="component-comparison-tag text-meta-small">Live</figcaption>
+    <PhotoActions />
+    <p class="component-comparison-hint text-caption">
+      <span class="en">Try it: share, save, comment</span>
+      <span class="fr">Essayez&nbsp;: partager, enregistrer, commenter</span>
+    </p>
+  </figure>
+
+  <div class="component-comparison-text component-comparison-designer"><slot name="designer" /></div>
+  <div class="component-comparison-text component-comparison-engineer"><slot name="engineer" /></div>
+</div>

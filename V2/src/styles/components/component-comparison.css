@@ -1,18 +1,18 @@
 /* ============================================
-   TWO HATS (src/components/TwoHats.astro)
+   COMPONENT COMPARISON (src/components/ComponentComparison.astro)
    Two neutral panels: the Figma canvas with the spec,
    and the stage where the live component sits. Each text sits under its
    own panel, on the same grid column, so their edges line up.
    Side by side from 1000px; below, each panel is followed by its text.
 ============================================ */
 
-.two-hats {
-  --hats-canvas: #F4F4F5;
-  --hats-dots: #D4D4D8;
-  --hats-stage: #FFFFFF;
-  --hats-border: #E4E4E7;
-  --hats-text: #18181B;
-  --hats-muted: #71717A;
+.component-comparison {
+  --color-canvas: #F4F4F5;
+  --color-canvas-dots: #D4D4D8;
+  --color-stage: #FFFFFF;
+  --color-border-panel: #E4E4E7;
+  --color-text-panel: #18181B;
+  --color-text-panel-muted: #71717A;
   display: grid;
   grid-template-areas:
     "design"
@@ -24,7 +24,7 @@
 }
 
 @media (min-width: 1000px) {
-  .two-hats {
+  .component-comparison {
     grid-template-columns: minmax(580px, 1.6fr) minmax(340px, 1fr);
     grid-template-areas:
       "design live"
@@ -33,19 +33,19 @@
   }
 }
 
-.two-hats-panel.is-design { grid-area: design; }
-.two-hats-panel.is-live { grid-area: live; }
-.two-hats-text.is-design { grid-area: designer; }
-.two-hats-text.is-live { grid-area: engineer; }
+.component-comparison-spec { grid-area: design; }
+.component-comparison-live { grid-area: live; }
+.component-comparison-designer { grid-area: designer; }
+.component-comparison-engineer { grid-area: engineer; }
 
-.two-hats-text p { color: var(--muted); }
+.component-comparison-text p { color: var(--muted); }
 
 /* Stacked: more air before the next panel than after its own */
 @media (max-width: 999px) {
-  .two-hats-text.is-design { margin-bottom: var(--space-4); }
+  .component-comparison-designer { margin-bottom: var(--space-4); }
 }
 
-.two-hats-panel {
+.component-comparison-panel {
   position: relative;
   display: grid;
   place-items: center;
@@ -53,34 +53,34 @@
   margin: 0;
   padding: var(--space-6) var(--space-4) var(--space-5);
   overflow: hidden;
-  border: 1px solid var(--hats-border);
+  border: 1px solid var(--color-border-panel);
   border-radius: var(--radius);
 }
 
-.two-hats-panel.is-design {
+.component-comparison-spec {
   background:
-    radial-gradient(var(--hats-dots) 1px, transparent 1.5px) 0 0 / var(--space-3) var(--space-3),
-    var(--hats-canvas);
+    radial-gradient(var(--color-canvas-dots) 1px, transparent 1.5px) 0 0 / var(--space-3) var(--space-3),
+    var(--color-canvas);
 }
 
-.two-hats-panel.is-live { background: var(--hats-stage); }
+.component-comparison-live { background: var(--color-stage); }
 
-.two-hats-tag {
+.component-comparison-tag {
   position: absolute;
   top: var(--space-3);
   left: var(--space-3);
   padding: var(--space-0) var(--space-1);
   border-radius: var(--radius-pill);
   background: rgb(0 0 0 / 0.06);
-  color: var(--hats-text);
+  color: var(--color-text-panel);
 }
 
-.two-hats-hint {
+.component-comparison-hint {
   position: absolute;
   left: 0;
   right: 0;
   bottom: var(--space-4);
   text-align: center;
-  color: var(--hats-muted);
+  color: var(--color-text-panel-muted);
   pointer-events: none;
 }
