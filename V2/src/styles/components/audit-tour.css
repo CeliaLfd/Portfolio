@@ -1,0 +1,363 @@
+/* ============================================
+   AUDIT TOUR (src/components/AuditTour.astro, public/js/audit-tour.js)
+   One screen at a time, numbered pins, spotlight on the active note
+   (same lens as the Data Explorer "need for a redesign").
+   Without JS: every screen listed with its notes, no spotlight.
+============================================ */
+
+.audit-tour {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* ---------- Head: label + counter + arrows ---------- */
+
+.audit-tour-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.audit-tour-label {
+  margin: 0;
+}
+
+.audit-tour-navigation,
+.audit-tour-progress {
+  display: none;
+}
+
+.has-js .audit-tour-navigation {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.audit-tour-count {
+  min-width: 3.5ch;
+  margin-right: var(--space-1);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  text-align: right;
+}
+
+.audit-tour-arrow {
+  display: grid;
+  place-items: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.audit-tour-arrow svg {
+  width: var(--space-3);
+  height: var(--space-3);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.audit-tour-arrow:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--background);
+}
+
+.audit-tour-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.audit-tour-arrow:focus-visible,
+.audit-tour-pin:focus-visible,
+.audit-tour-note:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: var(--space-0);
+}
+
+/* Timeline: one segment per screen, each one clickable */
+.has-js .audit-tour-progress {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-0);
+}
+
+/* 16px tall hit area, 3px visible bar */
+.audit-tour-step {
+  position: relative;
+  height: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.audit-tour-step::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 3px;
+  translate: 0 -50%;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  transition: background-color 0.3s ease, height 0.2s ease;
+}
+
+.audit-tour-step.is-done::before {
+  background: var(--accent);
+}
+
+.audit-tour-step:hover::before {
+  height: var(--space-0);
+}
+
+.audit-tour-step:not(.is-done):hover::before {
+  background: var(--muted);
+}
+
+.audit-tour-step:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- Screens ---------- */
+
+.audit-tour-list {
+  display: grid;
+  gap: var(--space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-tour-item {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.has-js .audit-tour-item:not(.is-active) {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .audit-tour-item {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+}
+
+/* ---------- Screenshot + spotlight + pins ---------- */
+
+.audit-tour-screenshot {
+  position: relative;
+  /* aspect-ratio: 5 / 3; */
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+}
+
+@media (min-width: 1080px){
+  .audit-tour-screenshot {
+    padding: var(--space-5) 0;
+  }
+}
+
+/* Reference box for pins and spotlight: the image itself, padding excluded */
+.audit-tour-canvas {
+  position: relative;
+}
+
+.audit-tour-screenshot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.audit-tour-spotlight {
+  display: none;
+  position: absolute;
+  left: var(--spot-left);
+  top: var(--spot-top);
+  width: var(--spot-width);
+  height: var(--spot-height);
+  border-radius: var(--radius);
+  outline: 2px solid var(--accent);
+  box-shadow: 0 0 0 200vmax hsl(17 20% 10% / 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: left 0.5s cubic-bezier(0.3, 0.7, 0.2, 1),
+    top 0.5s cubic-bezier(0.3, 0.7, 0.2, 1),
+    width 0.5s cubic-bezier(0.3, 0.7, 0.2, 1),
+    height 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.4s ease;
+}
+
+.has-js .audit-tour-spotlight {
+  display: block;
+}
+
+.audit-tour-screenshot.is-lit .audit-tour-spotlight {
+  opacity: 1;
+}
+
+.audit-tour-pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: var(--space-4);
+  height: var(--space-4);
+  translate: -50% -50%;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: var(--font-size-14);
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 2px 6px hsl(17 20% 10% / 0.25);
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.has-js .audit-tour-pin {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.has-js .audit-tour-pin:hover {
+  transform: scale(1.12);
+}
+
+.audit-tour-pin.is-active {
+  transform: scale(1.18);
+}
+
+@media (max-width: 749px) {
+  .audit-tour-pin {
+    font-size: var(--font-size-12);
+  }
+}
+
+/* ---------- Side: step, title, notes ---------- */
+
+.audit-tour-notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-tour-note {
+  display: flex;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.has-js .audit-tour-note {
+  cursor: pointer;
+}
+
+.audit-tour-note.is-active {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.audit-tour-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--space-4);
+  height: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Without JS every pin is "on": the numbers match them in accent */
+.audit-tour-number,
+.audit-tour-note.is-active .audit-tour-number {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.has-js .audit-tour-note:not(.is-active) .audit-tour-number {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+
+.audit-tour-text {
+  color: var(--muted);
+}
+
+/* Tag sits on the title line, never wraps or shrinks */
+.audit-tour-tag {
+  flex: none;
+  white-space: nowrap;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+}
+
+/* ---------- Motion (guard: see base.css) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-js .audit-tour-item.is-active .audit-tour-screenshot,
+  .has-js .audit-tour-item.is-active .audit-tour-side {
+    animation: audit-tour-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .has-js .audit-tour-item.is-active .audit-tour-side {
+    animation-delay: 0.06s;
+  }
+
+  /* No entrance on first load, only when moving between screens */
+  .has-js .audit-tour:not(.is-moving) .audit-tour-item.is-active .audit-tour-screenshot,
+  .has-js .audit-tour:not(.is-moving) .audit-tour-item.is-active .audit-tour-side {
+    animation: none;
+  }
+}
+
+@keyframes audit-tour-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--tour-dir, 16px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audit-tour-spotlight,
+  .audit-tour-pin,
+  .audit-tour-note,
+  .audit-tour-arrow {
+    transition: none;
+  }
+}

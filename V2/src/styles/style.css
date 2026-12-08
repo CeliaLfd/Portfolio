@@ -31,6 +31,7 @@
 @import './components/component-spec.css';
 @import './components/component-comparison.css';
 @import './components/experience-timeline.css';
+@import './components/audit-tour.css';
 @import './components/photo-gallery.css';
 @import './components/contact-card.css';
 @import './components/before-after.css';
