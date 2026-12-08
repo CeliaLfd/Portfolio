@@ -9,6 +9,7 @@
   padding: var(--space-1) var(--space-1) var(--space-1) 0;
   font-family: var(--serif);
   font-size: var(--font-size-24);
+  line-height: var(--line-height-24);
   letter-spacing: var(--letter-spacing-serif);
   color: var(--ink);
 }

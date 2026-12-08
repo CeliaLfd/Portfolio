@@ -191,6 +191,7 @@
   display: block;
   padding: var(--space-3) 0 var(--space-0);
   font-size: var(--font-size-20);
+  line-height: var(--line-height-20);
   font-weight: 500;
 }
 

@@ -153,6 +153,7 @@
   border-radius: var(--radius-full);
   background: none;
   font-size: var(--font-size-medium);
+  line-height: var(--line-height-14);
   font-weight: 500;
   cursor: pointer;
   transition: background-color var(--duration-fast) ease-out, scale var(--duration-fast) ease-out;
@@ -257,6 +258,7 @@
   overflow: hidden;
   font-family: var(--mono);
   font-size: var(--font-size-extra-small);
+  line-height: var(--line-height-12);
   color: var(--color-text-on-inverse-muted);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -318,6 +320,7 @@
   border-radius: var(--radius-item);
   background: none;
   font-size: var(--font-size-medium);
+  line-height: var(--line-height-14);
   text-align: left;
   cursor: pointer;
   transition: background-color 120ms ease-out;
@@ -329,6 +332,7 @@
   margin-left: auto;
   font-family: var(--mono);
   font-size: 11px;
+  line-height: var(--line-height-10);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-on-inverse-muted);
 }
@@ -366,6 +370,7 @@
   border-radius: var(--radius-control);
   background: var(--color-surface-inverse-field);
   font-size: var(--font-size-medium);
+  line-height: var(--line-height-14);
   resize: none;
   transition: border-color var(--duration-fast) ease-out;
 }
@@ -377,6 +382,7 @@
 .photo-actions-note {
   margin: 0 var(--inset-text) var(--inset-text);
   font-size: var(--font-size-extra-small);
+  line-height: var(--line-height-12);
   color: var(--color-text-on-inverse-muted);
 }
 
@@ -387,6 +393,7 @@
   margin-left: var(--inset-text);
   font-family: var(--mono);
   font-size: 11px;
+  line-height: var(--line-height-10);
   color: var(--color-text-on-inverse-muted);
 }
 .photo-actions-send:disabled { opacity: 0.35; cursor: not-allowed; }
@@ -411,6 +418,7 @@
   gap: var(--space-1);
   margin: 0;
   font-size: var(--font-size-medium);
+  line-height: var(--line-height-14);
   font-weight: 500;
 }
 

@@ -87,6 +87,7 @@
   left: 10px;
   font-family: var(--mono);
   font-size: 10px;
+  line-height: var(--line-height-10);
   color: var(--spec-chip-muted);
   white-space: nowrap;
   translate: 0 -50%;

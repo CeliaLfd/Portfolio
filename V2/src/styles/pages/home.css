@@ -67,6 +67,7 @@
   margin-bottom: var(--space-1);
   font-family: var(--serif);
   font-size: var(--font-size-24);
+  line-height: var(--line-height-24);
   font-weight: 400;
   letter-spacing: var(--letter-spacing-serif);
 }
@@ -74,6 +75,7 @@
 .home-role.home-code {
   font-family: var(--mono);
   font-size: var(--font-size-18);
+  line-height: var(--line-height-18);
   font-weight: 500;
   letter-spacing: 0;
 }

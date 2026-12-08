@@ -18,6 +18,7 @@
   background: none;
   cursor: pointer;
   font-size: var(--font-size-12);
+  line-height: var(--line-height-12);
   font-weight: 500;
   letter-spacing: 0.05em;
   color: var(--muted);
@@ -32,6 +33,7 @@ html[lang="fr"] .language-toggle button[data-lang="fr"] { color: var(--ink); fon
 
 .language-toggle-separator {
   font-size: var(--font-size-12);
+  line-height: var(--line-height-12);
   color: var(--border);
   user-select: none;
 }
