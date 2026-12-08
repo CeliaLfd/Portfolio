@@ -10,7 +10,7 @@ Same stack as V1. Standalone Astro project: run commands from `V2/`. Not deploye
 
 ## CSS naming
 
-Closed lists (lexicon, abbreviations, element words, variants, composition, utilities, text roles): `naming.json`. `npm run build` runs `scripts/check-naming.mjs` first; `npm run check:naming` lists every issue. Warning mode while the migration runs, then strict.
+Closed lists (lexicon, abbreviations, element words, variants, composition, utilities, text roles): `naming.json`. `npm run build` runs `scripts/check-naming.mjs` first; `npm run check:naming` lists every issue. Strict mode: any issue fails the build.
 
 - Name the content and its format, never the look nor the art direction. Test: if the art direction changed, would the name still be true?
 - One term per concept, from the lexicon: `case-study` (never project, frame, cs), `photo`, `screenshot`, `cover`. UI copy may use other words.

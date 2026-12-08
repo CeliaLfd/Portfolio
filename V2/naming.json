@@ -1,6 +1,6 @@
 {
   "$comment": "cssComponents: components without a .astro file, written as classes in page markup or built by JS. ownTypography: components (file names) or classes that keep their own font properties: illustrations, logo, tools. Closed lists of the CSS naming rules (CLAUDE.md, CSS naming). Read by scripts/check-naming.mjs. mode: warn reports without failing the build, strict fails it.",
-  "mode": "warn",
+  "mode": "strict",
 
   "lexicon": {
     "case-study": ["project", "projects", "frame", "frames", "film"],
