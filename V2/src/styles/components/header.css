@@ -1,7 +1,7 @@
 /* ============================================
    HEADER (src/components/Header.astro)
    1. Layout
-   2. Logo: crop marks, then Figma selection + DevTools tag (header.has-js)
+   2. Logo: crop marks, then Figma selection + DevTools tag (header.js)
    3. Nav
    4. Tools: frame counter, language (view switch: engineer.css)
 ============================================ */
@@ -149,7 +149,7 @@
   .site-logo-tag { transition: opacity 0.1s ease 0.06s; }
 }
 
-/* ---------- 3. Nav: active bar + travelling drop (header.has-js) ---------- */
+/* ---------- 3. Nav: active bar + travelling drop (header.js) ---------- */
 
 .site-nav {
   --bar-height: 1.5px;        /* active bar thickness */
@@ -189,7 +189,7 @@
   background: currentColor;
 }
 
-/* The drop (header.has-js): pulls away from the bar like water, travels to the
+/* The drop (header.js): pulls away from the bar like water, travels to the
    hovered or focused link, and merges back when the pointer leaves the nav.
    --progress goes from 0 (still water) to 1 (free drop, in accent). */
 .site-nav-drop {

@@ -12,7 +12,7 @@ import { initReveal } from './reveal.js';
 import { initPlayOnView } from './play-on-view.js';
 import { initPencilLoops } from './pencil-loop.js';
 import { initCursorLabel } from './cursor-label.js';
-import { initFilmStrip } from './film-strip.js';
+import { initCarousel } from './carousel.js';
 import { initDoubleExposure } from './double-exposure.js';
 import { initPhotoActions } from './photo-actions.js';
 import { initComponentSpec } from './component-spec.js';
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFrameCounter();
   initPencilLoops();
   initCursorLabel();
-  initFilmStrip();
+  initCarousel();
   initDoubleExposure();
   initPhotoActions();
   initComponentSpec();

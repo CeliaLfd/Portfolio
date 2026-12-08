@@ -1,5 +1,5 @@
 /* ============================================
-   ENGINEER VIEW (public/js/engineer.has-js, ViewSwitch.astro, EngineerView.astro)
+   ENGINEER VIEW (public/js/engineer.js, ViewSwitch.astro, EngineerView.astro)
    Colors of the V1 Inspect mode. Kept light: the grid, the names of the
    main components and the distances stay on; the rest waits for the hover.
    1. View switch   2. Grid   3. Names and distances   4. Hover inspector

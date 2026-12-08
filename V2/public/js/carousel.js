@@ -1,15 +1,15 @@
 /* ============================================
-   FILM STRIP (src/components/FilmStrip.astro, src/styles/components/film-strip.css)
-   - Mouse: drag to advance the film (a drag doesn't open the project)
-   - Scroll, swipe and arrow keys work natively, snapping on each frame
-   - The scrubber below shows where we are on the strip
+   CAROUSEL (src/components/Carousel.astro, src/styles/components/carousel.css)
+   - Mouse: drag to scroll (a drag doesn't open the item under the pointer)
+   - Scroll, swipe and arrow keys work natively, snapping on each item
+   - The scrubber below shows the position
 ============================================ */
 
 const TICKS = 24;
 
-export function initFilmStrip() {
-  document.querySelectorAll('[data-film-track]').forEach((track) => {
-    const scrubber = track.parentElement.querySelector('[data-film-scrubber]');
+export function initCarousel() {
+  document.querySelectorAll('[data-carousel-list]').forEach((track) => {
+    const scrubber = track.parentElement.querySelector('[data-carousel-scrubber]');
     initScrubber(track, scrubber);
     initDrag(track);
   });
@@ -52,12 +52,12 @@ function initDrag(track) {
 
   window.addEventListener('pointerup', () => {
     if (!drag) return;
-    track.classList.remove('is-dragging'); // snapping comes back, the film stops on a frame
+    track.classList.remove('is-dragging'); // snapping comes back, the list stops on an item
     // Let the click that ends a drag be cancelled below, then forget the drag
     setTimeout(() => (drag = null));
   });
 
-  // A drag must not open the project under the pointer
+  // A drag must not open the item under the pointer
   track.addEventListener(
     'click',
     (e) => {

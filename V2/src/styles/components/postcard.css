@@ -1,5 +1,5 @@
 /* ============================================
-   POSTCARD (src/components/Postcard.astro, public/js/postcard.has-js)
+   POSTCARD (src/components/Postcard.astro, public/js/postcard.js)
    1. Card: message | address side (franking, then the address lines)
    2. Stamp: perforated paper, a frame of film
    3. Postmark: place, date, detail, and its wavy lines over the stamp
@@ -114,7 +114,7 @@
 .postcard-stamp-scene .is-film { fill: var(--ink); }
 .postcard-stamp-scene .is-frame { fill: var(--background); }
 .postcard-stamp-scene .is-sun { fill: var(--accent); }
-.postcard-stamp-scene .is-holes { fill: none; stroke: var(--accent-film); stroke-width: 2; stroke-dasharray: 3 3; }
+.postcard-stamp-scene .is-holes { fill: none; stroke: var(--accent-inverse); stroke-width: 2; stroke-dasharray: 3 3; }
 
 /* ---------- 3. Postmark ---------- */
 

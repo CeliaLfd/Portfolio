@@ -1,10 +1,10 @@
 /* ============================================
-   FILM STRIP (src/components/FilmStrip.astro, public/js/film-strip.has-js)
-   A perforated band in ink; frames scroll
+   CAROUSEL (src/components/Carousel.astro, public/js/carousel.js)
+   A perforated band in ink (film art direction); items scroll
    sideways and stop on each one.
 ============================================ */
 
-.film-strip {
+.carousel {
   position: relative;
   /* Same margin above the title and below the scrubber: the perforations
      sit in it, the content keeps its distance from both edges */
@@ -14,8 +14,8 @@
 }
 
 /* Perforations: holes show the page color */
-.film-strip::before,
-.film-strip::after {
+.carousel::before,
+.carousel::after {
   content: "";
   position: absolute;
   left: 0;
@@ -26,10 +26,10 @@
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12'%3E%3Crect x='5' y='2' width='12' height='8' rx='2'/%3E%3C/svg%3E") repeat-x;
 }
 
-.film-strip::before { top: var(--space-1); }
-.film-strip::after { bottom: var(--space-1); }
+.carousel::before { top: var(--space-1); }
+.carousel::after { bottom: var(--space-1); }
 
-.film-strip-track {
+.carousel-list {
   display: flex;
   gap: var(--space-4);
   margin: 0;
@@ -46,47 +46,47 @@
 /* Frames further apart than a photo and its caption (mobile keeps a peek
    of the next frame) */
 @media (min-width: 750px) {
-  .film-strip-track { gap: var(--space-5); }
+  .carousel-list { gap: var(--space-5); }
 }
 
-.film-strip-track::-webkit-scrollbar { display: none; }
+.carousel-list::-webkit-scrollbar { display: none; }
 
-.film-strip-track:focus-visible {
-  outline: 2px solid var(--accent-film);
+.carousel-list:focus-visible {
+  outline: 2px solid var(--accent-inverse);
   outline-offset: calc(var(--space-0) * -1);
 }
 
-.film-strip-track.is-dragging {
+.carousel-list.is-dragging {
   cursor: grabbing;
   scroll-snap-type: none;
 }
 
-.film-strip-track > li {
+.carousel-list > li {
   flex: 0 0 min(620px, 82vw);
   scroll-snap-align: start;
 }
 
 /* Position on the strip */
-.film-strip-scrubber {
+.carousel-scrubber {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: var(--space-0);
 }
 
-.film-strip-scrubber i {
+.carousel-scrubber i {
   width: 1px;
   height: var(--space-1);
   background: var(--muted);
 }
 
-.film-strip-scrubber i.is-current {
+.carousel-scrubber i.is-current {
   width: 2px;
   height: var(--space-3);
-  background: var(--accent-film);
+  background: var(--accent-inverse);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .film-strip-track { scroll-behavior: smooth; }
-  .film-strip-track.is-dragging { scroll-behavior: auto; }
+  .carousel-list { scroll-behavior: smooth; }
+  .carousel-list.is-dragging { scroll-behavior: auto; }
 }

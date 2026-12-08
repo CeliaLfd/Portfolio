@@ -1,5 +1,5 @@
 /* ============================================
-   PRINT TABLE (src/components/PrintTable.astro, public/js/print-table.has-js)
+   PRINT TABLE (src/components/PrintTable.astro, public/js/print-table.js)
    1. Layout: camera (develop mode) + table
    2. Table: a centered row with the same space above and below the prints
    3. Prints: --rotation tilt, --lift offset (symmetric), --offset-x / --offset-y drag.
@@ -65,7 +65,7 @@
   rotate: -4deg;
 }
 
-/* Once in view (print-table.has-js): the note writes itself, then the arrow is
+/* Once in view (print-table.js): the note writes itself, then the arrow is
    drawn toward the camera, then its head */
 @media (prefers-reduced-motion: no-preference) {
   .has-js .print-table-hint-text { clip-path: inset(-0.4em 100% -0.4em -0.4em); }

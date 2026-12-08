@@ -59,9 +59,9 @@ html[lang="fr"] .en { display: none; }
 
 /* Animation guard, shared by every scroll animation:
    - hidden states are scoped to .has-js (set in <head> by Layout.astro, removed
-     if main.has-js fails), so content stays visible without JS;
+     if main.js fails), so content stays visible without JS;
    - motion-only hidden states also sit in (prefers-reduced-motion: no-preference),
-     where main.has-js skips the animation and content stays in its final state. */
+     where main.js skips the animation and content stays in its final state. */
 @media (prefers-reduced-motion: no-preference) {
   .has-js [data-reveal] {
     opacity: 0;

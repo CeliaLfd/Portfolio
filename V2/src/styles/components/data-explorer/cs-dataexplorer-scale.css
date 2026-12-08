@@ -93,7 +93,7 @@
 }
 
 .cs-de-scale-num {
-  /* Odometer roll (odometer.css, scale-band.has-js) */
+  /* Odometer roll (odometer.css, scale-band.js) */
   --odometer-duration: 1.1s;
   --odometer-stagger: 70ms;
   font-family: var(--display);

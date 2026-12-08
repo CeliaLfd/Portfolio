@@ -14,7 +14,7 @@
   --accent:        hsl(13 100% 56%);
   --accent-darker: hsl(13 100% 42%);
   --on-accent:     hsl(0 0% 100%);
-  --accent-film:   var(--accent);
+  --accent-inverse: var(--accent);
   --duration:      200ms;
   --duration-slow: 320ms;
   color-scheme: light;
@@ -40,7 +40,7 @@
   /* Letter spacing shared by every text set in --serif */
   --letter-spacing-serif: -0.03em;
 
-  /* Breakpoints — read by JS (main.has-js).
+  /* Breakpoints — read by JS (main.js).
      var() is not allowed in @media: keep CSS media queries in sync by hand. */
   --breakpoint-mobile: 750px;
 

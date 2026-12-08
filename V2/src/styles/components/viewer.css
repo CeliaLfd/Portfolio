@@ -20,7 +20,7 @@
   overscroll-behavior: contain;
 }
 
-/* Focus lands on the dialog itself when it opens (image-viewer.has-js) */
+/* Focus lands on the dialog itself when it opens (image-viewer.js) */
 .viewer:focus {
   outline: none;
 }
@@ -175,7 +175,7 @@
   .viewer-zoom { transition: none; }
 }
 
-/* Button wrapped around zoomable images by image-viewer.has-js (desktop only) */
+/* Button wrapped around zoomable images by image-viewer.js (desktop only) */
 .zoom-trigger {
   display: block;
   width: 100%;

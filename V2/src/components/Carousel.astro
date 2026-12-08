@@ -1,9 +1,10 @@
 ---
 /* ============================================
-   FILM STRIP — a perforated band whose frames scroll sideways
+   CAROUSEL — a band of items that scrolls sideways, drawn as a perforated film
+   (art direction)
    Drag with the mouse, scroll or swipe; the scrubber shows the position
-   (film-strip.js). Each child of the slot is one frame (<li>).
-   Styles: src/styles/components/film-strip.css
+   (carousel.js). Each child of the slot is one item (<li>).
+   Styles: src/styles/components/carousel.css
 ============================================ */
 import SectionHeader from "./SectionHeader.astro";
 
@@ -20,13 +21,13 @@ interface Props {
 const { id, frame, number, titleEn, titleFr, countEn, countFr } = Astro.props;
 ---
 
-<section class="film-strip" id={id} data-frame={frame} data-component="FilmStrip">
+<section class="carousel" id={id} data-frame={frame} data-component="Carousel">
   <div class="container">
     <SectionHeader number={number} titleEn={titleEn} titleFr={titleFr} countEn={countEn} countFr={countFr} inverse compact />
   </div>
   <!-- Focusable so keyboard users can scroll it with the arrow keys -->
-  <ul class="film-strip-track" data-film-track tabindex="0" aria-label={titleEn} data-label-fr={titleFr}>
+  <ul class="carousel-list" data-carousel-list tabindex="0" aria-label={titleEn} data-label-fr={titleFr}>
     <slot />
   </ul>
-  <div class="film-strip-scrubber" data-film-scrubber aria-hidden="true"></div>
+  <div class="carousel-scrubber" data-carousel-scrubber aria-hidden="true"></div>
 </section>
