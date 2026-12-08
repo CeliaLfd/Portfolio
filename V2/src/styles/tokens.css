@@ -5,7 +5,7 @@
 ============================================ */
 
 :root {
-  --background:            hsl(34 47% 97%);
+  --background:    hsl(34 47% 97%);
   --surface:       hsl(34 21% 94%);
   --border:        hsl(0 0% 87.8%);
   --card:          var(--background);
@@ -32,7 +32,7 @@
 :root {
   /* Typography */
   --serif:   'Averia Serif Libre', 'Literata', serif;
-  --sans:    'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --sans:    'Inclusive Sans', 'Host Grotesk', system-ui, -apple-system, sans-serif;
   /* Large figures and labels (no separate display font in the new identity) */
   --display: var(--serif);
   --mono:    'JetBrains Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo,
@@ -41,7 +41,7 @@
   --hand:    'Caveat', 'Bradley Hand', cursive;
 
   /* Letter spacing shared by every text set in --serif */
-  --letter-spacing-serif: -0.03em;
+  --letter-spacing-serif: -0.02em;
 
   /* Breakpoints — read by JS (main.js).
      var() is not allowed in @media: keep CSS media queries in sync by hand. */
