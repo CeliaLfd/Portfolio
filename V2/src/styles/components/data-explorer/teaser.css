@@ -1,0 +1,46 @@
+/* ============================================
+   TEASER (Data Explorer, what we did next)
+   The next case study (Data Finder), announced with a status tag.
+============================================ */
+
+.teaser {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius-large);
+}
+
+@media (min-width: 900px) {
+  .teaser {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--space-6);
+    padding: var(--space-5);
+  }
+}
+
+.teaser-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.teaser-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-0) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+}
+
+.teaser-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}

@@ -1,0 +1,52 @@
+/* ============================================
+   DECISION (Data Explorer, the six decisions)
+   Its source in a bubble (data strategy, user feedback, researcher or
+   business need), then the text. Status tags quoted like the product UI.
+============================================ */
+
+.decision {
+  row-gap: var(--space-4);
+}
+
+/* source bubble (data strategy, user feedback, researcher or business need), echoes the interview cards */
+.decision-source {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  gap: var(--space-0);
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  background: var(--surface);
+  border-radius: var(--radius-large) var(--radius-large) var(--radius-large) 0;
+}
+
+.decision-label {
+  color: var(--muted);
+}
+
+.decision-label::before {
+  content: "\2192\00a0";
+  color: var(--accent);
+}
+
+.decision-body p {
+  margin: 0;
+}
+
+/* Status tags quoted in decision 01, like the product UI */
+.decision-status {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  vertical-align: 0.05em;
+}
+
+.decision-status[data-decision-tone="reviewed"] {
+  background: hsl(95 50% 90%);
+  color: hsl(95 70% 22%);
+}
+
+.decision-status[data-decision-tone="unreviewed"] {
+  background: hsl(40 12% 92%);
+  color: hsl(40 4% 28%);
+}

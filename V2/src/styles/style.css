@@ -57,6 +57,8 @@
 @import './components/data-explorer/needs-lens.css';
 @import './components/data-explorer/interviews.css';
 @import './components/data-explorer/workshop-notes.css';
-@import './components/data-explorer/cs-dataexplorer-decisions.css';
+@import './components/data-explorer/decision.css';
+@import './components/data-explorer/blockers.css';
+@import './components/data-explorer/teaser.css';
 @import './components/design-system/cs-designsystem-audit.css';
 @import './components/ai-assistant/cs-aiassistant.css';

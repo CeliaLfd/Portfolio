@@ -876,15 +876,15 @@ const steps: {
                 <span class="en">Every dataset, clearly labeled</span>
                 <span class="fr">Tous les datasets, clairement identifiés</span>
               </h3>
-              <div class="grid align-baseline cs-de-decision">
+              <div class="grid align-baseline decision">
                 <div>
-                  <p class="cs-de-answers">
-                    <span class="cs-de-answers-label text-caption"
+                  <p class="decision-source">
+                    <span class="decision-label text-caption"
                       ><span class="en">Data strategy</span><span class="fr"
                         >Stratégie data</span
                       ></span
                     >
-                    <span class="cs-de-answers-text text-quote-small">
+                    <span class="decision-answer text-quote-small">
                       <span class="en"
                         >20,000+ datasets, unreviewed included</span
                       >
@@ -894,17 +894,17 @@ const steps: {
                     </span>
                   </p>
                 </div>
-                <div class="cs-de-decision-body">
+                <div class="decision-body">
                   <p class="en">
                     The strategy was to open all 20,000+ datasets, but only
                     reviewed ones can be used to start an analysis. I made that
                     difference visible in the list and in the filters: a Status
                     column tags each dataset, <span
-                      class="cs-de-tag text-body-small"
-                      data-tone="reviewed">Reviewed</span
+                      class="decision-status text-body-small"
+                      data-decision-tone="reviewed">Reviewed</span
                     > in green and <span
-                      class="cs-de-tag text-body-small"
-                      data-tone="unreviewed">Unreviewed</span
+                      class="decision-status text-body-small"
+                      data-decision-tone="unreviewed">Unreviewed</span
                     > in gray, and a checkbox in the filters shows reviewed datasets
                     only.
                   </p>
@@ -914,11 +914,11 @@ const steps: {
                     lancer une analyse. J'ai rendu cette différence visible dans
                     la liste et dans les filtres&nbsp;: une colonne Status
                     étiquette chaque dataset, en vert pour <span
-                      class="cs-de-tag text-body-small"
-                      data-tone="reviewed">Reviewed</span
+                      class="decision-status text-body-small"
+                      data-decision-tone="reviewed">Reviewed</span
                     > et en gris pour <span
-                      class="cs-de-tag text-body-small"
-                      data-tone="unreviewed">Unreviewed</span
+                      class="decision-status text-body-small"
+                      data-decision-tone="unreviewed">Unreviewed</span
                     >, et une case à cocher dans les filtres permet de
                     n'afficher que les validés.
                   </p>
@@ -948,15 +948,15 @@ const steps: {
                   >Des datasets compréhensibles d'un coup d'œil</span
                 >
               </h3>
-              <div class="grid align-baseline cs-de-decision">
+              <div class="grid align-baseline decision">
                 <div>
-                  <p class="cs-de-answers">
-                    <span class="cs-de-answers-label text-caption"
+                  <p class="decision-source">
+                    <span class="decision-label text-caption"
                       ><span class="en">User feedback</span><span class="fr"
                         >Retour utilisateur</span
                       ></span
                     >
-                    <span class="cs-de-answers-text text-quote-small">
+                    <span class="decision-answer text-quote-small">
                       <span class="en"
                         >“I don't understand what each dataset is about: the
                         title doesn't mean anything to me.”</span
@@ -968,7 +968,7 @@ const steps: {
                     </span>
                   </p>
                 </div>
-                <div class="cs-de-decision-body">
+                <div class="decision-body">
                   <p class="en">
                     Each dataset now has a title and a description instead of a
                     technical ID, linked to its source publication. Users can
@@ -1020,21 +1020,21 @@ const steps: {
                 <span class="en">Search that looks inside datasets</span>
                 <span class="fr">Une recherche qui lit le contenu</span>
               </h3>
-              <div class="grid align-baseline cs-de-decision">
+              <div class="grid align-baseline decision">
                 <div>
-                  <p class="cs-de-answers">
-                    <span class="cs-de-answers-label text-caption"
+                  <p class="decision-source">
+                    <span class="decision-label text-caption"
                       ><span class="en">Researcher need</span><span class="fr"
                         >Besoin des chercheurs</span
                       ></span
                     >
-                    <span class="cs-de-answers-text text-quote-small">
+                    <span class="decision-answer text-quote-small">
                       <span class="en">Make discovery easier</span>
                       <span class="fr">Faciliter la découverte</span>
                     </span>
                   </p>
                 </div>
-                <div class="cs-de-decision-body">
+                <div class="decision-body">
                   <p class="en">
                     Search now covers the full content of each dataset: title,
                     description and metadata. I designed the results to
@@ -1075,21 +1075,21 @@ const steps: {
                 <span class="en">Filters that are easier to navigate</span>
                 <span class="fr">Des filtres plus simples à parcourir</span>
               </h3>
-              <div class="grid align-baseline cs-de-decision">
+              <div class="grid align-baseline decision">
                 <div>
-                  <p class="cs-de-answers">
-                    <span class="cs-de-answers-label text-caption"
+                  <p class="decision-source">
+                    <span class="decision-label text-caption"
                       ><span class="en">User feedback</span><span class="fr"
                         >Retours utilisateurs</span
                       ></span
                     >
-                    <span class="cs-de-answers-text text-quote-small">
+                    <span class="decision-answer text-quote-small">
                       <span class="en">Three blockers on filters</span>
                       <span class="fr">Trois blocages sur les filtres</span>
                     </span>
                   </p>
                 </div>
-                <div class="cs-de-decision-body">
+                <div class="decision-body">
                   <p class="en">
                     Filters changed the most. I reworked them on three levels,
                     one for each thing researchers told us.
@@ -1100,14 +1100,14 @@ const steps: {
                   </p>
                 </div>
               </div>
-              <ol class="cs-de-levels">
-                <li class="cs-de-level">
+              <ol class="blockers">
+                <li class="blockers-item">
                   <span class="text-label text-muted" aria-hidden="true">01</span>
-                  <h4 class="cs-de-level-title text-subtitle">
+                  <h4 class="blockers-title text-subtitle">
                     <span class="en">Visible by default</span>
                     <span class="fr">Visibles par défaut</span>
                   </h4>
-                  <p class="cs-de-level-quote text-quote-small">
+                  <p class="blockers-quote text-quote-small">
                     <span class="en"
                       >“I can't find the filters I use most often.”</span
                     >
@@ -1130,13 +1130,13 @@ const steps: {
                     >
                   </p>
                 </li>
-                <li class="cs-de-level">
+                <li class="blockers-item">
                   <span class="text-label text-muted" aria-hidden="true">02</span>
-                  <h4 class="cs-de-level-title text-subtitle">
+                  <h4 class="blockers-title text-subtitle">
                     <span class="en">Organized by use</span>
                     <span class="fr">Organisés par usage</span>
                   </h4>
-                  <p class="cs-de-level-quote text-quote-small">
+                  <p class="blockers-quote text-quote-small">
                     <span class="en"
                       >“There are way too many filters, and way too many values
                       in each one.”</span
@@ -1164,13 +1164,13 @@ const steps: {
                     >
                   </p>
                 </li>
-                <li class="cs-de-level">
+                <li class="blockers-item">
                   <span class="text-label text-muted" aria-hidden="true">03</span>
-                  <h4 class="cs-de-level-title text-subtitle">
+                  <h4 class="blockers-title text-subtitle">
                     <span class="en">Explained</span>
                     <span class="fr">Expliqués</span>
                   </h4>
-                  <p class="cs-de-level-quote text-quote-small">
+                  <p class="blockers-quote text-quote-small">
                     <span class="en"
                       >“I don't always understand what each filter means, the
                       terms are too scientific for me.”</span
@@ -1227,21 +1227,21 @@ const steps: {
                 <span class="en">Metrics that show the scale</span>
                 <span class="fr">Des métriques qui montrent l'échelle</span>
               </h3>
-              <div class="grid align-baseline cs-de-decision">
+              <div class="grid align-baseline decision">
                 <div>
-                  <p class="cs-de-answers">
-                    <span class="cs-de-answers-label text-caption"
+                  <p class="decision-source">
+                    <span class="decision-label text-caption"
                       ><span class="en">Business need</span><span class="fr"
                         >Besoin business</span
                       ></span
                     >
-                    <span class="cs-de-answers-text text-quote-small">
+                    <span class="decision-answer text-quote-small">
                       <span class="en">Show the full scale</span>
                       <span class="fr">Montrer toute l'échelle</span>
                     </span>
                   </p>
                 </div>
-                <div class="cs-de-decision-body">
+                <div class="decision-body">
                   <p class="en">
                     With the PM, we narrowed the metrics down to the few that
                     best show the size of the database. They update with the
@@ -1278,15 +1278,15 @@ const steps: {
                 <span class="en">Datasets you can find again</span>
                 <span class="fr">Des datasets qu'on retrouve</span>
               </h3>
-              <div class="grid align-baseline cs-de-decision">
+              <div class="grid align-baseline decision">
                 <div>
-                  <p class="cs-de-answers">
-                    <span class="cs-de-answers-label text-caption"
+                  <p class="decision-source">
+                    <span class="decision-label text-caption"
                       ><span class="en">User feedback</span><span class="fr"
                         >Retour utilisateur</span
                       ></span
                     >
-                    <span class="cs-de-answers-text text-quote-small">
+                    <span class="decision-answer text-quote-small">
                       <span class="en"
                         >“I can't find a dataset I've already looked at.”</span
                       >
@@ -1297,7 +1297,7 @@ const steps: {
                     </span>
                   </p>
                 </div>
-                <div class="cs-de-decision-body">
+                <div class="decision-body">
                   <p class="en">
                     I designed and built a way to save datasets and open them
                     again in one click, without searching again or rebuilding
@@ -1400,8 +1400,8 @@ const steps: {
               ></span
             >
           </p>
-          <article class="cs-de-next">
-            <div class="cs-de-next-text">
+          <article class="teaser">
+            <div class="teaser-text">
               <p class="subsection-title text-overline" data-marker>
                 <span class="en">Data Finder · AI assistant</span>
                 <span class="fr">Data Finder · Assistant IA</span>
@@ -1430,7 +1430,7 @@ const steps: {
                 animé un workshop comme pour le Data Explorer, puis je l'ai
                 codé.
               </p>
-              <span class="cs-de-next-pill text-caption">
+              <span class="teaser-tag text-caption">
                 <span class="en">Case study coming soon</span>
                 <span class="fr">Case study à venir</span>
               </span>

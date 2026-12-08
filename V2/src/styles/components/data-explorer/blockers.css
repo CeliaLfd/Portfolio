@@ -1,0 +1,39 @@
+/* ============================================
+   BLOCKERS (Data Explorer, decision 04)
+   The three filter blockers, one card each, with a user quote.
+============================================ */
+
+.blockers {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .blockers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.blockers-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+}
+
+.blockers-title {
+  margin: 0;
+}
+
+.blockers-quote {
+  margin: var(--space-0) 0 var(--space-1);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+}
