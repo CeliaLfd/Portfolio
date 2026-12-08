@@ -13,7 +13,7 @@ export function createOdometer(el, { label } = {}) {
   sr.className = 'visually-hidden';
   if (label) sr.textContent = label;
   const odo = document.createElement('span');
-  odo.className = 'odo';
+  odo.className = 'odometer';
   odo.setAttribute('aria-hidden', 'true');
   el.replaceChildren(sr, odo);
 
@@ -30,9 +30,9 @@ export function createOdometer(el, { label } = {}) {
           return still;
         }
         const digit = document.createElement('span');
-        digit.className = 'odo-digit';
+        digit.className = 'odometer-digit';
         const strip = document.createElement('span');
-        strip.className = 'odo-strip';
+        strip.className = 'odometer-strip';
         strip.dataset.odometerStrip = '';
         strip.style.setProperty('--index', i++);
         for (let k = 0; k <= 9; k++) {
