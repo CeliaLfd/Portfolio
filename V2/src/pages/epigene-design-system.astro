@@ -796,7 +796,7 @@ const auditScreens = [
               <ul class="goals-list">
                 <li class="goals-item">
                   <span class="goals-icon"><Icon name="link" /></span>
-                  <div class="stack gap-0">
+                  <div class="stack gap-1">
                     <p class="goals-title text-title-small">
                       <span class="en">One source of truth</span>
                       <span class="fr">Une source unique de vérité</span>
@@ -817,7 +817,7 @@ const auditScreens = [
                 </li>
                 <li class="goals-item">
                   <span class="goals-icon"><Icon name="grid" /></span>
-                  <div class="stack gap-0">
+                  <div class="stack gap-1">
                     <p class="goals-title text-title-small">
                       <span class="en">Consistency by default</span>
                       <span class="fr">La cohérence par défaut</span>
@@ -846,7 +846,7 @@ const auditScreens = [
               <ul class="goals-list">
                 <li class="goals-item">
                   <span class="goals-icon"><Icon name="growth" /></span>
-                  <div class="stack gap-0">
+                  <div class="stack gap-1">
                     <p class="goals-title text-title-small">
                       <span class="en">Built to grow</span>
                       <span class="fr">Pensé pour grandir</span>
@@ -867,7 +867,7 @@ const auditScreens = [
                 </li>
                 <li class="goals-item">
                   <span class="goals-icon"><Icon name="bolt" /></span>
-                  <div class="stack gap-0">
+                  <div class="stack gap-1">
                     <p class="goals-title text-title-small">
                       <span class="en">A small team, moving faster</span>
                       <span class="fr">Une petite équipe, plus rapide</span>
@@ -912,22 +912,24 @@ const auditScreens = [
           </div>
           <div class="chapter-subsections">
             <div class="subsection split align-center">
-              <div>
+              <div class="stack gap-1">
                 <h3 class="text-title-small">
                   <span class="en">Foundations</span>
                   <span class="fr">Les fondations</span>
                 </h3>
-                <p class="en text-body">
-                  It all starts with the foundations: colors, typography, and
-                  spacing. A shared base that guarantees visual consistency
-                  across the whole product, and that every component builds on.
-                </p>
-                <p class="fr text-body">
-                  Tout part des fondations : les couleurs, la typographie et les
-                  espacements. Une base commune qui garantit la cohérence
-                  visuelle sur l'ensemble du produit, et sur laquelle tous les
-                  composants s'appuient.
-                </p>
+                <div>
+                  <p class="en text-body">
+                    It all starts with the foundations: colors, typography, and
+                    spacing. A shared base that guarantees visual consistency
+                    across the whole product, and that every component builds on.
+                  </p>
+                  <p class="fr text-body">
+                    Tout part des fondations : les couleurs, la typographie et les
+                    espacements. Une base commune qui garantit la cohérence
+                    visuelle sur l'ensemble du produit, et sur laquelle tous les
+                    composants s'appuient.
+                  </p>
+                </div>
               </div>
               <div class="screenshot screenshot-quiet" data-lightbox>
                 <video
@@ -944,35 +946,37 @@ const auditScreens = [
               </div>
             </div>
             <div class="subsection split align-center">
-              <div>
+              <div class="stack gap-1">
                 <h3 class="text-title-small">
                   <span class="en">Design tokens</span>
                   <span class="fr">Les design tokens</span>
                 </h3>
-                <p class="en text-body">
-                  As the design's single source of truth, design tokens unify
-                  visual choices to deliver a smooth, consistent experience
-                  across the entire product.
-                </p>
-                <p class="en text-body">
-                  For users, the same cues show up everywhere, from one screen
-                  to the next. For the product, a base that holds over time and
-                  grows without rebuilding it. For the teams, a shared reference
-                  between design and development: fewer back-and-forths and
-                  faster decisions.
-                </p>
-                <p class="fr text-body">
-                  Source unique de vérité du design, les design tokens unifient
-                  les choix visuels pour offrir une expérience fluide et
-                  cohérente sur l'ensemble du produit.
-                </p>
-                <p class="fr text-body">
-                  Pour les utilisateurs, les mêmes repères se retrouvent
-                  partout, d'un écran à l'autre. Pour le produit, une base qui
-                  tient dans le temps et grandit sans tout refaire. Pour les
-                  équipes, une référence commune entre design et développement :
-                  moins d'allers-retours et des décisions plus rapides.
-                </p>
+                <div>
+                  <p class="en text-body">
+                    As the design's single source of truth, design tokens unify
+                    visual choices to deliver a smooth, consistent experience
+                    across the entire product.
+                  </p>
+                  <p class="en text-body">
+                    For users, the same cues show up everywhere, from one screen
+                    to the next. For the product, a base that holds over time and
+                    grows without rebuilding it. For the teams, a shared reference
+                    between design and development: fewer back-and-forths and
+                    faster decisions.
+                  </p>
+                  <p class="fr text-body">
+                    Source unique de vérité du design, les design tokens unifient
+                    les choix visuels pour offrir une expérience fluide et
+                    cohérente sur l'ensemble du produit.
+                  </p>
+                  <p class="fr text-body">
+                    Pour les utilisateurs, les mêmes repères se retrouvent
+                    partout, d'un écran à l'autre. Pour le produit, une base qui
+                    tient dans le temps et grandit sans tout refaire. Pour les
+                    équipes, une référence commune entre design et développement :
+                    moins d'allers-retours et des décisions plus rapides.
+                  </p>
+                </div>
               </div>
               <div class="screenshot screenshot-quiet" data-lightbox>
                 <video
@@ -991,77 +995,83 @@ const auditScreens = [
 
             <div class="subsection">
               <div class="grid">
-                <div>
+                <div class="stack gap-1">
                   <h3 class="text-title-small">
                     <span class="en">Components</span>
                     <span class="fr">Les composants</span>
                   </h3>
-                  <p class="en text-body">
-                    Components assemble the design tokens into reusable
-                    elements: built once, used everywhere, they guarantee
-                    consistency and speed up design.
-                  </p>
-                  <p class="en text-body">
-                    Teams reuse the same blocks instead of redrawing them, and a
-                    fix on the base propagates to every variant at once.
-                  </p>
-                  <p class="fr text-body">
-                    Les composants assemblent les design tokens en éléments
-                    réutilisables : construits une fois, déclinés partout, ils
-                    garantissent la cohérence et accélèrent la conception.
-                  </p>
-                  <p class="fr text-body">
-                    Les équipes réutilisent les mêmes blocs au lieu de les
-                    redessiner, et une correction sur la base se répercute à
-                    toutes les variantes d'un coup.
-                  </p>
+                  <div>
+                    <p class="en text-body">
+                      Components assemble the design tokens into reusable
+                      elements: built once, used everywhere, they guarantee
+                      consistency and speed up design.
+                    </p>
+                    <p class="en text-body">
+                      Teams reuse the same blocks instead of redrawing them, and a
+                      fix on the base propagates to every variant at once.
+                    </p>
+                    <p class="fr text-body">
+                      Les composants assemblent les design tokens en éléments
+                      réutilisables : construits une fois, déclinés partout, ils
+                      garantissent la cohérence et accélèrent la conception.
+                    </p>
+                    <p class="fr text-body">
+                      Les équipes réutilisent les mêmes blocs au lieu de les
+                      redessiner, et une correction sur la base se répercute à
+                      toutes les variantes d'un coup.
+                    </p>
+                  </div>
                 </div>
-                <div>
+                <div class="stack gap-1">
                   <h3 class="text-title-small">
                     <span class="en">Structure</span>
                     <span class="fr">La structure</span>
                   </h3>
-                  <p class="en text-body">
-                    The system follows atomic design principles: it starts from
-                    the smallest elements and assembles them into larger and
-                    larger blocks (from atoms to molecules, then organisms).
-                    This logic keeps the library tidy and easy to extend as the
-                    product grows.
-                  </p>
-                  <p class="fr text-body">
-                    Le système suit les principes de l'atomic design : il part
-                    des plus petits éléments pour les assembler en blocs de plus
-                    en plus larges (des atomes aux molécules, puis aux
-                    organismes). Cette logique garde la librairie ordonnée et
-                    simple à étendre à mesure que le produit grandit.
-                  </p>
+                  <div>
+                    <p class="en text-body">
+                      The system follows atomic design principles: it starts from
+                      the smallest elements and assembles them into larger and
+                      larger blocks (from atoms to molecules, then organisms).
+                      This logic keeps the library tidy and easy to extend as the
+                      product grows.
+                    </p>
+                    <p class="fr text-body">
+                      Le système suit les principes de l'atomic design : il part
+                      des plus petits éléments pour les assembler en blocs de plus
+                      en plus larges (des atomes aux molécules, puis aux
+                      organismes). Cette logique garde la librairie ordonnée et
+                      simple à étendre à mesure que le produit grandit.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="subsection split align-center">
-              <div>
+              <div class="stack gap-1">
                 <h3 class="text-title-small">
                   <span class="en">One system, two sides</span>
                   <span class="fr">Un système, deux faces</span>
                 </h3>
-                <p class="en text-body">
-                  The same button exists identically in Figma and in code: same
-                  tokens, same structure, same naming. Because I code, I
-                  implemented it myself in React and ReScript, mirroring the
-                  Figma tokens and atomic structure, and documented it in
-                  Storybook, where each variant is tested in real conditions.
-                  Design and code aren't two versions to keep in sync, but a
-                  single shared source.
-                </p>
-                <p class="fr text-body">
-                  Le même bouton existe à l'identique côté Figma et côté code :
-                  mêmes tokens, même structure, même nommage. Parce que je code,
-                  je l'ai implémenté moi-même, puis documenté dans Storybook, où
-                  chaque variante se teste en conditions réelles. Design et code
-                  ne sont pas deux versions à synchroniser, mais une seule
-                  source partagée.
-                </p>
+                <div>
+                  <p class="en text-body">
+                    The same button exists identically in Figma and in code: same
+                    tokens, same structure, same naming. Because I code, I
+                    implemented it myself in React and ReScript, mirroring the
+                    Figma tokens and atomic structure, and documented it in
+                    Storybook, where each variant is tested in real conditions.
+                    Design and code aren't two versions to keep in sync, but a
+                    single shared source.
+                  </p>
+                  <p class="fr text-body">
+                    Le même bouton existe à l'identique côté Figma et côté code :
+                    mêmes tokens, même structure, même nommage. Parce que je code,
+                    je l'ai implémenté moi-même, puis documenté dans Storybook, où
+                    chaque variante se teste en conditions réelles. Design et code
+                    ne sont pas deux versions à synchroniser, mais une seule
+                    source partagée.
+                  </p>
+                </div>
               </div>
               <div class="screenshot screenshot-quiet" data-lightbox>
                 <img
@@ -1097,7 +1107,7 @@ const auditScreens = [
           </p>
           <ul class="impact">
             <li class="impact-row">
-              <div class="stack gap-0">
+              <div class="stack gap-1">
                 <h3 class="text-title-small">
                   <span class="en">A consistent experience</span>
                   <span class="fr">Une expérience cohérente</span>
@@ -1134,7 +1144,7 @@ const auditScreens = [
               </p>
             </li>
             <li class="impact-row">
-              <div class="stack gap-0">
+              <div class="stack gap-1">
                 <h3 class="text-title-small">
                   <span class="en">A stronger, more mature brand image</span>
                   <span class="fr">Une image de marque renforcée et mature</span
@@ -1173,7 +1183,7 @@ const auditScreens = [
               </p>
             </li>
             <li class="impact-row">
-              <div class="stack gap-0">
+              <div class="stack gap-1">
                 <h3 class="text-title-small">
                   <span class="en">A team that started working with design</span
                   >
@@ -1210,7 +1220,7 @@ const auditScreens = [
               </p>
             </li>
             <li class="impact-row">
-              <div class="stack gap-0">
+              <div class="stack gap-1">
                 <h3 class="text-title-small">
                   <span class="en">A system that lasted</span>
                   <span class="fr">Un système qui dure</span>

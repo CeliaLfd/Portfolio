@@ -55,11 +55,6 @@
   height: var(--space-4);
 }
 
-.goals-title {
-  margin: 0;
-}
-
 .goals-text {
-  margin: var(--space-0) 0 0;
   color: var(--muted);
 }
