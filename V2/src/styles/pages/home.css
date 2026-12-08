@@ -20,50 +20,34 @@
 
 .home-section.is-card { background: var(--card); }
 
-/* Marking above a title, like the edge print of a film */
-.home-edge {
+/* Label above a title, drawn like the edge print of a film */
+.home-label {
   margin-bottom: var(--space-5);
   color: var(--accent-darker);
 }
 
-.home-lead {
-  margin-bottom: var(--space-5);
-}
-
-.text-link {
-  font-weight: 500;
-  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat;
-  padding-bottom: var(--space-0);
-  transition: background-size var(--duration) ease, color var(--duration) ease;
-}
-
-.text-link:hover {
-  background-size: 100% 100%;
-  color: var(--on-accent);
-}
-
 /* ---------- 2. Intro ---------- */
 
-.home-hero {
+.home-intro {
   position: relative;
   padding: var(--space-6) 0 var(--space-6);
 }
 
 @media (min-width: 750px) {
-  .home-hero { padding: var(--space-9) 0 var(--space-8); }
+  .home-intro { padding: var(--space-9) 0 var(--space-8); }
 }
 
-.home-hero-title {
+.home-title {
   max-width: 14ch;
   margin-bottom: var(--space-6);
 }
 
-.home-hero-title em {
+.home-title em {
   font-style: italic;
   color: var(--accent);
 }
 
-.home-hero-actions {
+.home-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
@@ -72,14 +56,14 @@
 
 /* ---------- 3. Two hats ---------- */
 
-.home-hats-title .is-code {
+.home-statement .home-code {
   font-family: var(--mono);
   font-size: 0.8em;
   letter-spacing: -0.02em;
 }
 
 /* The two texts sit under their panels (ComponentComparison, component-comparison.css) */
-.home-hats-hat {
+.home-role {
   margin-bottom: var(--space-1);
   font-family: var(--serif);
   font-size: var(--font-size-24);
@@ -87,7 +71,7 @@
   letter-spacing: var(--letter-spacing-serif);
 }
 
-.home-hats-hat.is-code {
+.home-role.home-code {
   font-family: var(--mono);
   font-size: var(--font-size-18);
   font-weight: 500;
@@ -96,13 +80,12 @@
 
 /* ---------- 4. Off frame ---------- */
 
-.home-off-foot {
+.home-more {
   display: flex;
   flex-wrap: wrap;
   justify-content: end;
   align-items: center;
   gap: var(--space-3);
-  margin-top: var(--space-4);
 }
 
 
@@ -118,8 +101,8 @@
 }
 
 /* The message of the contact-card (ContactCard.astro) */
-.home-contact-title {
+.home-invitation {
   max-width: 14ch;
 }
 
-.home-contact-title em { font-style: italic; }
+.home-invitation em { font-style: italic; }

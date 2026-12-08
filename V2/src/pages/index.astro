@@ -59,17 +59,17 @@ const jobs = [
 <Layout title="Célia Lafond — Senior Product Designer & Frontend Engineer">
   <main id="main" class="home">
     <!-- 01 · Intro -->
-    <section class="home-hero" id="intro" data-reading-progress-step="01">
+    <section class="home-intro" id="intro" data-reading-progress-step="01">
       <div class="container">
-        <p class="home-edge text-meta">
+        <p class="home-label text-meta">
           ▸ 01A&ensp;<span class="en">Product design × front-end</span><span class="fr">Design produit × front-end</span>
         </p>
-        <h1 class="home-hero-title text-display-large">
+        <h1 class="home-title text-display-large">
           <span class="en">I'm Célia, a<br />Product&nbsp;Designer <em>who engineers.</em></span>
           <span class="fr">Je suis Célia,<br />product&nbsp;designer <em>qui code.</em></span>
         </h1>
 
-        <div class="home-hero-actions">
+        <div class="home-actions">
           <Button href="#work">
             <span class="en">See the work ↓</span>
             <span class="fr">Voir les projets ↓</span>
@@ -142,22 +142,22 @@ const jobs = [
 
     <!-- 03 · Two hats: one component, designed (Figma) and built (live) -->
     <section class="home-section" id="hats" data-reading-progress-step="03">
-      <div class="container">
+      <div class="container stack gap-5">
         <SectionHeader number="03A" titleEn="Two hats" titleFr="Deux casquettes" />
-        <p class="home-hats-title text-display">
-          <span class="en">I design it. <span class="is-code">I build it.</span></span>
-          <span class="fr">Je le conçois. <span class="is-code">Je le code.</span></span>
+        <p class="home-statement text-display">
+          <span class="en">I design it. <span class="home-code">I build it.</span></span>
+          <span class="fr">Je le conçois. <span class="home-code">Je le code.</span></span>
         </p>
         <ComponentComparison>
           <div slot="designer">
-            <h3 class="home-hats-hat">Designer</h3>
+            <h3 class="home-role">Designer</h3>
             <p>
               <span class="en">I start from the problem, not from the screen: understanding user needs and business goals, choosing the right methods for each project, prototyping and iterating. Every decision has a reason, from the flow down to each state of a component, to craft interactive experiences that are simple to understand and a pleasure to use.</span>
               <span class="fr">Je pars du problème, pas de l'écran&nbsp;: comprendre les besoins des utilisateurs et les enjeux métier, choisir les bonnes méthodes pour chaque projet, prototyper et itérer. Chaque décision a sa raison, du parcours jusqu'aux états d'un composant, pour des expériences interactives simples à comprendre et agréables à utiliser.</span>
             </p>
           </div>
           <div slot="engineer">
-            <h3 class="home-hats-hat is-code">&lt;Engineer /&gt;</h3>
+            <h3 class="home-role home-code">&lt;Engineer /&gt;</h3>
             <p>
               <span class="en">I build what I design, in React, TypeScript and ReScript, with the same components and tokens as in Figma. Detail-oriented, I don't stop at 90%: fluid transitions between states, natural motion, accessibility, and nothing ships until it feels right.</span>
               <span class="fr">Je code ce que je conçois, en React, TypeScript et ReScript, avec les mêmes composants et les mêmes tokens que dans Figma. Attentive au détail, je ne m'arrête pas à 90&nbsp;%&nbsp;: transitions fluides entre les états, animations naturelles, accessibilité, et rien ne part en production tant que ce n'est pas juste.</span>
@@ -169,7 +169,7 @@ const jobs = [
 
     <!-- 04 · Experience -->
     <section class="home-section is-card" id="experience" data-reading-progress-step="04">
-      <div class="container">
+      <div class="container stack gap-5">
         <SectionHeader number="04A" titleEn="Experience" titleFr="Parcours" countEn="2016 → 2026" />
         <ExperienceTimeline jobs={jobs} />
       </div>
@@ -177,18 +177,20 @@ const jobs = [
 
     <!-- 05 · Off frame: photography, the personal touch -->
     <section class="home-section" id="off" data-reading-progress-step="05">
-      <div class="container">
+      <div class="container stack gap-5">
         <SectionHeader number="05A" titleEn="Off frame" titleFr="Hors cadre" />
         <p class="home-lead text-body-large">
           <span class="en">When I'm not designing, I'm behind a camera. Take a shot to develop a print.</span>
           <span class="fr">Quand je ne conçois pas, je suis derrière un appareil photo. Déclenchez pour développer un tirage.</span>
         </p>
-        <PhotoGallery photos={prints} develop />
-        <div class="home-off-foot">
-          <a class="text-link" href="/fun">
-            <span class="en">See more through my lens →</span>
-            <span class="fr">Voir plus à travers mon objectif →</span>
-          </a>
+        <div class="stack gap-4">
+          <PhotoGallery photos={prints} develop />
+          <div class="home-more">
+            <a class="link" href="/fun">
+              <span class="en">See more through my lens →</span>
+              <span class="fr">Voir plus à travers mon objectif →</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -196,9 +198,9 @@ const jobs = [
     <!-- 06 · Contact -->
     <section class="home-contact" id="contact" data-reading-progress-step="06">
       <div class="container">
-        <p class="home-edge text-meta">▸ 06A&ensp;<span class="en">Next frame</span><span class="fr">Vue suivante</span></p>
+        <p class="home-label text-meta">▸ 06A&ensp;<span class="en">Next frame</span><span class="fr">Vue suivante</span></p>
         <ContactCard>
-          <h2 class="home-contact-title text-display">
+          <h2 class="home-invitation text-display">
             <span class="en">Based in Lyon, open to remote. <Highlight><em>Let's talk.</em></Highlight></span>
             <span class="fr">Basée à Lyon, ouverte au remote. <Highlight><em>Parlons-en.</em></Highlight></span>
           </h2>

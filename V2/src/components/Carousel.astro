@@ -22,8 +22,8 @@ const { id, step, number, titleEn, titleFr, countEn, countFr } = Astro.props;
 ---
 
 <section class="carousel" id={id} data-reading-progress-step={step} data-component="Carousel">
-  <div class="container">
-    <SectionHeader number={number} titleEn={titleEn} titleFr={titleFr} countEn={countEn} countFr={countFr} inverse compact />
+  <div class="container carousel-header">
+    <SectionHeader number={number} titleEn={titleEn} titleFr={titleFr} countEn={countEn} countFr={countFr} inverse />
   </div>
   <!-- Focusable so keyboard users can scroll it with the arrow keys -->
   <ul class="carousel-list" data-carousel-list tabindex="0" aria-label={titleEn} data-label-fr={titleFr}>

@@ -29,6 +29,9 @@
 .carousel::before { top: var(--space-1); }
 .carousel::after { bottom: var(--space-1); }
 
+/* The title stays closer to its items than to the edge */
+.carousel-header { margin-bottom: var(--space-4); }
+
 .carousel-list {
   display: flex;
   gap: var(--space-4);
@@ -46,7 +49,10 @@
 /* Frames further apart than a photo and its caption (mobile keeps a peek
    of the next frame) */
 @media (min-width: 750px) {
-  .carousel-list { gap: var(--space-5); }
+  /* The title stays closer to its items than to the edge */
+.carousel-header { margin-bottom: var(--space-4); }
+
+.carousel-list { gap: var(--space-5); }
 }
 
 .carousel-list::-webkit-scrollbar { display: none; }
@@ -87,6 +93,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .carousel-list { scroll-behavior: smooth; }
+  /* The title stays closer to its items than to the edge */
+.carousel-header { margin-bottom: var(--space-4); }
+
+.carousel-list { scroll-behavior: smooth; }
   .carousel-list.is-dragging { scroll-behavior: auto; }
 }

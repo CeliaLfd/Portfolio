@@ -1,0 +1,16 @@
+/* ============================================
+   LINK — a standalone link, underlined in accent; the accent fills it on
+   hover
+============================================ */
+
+.link {
+  font-weight: 500;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat;
+  padding-bottom: var(--space-0);
+  transition: background-size var(--duration) ease, color var(--duration) ease;
+}
+
+.link:hover {
+  background-size: 100% 100%;
+  color: var(--on-accent);
+}

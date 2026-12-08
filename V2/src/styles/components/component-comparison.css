@@ -20,7 +20,6 @@
     "live"
     "engineer";
   gap: var(--space-4);
-  margin-top: var(--space-5);
 }
 
 @media (min-width: 1000px) {
