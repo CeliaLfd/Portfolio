@@ -156,7 +156,7 @@
   line-height: var(--line-height-14);
   font-weight: 500;
   cursor: pointer;
-  transition: background-color var(--duration-fast) ease-out, scale var(--duration-fast) ease-out;
+  transition: scale var(--duration-fast) ease-out;
 }
 
 .photo-actions-action:hover { background: var(--color-surface-inverse-hover); }
@@ -210,7 +210,6 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  transition: background-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
 }
 
 /* Same outer height as close: the track's padding comes off each segment,
@@ -323,7 +322,6 @@
   line-height: var(--line-height-14);
   text-align: left;
   cursor: pointer;
-  transition: background-color 120ms ease-out;
 }
 
 .photo-actions-item:hover { background: var(--color-surface-inverse-hover); }
