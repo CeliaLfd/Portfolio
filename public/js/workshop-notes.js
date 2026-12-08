@@ -3,7 +3,7 @@
 ============================================ */
 
 export function initWorkshopNotes() {
-  const groups = document.querySelectorAll('[data-notes]');
+  const groups = document.querySelectorAll('[data-workshop-notes]');
   if (!groups.length) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;

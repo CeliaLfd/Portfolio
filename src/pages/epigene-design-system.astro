@@ -2,8 +2,9 @@
 import { asset } from "../lib/asset";
 import Layout from "../layouts/Layout.astro";
 import Card from "../components/Card.astro";
-import CardSection from "../components/CardSection.astro";
+import SummaryItem from "../components/SummaryItem.astro";
 import AuditTour from "../components/AuditTour.astro";
+import BeforeAfter from "../components/BeforeAfter.astro";
 import Icon from "../components/Icon.astro";
 
 /* Audit walkthrough: the analysis flow in 2022, notes taken from the Figma audit.
@@ -273,20 +274,20 @@ const auditScreens = [
 ---
 
 <Layout
-  expectId="cs-cover"
+  expectId="case-study-cover"
   title="Design System | Epigene Labs | Célia Lafond"
   description="Building mCUBE's first design system at Epigene Labs, from a UI/UX audit to a complete, scalable system shared across Figma and code."
 >
-  <main id="main" class="cs-page container">
-    <div class="cs-page-hero">
-      <a href="/" class="cs-back">
+  <main id="main" class="case-study-page container">
+    <div class="case-study-header">
+      <a href="/" class="back-link text-caption" data-back-link>
         <svg viewBox="0 0 24 24"
           ><polyline points="15 18 9 12 15 6"></polyline></svg
         >
         <span class="en">Work</span>
         <span class="fr">Projets</span>
       </a>
-      <h1 class="cs-page-title reveal">
+      <h1 class="case-study-header-title text-title-large" data-reveal>
         <span class="en"
           >Building mCUBE's first design system,<br />from audit to code</span
         >
@@ -294,19 +295,19 @@ const auditScreens = [
           >Construire le premier design system de mCUBE,<br />de l'audit au code</span
         >
       </h1>
-      <p class="cs-page-company reveal">Epigene Labs &middot; 2022 – 2026</p>
+      <p class="case-study-header-company text-body-small" data-reveal>Epigene Labs &middot; 2022 – 2026</p>
 
       <!-- Same transition name as the home card cover (transitions.css) -->
-      <div id="cs-cover" class="cs-hero-image reveal" data-vt-cover style="view-transition-name: cover-epigene-design-system">
+      <div id="case-study-cover" class="case-study-header-cover" data-reveal data-view-transition-cover style="view-transition-name: cover-epigene-design-system">
         <img
           src={asset("cover-design-system.webp")}
           alt="mCUBE: Design System"
           data-alt-fr="mCUBE : Design System"
-          onerror="this.parentElement.innerHTML='<div class=&quot;cs-img-placeholder&quot;>mCUBE: Design System</div>'"
+          onerror="this.parentElement.innerHTML='<div class=&quot;screenshot-placeholder&quot;>mCUBE: Design System</div>'"
         />
       </div>
-      <div class="cs-hero-summary reveal">
-        <div class="cs-summary-col">
+      <div class="case-study-header-summary" data-reveal>
+        <div class="case-study-header-column">
           <Card
             titleEn="Product"
             titleFr="Produit"
@@ -316,44 +317,44 @@ const auditScreens = [
             textFr="mCUBE est une plateforme d'analyse de données génomiques pour les chercheurs en oncologie. Elle a été construite par des ingénieurs, sans designer et sans aucune décision de design documentée. J'ai piloté la refonte, d'un audit UI jusqu'à un design system complet, implémenté directement dans la codebase."
           />
           <Card titleEn="Details" titleFr="Détails">
-            <CardSection
+            <SummaryItem
               textEn="Product Designer ∙ Frontend Engineer"
               captionEn="Role"
               captionFr="Rôle"
             />
-            <CardSection
+            <SummaryItem
               textEn="Figma ∙ React.js ∙ ReScript"
               captionEn="Tools / Stack"
               captionFr="Outils / Stack"
             />
-            <CardSection
+            <SummaryItem
               textEn="1 product designer & front-end engineer (me) ∙ VP & CTO as stakeholders"
               textFr="1 designeuse & développeuse front-end (moi) ∙ VP & CTO comme parties prenantes"
               captionEn="Team"
               captionFr="Équipe"
             />
-            <CardSection
+            <SummaryItem
               textEn="UX/UI Audit ∙ Design Systems ∙ Component Architecture"
               textFr="Audit UX/UI ∙ Design Systems ∙ Architecture de composants"
               captionEn="Scope"
             />
           </Card>
         </div>
-        <div class="cs-summary-col">
+        <div class="case-study-header-column">
           <Card>
-            <CardSection
+            <SummaryItem
               titleEn="Problem"
               titleFr="Problème"
               textEn="An interface never designed for the people using it: no landmarks in the flows, primary actions hidden, no feedback, and components that behaved differently from one screen to the next."
               textFr="Une interface jamais pensée pour ses utilisateurs : pas de repères dans les parcours, des actions principales cachées, aucun feedback, et des composants incohérents d'un écran à l'autre."
             />
-            <CardSection
+            <SummaryItem
               titleEn="Solution"
               titleFr="Solution"
               textEn="I built a complete design system from scratch: colors, typography, spacing, components, grid. Then I redesigned the product around it, implementing it directly in the front-end to keep design and code in sync."
               textFr="J'ai construit un design system complet de zéro : couleurs, typographie, espacement, composants, grille. Puis j'ai redesigné le produit autour de cette base, en l'implémentant directement en front-end pour garder design et code alignés."
             />
-            <CardSection
+            <SummaryItem
               titleEn="Result"
               titleFr="Résultat"
               textEn={`Design became a selling point. Users described the product as "user-friendly", and the term went into every marketing post and into pitches to leading biopharma organizations, alongside cloud architecture and data coverage. A rare differentiator in a field where design is often an afterthought.`}
@@ -363,14 +364,14 @@ const auditScreens = [
         </div>
       </div>
     </div>
-    <div class="cs-main">
-      <section class="cs-section reveal" id="context">
-        <h2 class="cs-section-heading">
+    <div class="case-study-page-body">
+      <section class="chapter" data-reveal id="context">
+        <h2 class="chapter-title text-overline">
           <span class="en">Context</span>
           <span class="fr">Contexte</span>
         </h2>
-        <div class="grid-2 items-baseline">
-          <p class="cs-section-heading-legend">
+        <div class="grid align-baseline">
+          <p class="text-lead text-muted">
             <span class="en">
               Epigene Labs is a <span class="text-accent">biotech startup</span> specializing
               in <span class="text-accent">precision oncology</span>.
@@ -383,7 +384,7 @@ const auditScreens = [
             </span>
           </p>
           <div>
-            <p class="en">
+            <p class="en text-body">
               It puts genomic data to work for cancer research. How? Through
               mCUBE, a genomic data analysis platform for oncology researchers.
               In 2022, the product was in its early days: a single type of
@@ -391,7 +392,7 @@ const auditScreens = [
               rethink the interface, which had never been designed by a
               designer.
             </p>
-            <p class="fr">
+            <p class="fr text-body">
               Elle met la donnée génomique au service de la recherche contre le
               cancer. Comment ? À travers mCUBE, une plateforme d'analyse de
               données génomiques destinée aux chercheurs en oncologie. En 2022,
@@ -403,14 +404,14 @@ const auditScreens = [
         </div>
       </section>
 
-      <section class="cs-section reveal" id="problem">
-        <h2 class="cs-section-heading">
+      <section class="chapter" data-reveal id="problem">
+        <h2 class="chapter-title text-overline">
           <span class="en">Problem</span>
           <span class="fr">Problème</span>
         </h2>
-        <div class="cs-section-content">
-          <div class="grid-2 items-baseline">
-            <p class="cs-section-heading-legend">
+        <div class="chapter-body">
+          <div class="grid align-baseline">
+            <p class="text-lead text-muted">
               <span class="en">
                 A solid product, but <span class="text-accent"
                   >no foundation</span
@@ -423,7 +424,7 @@ const auditScreens = [
               </span>
             </p>
             <div>
-              <p class="en">
+              <p class="en text-body">
                 mCUBE was built by engineers responding to requests from
                 leadership, with the VP acting as the link to the business and
                 the clients. Two things were missing: a product team to
@@ -431,7 +432,7 @@ const auditScreens = [
                 to frame the interfaces. Without that foundation, every screen
                 went its own way.
               </p>
-              <p class="fr">
+              <p class="fr text-body">
                 mCUBE était construit par des ingénieurs qui répondaient aux
                 demandes de la hiérarchie, le VP faisant le lien avec le
                 business et les clients. Il manquait deux choses : une équipe
@@ -443,43 +444,43 @@ const auditScreens = [
           </div>
           <!-- Before screenshots, hidden while the audit walkthrough is in progress
           <div
-            class="cs-img-wrapper cs-img-grid cs-img-grid-2"
-            data-slider-mobile
+            class="screenshots"
+            data-slider
           >
-            <div class="cs-img">
+            <div class="screenshot" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
                 src={asset("design-system-problem-before-1.webp")}
                 alt="UI Audit epigene labs"
-                onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder" style="aspect-ratio:4/3">UI Audit</div>&apos;'
+                onerror='this.parentElement.innerHTML=&apos;<div class="screenshot-placeholder text-caption" style="aspect-ratio:4/3">UI Audit</div>&apos;'
               />
             </div>
-            <div class="cs-img">
+            <div class="screenshot" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
                 src={asset("design-system-problem-before-2.webp")}
                 alt="UI Audit epigene labs"
-                onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder" style="aspect-ratio:4/3">UI Audit</div>&apos;'
+                onerror='this.parentElement.innerHTML=&apos;<div class="screenshot-placeholder text-caption" style="aspect-ratio:4/3">UI Audit</div>&apos;'
               />
             </div>
-            <div class="cs-img">
+            <div class="screenshot" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
                 src={asset("design-system-problem-before-3.webp")}
                 alt="UI Audit epigene labs"
-                onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder" style="aspect-ratio:4/3">UI Audit</div>&apos;'
+                onerror='this.parentElement.innerHTML=&apos;<div class="screenshot-placeholder text-caption" style="aspect-ratio:4/3">UI Audit</div>&apos;'
               />
             </div>
-            <div class="cs-img">
+            <div class="screenshot" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
                 src={asset("design-system-problem-before-4.webp")}
                 alt="UI Audit epigene labs"
-                onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder" style="aspect-ratio:4/3">UI Audit</div>&apos;'
+                onerror='this.parentElement.innerHTML=&apos;<div class="screenshot-placeholder text-caption" style="aspect-ratio:4/3">UI Audit</div>&apos;'
               />
             </div>
           </div>
@@ -487,9 +488,9 @@ const auditScreens = [
         </div>
       </section>
 
-      <section class="cs-section reveal" id="audit">
-        <div class="cs-section-content">
-          <h2 class="cs-section-heading-legend text-align-center">
+      <section class="chapter" data-reveal id="audit">
+        <div class="chapter-body">
+          <h2 class="text-lead text-muted text-align-center">
             <span class="en"
               ><span class="text-accent">Auditing</span> what was there</span
             >
@@ -498,31 +499,31 @@ const auditScreens = [
             >
           </h2>
           <div>
-            <p class="en text-align-center">
+            <p class="en text-align-center text-body">
               Before designing anything, I ran a UI/UX audit of the product, to
               lay out screen by screen what was getting in users' way.
             </p>
-            <p class="fr text-align-center">
+            <p class="fr text-align-center text-body">
               Avant de concevoir quoi que ce soit, j'ai mené un audit UI/UX du
               produit, pour mettre à plat, écran par écran, ce qui freinait les
               utilisateurs.
             </p>
           </div>
-          <div class="cs-subsections">
-            <div class="flex flex-col gap-2">
-              <h3 class="cs-subsection-subheading">
+          <div class="chapter-subsections">
+            <div class="stack gap-3">
+              <h3 class="subsection-title text-subtitle" data-marker>
                 <span class="en">One flow, problems found everywhere</span>
                 <span class="fr"
                   >Un parcours, des problèmes présents partout</span
                 >
               </h3>
-              <p class="en">
+              <p class="en text-body">
                 An excerpt from the audit: creating an analysis, from the empty
                 list to the results. These problems weren't isolated, the same
                 ones came back across the rest of the app. Each point is tagged
                 with the kind of problem it reveals.
               </p>
-              <p class="fr">
+              <p class="fr text-body">
                 Un extrait de l'audit&nbsp;: la création d'une analyse, de la
                 liste vide jusqu'aux résultats. Ces problèmes n'étaient pas
                 isolés, les mêmes revenaient dans le reste de l'application.
@@ -535,13 +536,13 @@ const auditScreens = [
               />
             </div>
             <!-- What the audit revealed: two causes lead to one consequence -->
-            <div class="flex flex-col gap-4">
-              <div class="flex flex-col gap-2">
-                <h3 class="cs-subsection-subheading text-align-center">
+            <div class="stack gap-5">
+              <div class="stack gap-3">
+                <h3 class="subsection-title text-subtitle text-align-center" data-marker>
                   <span class="en">What the audit revealed</span>
                   <span class="fr">Ce que l'audit a révélé</span>
                 </h3>
-                <p class="text-align-center">
+                <p class="text-align-center text-body">
                   <span class="en"
                     >With no system to guarantee consistency and usability, the
                     same flaws came back from one screen to the next.</span
@@ -552,16 +553,16 @@ const auditScreens = [
                   >
                 </p>
               </div>
-              <div class="flex flex-col gap-1">
-                <div class="cs-cards cs-cards-2">
-                  <Card variant="hollow">
-                    <div class="flex flex-col gap-1">
-                      <div class="flex flex-col gap-0 items-start">
-                        <span class="cs-ds-tour-tag">
+              <div class="stack gap-1">
+                <div class="cards">
+                  <Card variant="quiet">
+                    <div class="stack gap-1">
+                      <div class="stack gap-0 align-start">
+                        <span class="tag text-caption-small">
                           <span class="en">No system</span>
                           <span class="fr">Aucun système</span>
                         </span>
-                        <p class="card-heading">
+                        <p class="text-title-small">
                           <span class="en"
                             >No system, inconsistencies everywhere</span
                           >
@@ -570,7 +571,7 @@ const auditScreens = [
                           >
                         </p>
                       </div>
-                      <p class="body-sm">
+                      <p class="text-body-small">
                         <span class="en"
                           >Without shared rules, every screen made its own
                           choices. The same gray could mean "selected" here and
@@ -589,21 +590,21 @@ const auditScreens = [
                       </p>
                     </div>
                   </Card>
-                  <Card variant="hollow">
-                    <div class="flex flex-col gap-1">
-                      <div class="flex flex-col gap-0 items-start">
-                        <span class="cs-ds-tour-tag">
+                  <Card variant="quiet">
+                    <div class="stack gap-1">
+                      <div class="stack gap-0 align-start">
+                        <span class="tag text-caption-small">
                           <span class="en">Didn't guide</span>
                           <span class="fr">Ne guidait pas</span>
                         </span>
-                        <p class="card-heading">
+                        <p class="text-title-small">
                           <span class="en">An interface that didn't guide</span>
                           <span class="fr"
                             >Une interface qui ne guidait pas</span
                           >
                         </p>
                       </div>
-                      <p class="body-sm">
+                      <p class="text-body-small">
                         <span class="en"
                           >The interface rarely told users what was happening:
                           changes didn't show on screen, loading gave no sign of
@@ -624,26 +625,26 @@ const auditScreens = [
                     </div>
                   </Card>
                 </div>
-                <div class="cs-ds-findings-link">
+                <div class="findings-link">
                   <svg
-                    class="cs-ds-findings-link-arrow"
+                    class="findings-link-arrow"
                     viewBox="0 0 12 32"
                     aria-hidden="true"
                     ><path d="M6 0v30M1.5 25.5 6 30l4.5-4.5"></path></svg
                   >
-                  <span class="cs-ds-findings-link-label">
+                  <span class="findings-link-label text-caption">
                     <span class="en">which led to</span>
                     <span class="fr">ce qui a mené à</span>
                   </span>
                 </div>
-                <Card variant="accent">
-                  <div class="flex flex-col gap-1">
-                    <div class="flex flex-col gap-0 items-start">
-                      <span class="cs-ds-tour-tag">
+                <Card variant="primary">
+                  <div class="stack gap-1">
+                    <div class="stack gap-0 align-start">
+                      <span class="tag text-caption-small">
                         <span class="en">Poor experience</span>
                         <span class="fr">Expérience pauvre</span>
                       </span>
-                      <p class="cs-subsection-heading">
+                      <p class="text-title-small">
                         <span class="en"
                           >A poor experience, a weakened product</span
                         >
@@ -652,7 +653,7 @@ const auditScreens = [
                         >
                       </p>
                     </div>
-                    <p class="body">
+                    <p class="text-body-small">
                       <span class="en"
                         >Added up across the whole platform, these frictions
                         made everyday work slower and more error-prone, and
@@ -671,20 +672,20 @@ const auditScreens = [
               </div>
             </div>
 
-            <div class="flex flex-col gap-2">
-              <h3 class="cs-subsection-subheading text-align-center">
+            <div class="stack gap-5">
+              <h3 class="subsection-title text-subtitle text-align-center" data-marker>
                 <span class="en">What the audit covered</span>
                 <span class="fr">Ce que couvrait l'audit</span>
               </h3>
               <!-- Three parts of the audit: numbered columns, no cards -->
-              <ol class="cs-ds-parts">
-                <li class="cs-ds-part">
-                  <span class="cs-ds-part-num" aria-hidden="true">01</span>
-                  <p class="cs-ds-part-title">
+              <ol class="audit-scope">
+                <li class="audit-scope-item">
+                  <span class="audit-scope-number" aria-hidden="true">01</span>
+                  <p class="audit-scope-title text-title-small">
                     <span class="en">Usability problems</span>
                     <span class="fr">Les problèmes d'usage</span>
                   </p>
-                  <p class="body-sm cs-ds-part-text">
+                  <p class="text-body-small audit-scope-text">
                     <span class="en"
                       >Screen by screen, from login to geneset creation: what
                       was observed, what it caused for users, and what could be
@@ -697,13 +698,13 @@ const auditScreens = [
                     >
                   </p>
                 </li>
-                <li class="cs-ds-part">
-                  <span class="cs-ds-part-num" aria-hidden="true">02</span>
-                  <p class="cs-ds-part-title">
+                <li class="audit-scope-item">
+                  <span class="audit-scope-number" aria-hidden="true">02</span>
+                  <p class="audit-scope-title text-title-small">
                     <span class="en">Missing UI/UX principles</span>
                     <span class="fr">Les principes UI/UX manquants</span>
                   </p>
-                  <p class="body-sm cs-ds-part-text">
+                  <p class="text-body-small audit-scope-text">
                     <span class="en"
                       >The basics to introduce, each with its benefit for users:
                       labeled action icons, explicit wording, loading
@@ -719,13 +720,13 @@ const auditScreens = [
                     >
                   </p>
                 </li>
-                <li class="cs-ds-part">
-                  <span class="cs-ds-part-num" aria-hidden="true">03</span>
-                  <p class="cs-ds-part-title">
+                <li class="audit-scope-item">
+                  <span class="audit-scope-number" aria-hidden="true">03</span>
+                  <p class="audit-scope-title text-title-small">
                     <span class="en">Feature ideas</span>
                     <span class="fr">Des pistes de features</span>
                   </p>
-                  <p class="body-sm cs-ds-part-text">
+                  <p class="text-body-small audit-scope-text">
                     <span class="en"
                       >Low-cost, high-impact additions, such as a support page
                       and a better analysis list.</span
@@ -740,7 +741,7 @@ const auditScreens = [
             </div>
 
             <!-- Bridge to Goals -->
-            <p class="cs-subsection-heading text-align-center">
+            <p class="text-title-small text-align-center">
               <span class="en"
                 >The audit made it clear: the experience needed a redesign, and
                 fixing screens one by one wouldn't be enough.<br /> The product needed
@@ -755,14 +756,14 @@ const auditScreens = [
           </div>
         </div>
       </section>
-      <section class="cs-section reveal" id="goals">
-        <h2 class="cs-section-heading">
+      <section class="chapter" data-reveal id="goals">
+        <h2 class="chapter-title text-overline">
           <span class="en">Goals</span>
           <span class="fr">Objectifs</span>
         </h2>
-        <div class="cs-section-content">
-          <div class="grid-2 items-baseline">
-            <p class="cs-section-heading-legend">
+        <div class="chapter-body">
+          <div class="grid align-baseline">
+            <p class="text-lead text-muted">
               <span class="en">
                 <span class="text-accent">Give the product and the team</span> a <span
                   class="text-accent">coherent foundation</span
@@ -774,33 +775,34 @@ const auditScreens = [
                 durer.
               </span>
             </p>
-            <p class="en">
+            <p class="en text-body">
               I had full ownership of the project, in a small team: two
               front-end developers, me included. The goals had to serve both the
               product and the people building it.
             </p>
-            <p class="fr">
+            <p class="fr text-body">
               J'avais carte blanche sur le projet, dans une petite équipe&nbsp;:
               deux développeurs front, moi incluse. Les objectifs devaient
               servir le produit autant que ceux qui le construisaient.
             </p>
           </div>
           <!-- Two scales: what the audit asked for (answers its two causes), what the context required (product and team) -->
-          <div class="cs-ds-goals">
-            <div class="cs-ds-goals-group">
-              <p class="heading-label cs-ds-impact-proof-label uppercase">
-                <span class="en">What the audit asked for</span>
+          <div class="goals">
+            <div class="goals-group stack gap-1">
+              <p class="text-overline text-muted">
+                <span class="text-emphasis" aria-hidden="true">→&nbsp;</span
+                ><span class="en">What the audit asked for</span>
                 <span class="fr">Ce que l'audit demandait</span>
               </p>
-              <ul class="cs-ds-goals-list">
-                <li class="cs-ds-goal">
-                  <span class="cs-ds-goal-icon"><Icon name="link" /></span>
-                  <div class="flex flex-col gap-0">
-                    <p class="cs-ds-goal-title">
+              <ul class="goals-list">
+                <li class="goals-item">
+                  <span class="goals-icon"><Icon name="link" /></span>
+                  <div class="stack gap-1">
+                    <p class="goals-title text-title-small">
                       <span class="en">One source of truth</span>
                       <span class="fr">Une source unique de vérité</span>
                     </p>
-                    <p class="body-sm cs-ds-goal-text">
+                    <p class="text-body-small text-muted">
                       <span class="en"
                         >{
                           `Design and code share one system: same tokens, same structure, same names. The code already relied on a design-system concept, and design had to speak the same language.`
@@ -814,14 +816,14 @@ const auditScreens = [
                     </p>
                   </div>
                 </li>
-                <li class="cs-ds-goal">
-                  <span class="cs-ds-goal-icon"><Icon name="grid" /></span>
-                  <div class="flex flex-col gap-0">
-                    <p class="cs-ds-goal-title">
+                <li class="goals-item">
+                  <span class="goals-icon"><Icon name="grid" /></span>
+                  <div class="stack gap-1">
+                    <p class="goals-title text-title-small">
                       <span class="en">Consistency by default</span>
                       <span class="fr">La cohérence par défaut</span>
                     </p>
-                    <p class="body-sm cs-ds-goal-text">
+                    <p class="text-body-small text-muted">
                       <span class="en"
                         >{
                           `Components carry the right patterns, from button hierarchy to states and labels. Every new screen starts consistent and guides users, with no extra effort.`
@@ -837,20 +839,21 @@ const auditScreens = [
                 </li>
               </ul>
             </div>
-            <div class="cs-ds-goals-group">
-              <p class="heading-label cs-ds-impact-proof-label uppercase">
-                <span class="en">What the context required</span>
+            <div class="goals-group stack gap-1">
+              <p class="text-overline text-muted">
+                <span class="text-emphasis" aria-hidden="true">→&nbsp;</span
+                ><span class="en">What the context required</span>
                 <span class="fr">Ce que le contexte imposait</span>
               </p>
-              <ul class="cs-ds-goals-list">
-                <li class="cs-ds-goal">
-                  <span class="cs-ds-goal-icon"><Icon name="growth" /></span>
-                  <div class="flex flex-col gap-0">
-                    <p class="cs-ds-goal-title">
+              <ul class="goals-list">
+                <li class="goals-item">
+                  <span class="goals-icon"><Icon name="growth" /></span>
+                  <div class="stack gap-1">
+                    <p class="goals-title text-title-small">
                       <span class="en">Built to grow</span>
                       <span class="fr">Pensé pour grandir</span>
                     </p>
-                    <p class="body-sm cs-ds-goal-text">
+                    <p class="text-body-small text-muted">
                       <span class="en"
                         >{
                           `mCUBE was a small product with new flows ahead. The foundations had to absorb that growth without being rebuilt.`
@@ -864,14 +867,14 @@ const auditScreens = [
                     </p>
                   </div>
                 </li>
-                <li class="cs-ds-goal">
-                  <span class="cs-ds-goal-icon"><Icon name="bolt" /></span>
-                  <div class="flex flex-col gap-0">
-                    <p class="cs-ds-goal-title">
+                <li class="goals-item">
+                  <span class="goals-icon"><Icon name="bolt" /></span>
+                  <div class="stack gap-1">
+                    <p class="goals-title text-title-small">
                       <span class="en">A small team, moving faster</span>
                       <span class="fr">Une petite équipe, plus rapide</span>
                     </p>
-                    <p class="body-sm cs-ds-goal-text">
+                    <p class="text-body-small text-muted">
                       <span class="en"
                         >{
                           `With two front-end developers, every hour counts. Reusing blocks instead of rebuilding them speeds up design, prototyping and delivery, and cuts the back-and-forth between design and code.`
@@ -891,14 +894,14 @@ const auditScreens = [
         </div>
       </section>
 
-      <section class="cs-section reveal" id="solution">
-        <h2 class="cs-section-heading">
+      <section class="chapter" data-reveal id="solution">
+        <h2 class="chapter-title text-overline">
           <span class="en">Solution: key projects</span>
           <span class="fr">Solution&nbsp;: chantiers clés</span>
         </h2>
-        <div class="cs-section-content">
-          <div class="grid-2 items-baseline">
-            <p class="cs-section-heading-legend">
+        <div class="chapter-body">
+          <div class="grid align-baseline">
+            <p class="text-lead text-muted">
               <span class="en">
                 A <span class="text-accent">design system</span> sized for the product
                 and the team, built to grow with both.
@@ -909,26 +912,28 @@ const auditScreens = [
               </span>
             </p>
           </div>
-          <div class="cs-subsections">
-            <div class="cs-subsection grid-2-3 items-center">
-              <div>
-                <h3 class="cs-subsection-heading">
+          <div class="chapter-subsections">
+            <div class="subsection split align-center">
+              <div class="stack gap-1">
+                <h3 class="text-title-small">
                   <span class="en">Foundations</span>
                   <span class="fr">Les fondations</span>
                 </h3>
-                <p class="en">
-                  It all starts with the foundations: colors, typography, and
-                  spacing. A shared base that guarantees visual consistency
-                  across the whole product, and that every component builds on.
-                </p>
-                <p class="fr">
-                  Tout part des fondations : les couleurs, la typographie et les
-                  espacements. Une base commune qui garantit la cohérence
-                  visuelle sur l'ensemble du produit, et sur laquelle tous les
-                  composants s'appuient.
-                </p>
+                <div>
+                  <p class="en text-body">
+                    It all starts with the foundations: colors, typography, and
+                    spacing. A shared base that guarantees visual consistency
+                    across the whole product, and that every component builds on.
+                  </p>
+                  <p class="fr text-body">
+                    Tout part des fondations : les couleurs, la typographie et les
+                    espacements. Une base commune qui garantit la cohérence
+                    visuelle sur l'ensemble du produit, et sur laquelle tous les
+                    composants s'appuient.
+                  </p>
+                </div>
               </div>
-              <div class="cs-img hollow">
+              <div class="screenshot screenshot-quiet" data-lightbox>
                 <video
                   src={asset("design-system-core.mp4")}
                   data-placeholder={asset("design-system-core.webp")}
@@ -942,38 +947,40 @@ const auditScreens = [
                   preload="metadata"></video>
               </div>
             </div>
-            <div class="cs-subsection grid-2-3 items-center">
-              <div>
-                <h3 class="cs-subsection-heading">
+            <div class="subsection split align-center">
+              <div class="stack gap-1">
+                <h3 class="text-title-small">
                   <span class="en">Design tokens</span>
                   <span class="fr">Les design tokens</span>
                 </h3>
-                <p class="en">
-                  As the design's single source of truth, design tokens unify
-                  visual choices to deliver a smooth, consistent experience
-                  across the entire product.
-                </p>
-                <p class="en">
-                  For users, the same cues show up everywhere, from one screen
-                  to the next. For the product, a base that holds over time and
-                  grows without rebuilding it. For the teams, a shared reference
-                  between design and development: fewer back-and-forths and
-                  faster decisions.
-                </p>
-                <p class="fr">
-                  Source unique de vérité du design, les design tokens unifient
-                  les choix visuels pour offrir une expérience fluide et
-                  cohérente sur l'ensemble du produit.
-                </p>
-                <p class="fr">
-                  Pour les utilisateurs, les mêmes repères se retrouvent
-                  partout, d'un écran à l'autre. Pour le produit, une base qui
-                  tient dans le temps et grandit sans tout refaire. Pour les
-                  équipes, une référence commune entre design et développement :
-                  moins d'allers-retours et des décisions plus rapides.
-                </p>
+                <div>
+                  <p class="en text-body">
+                    As the design's single source of truth, design tokens unify
+                    visual choices to deliver a smooth, consistent experience
+                    across the entire product.
+                  </p>
+                  <p class="en text-body">
+                    For users, the same cues show up everywhere, from one screen
+                    to the next. For the product, a base that holds over time and
+                    grows without rebuilding it. For the teams, a shared reference
+                    between design and development: fewer back-and-forths and
+                    faster decisions.
+                  </p>
+                  <p class="fr text-body">
+                    Source unique de vérité du design, les design tokens unifient
+                    les choix visuels pour offrir une expérience fluide et
+                    cohérente sur l'ensemble du produit.
+                  </p>
+                  <p class="fr text-body">
+                    Pour les utilisateurs, les mêmes repères se retrouvent
+                    partout, d'un écran à l'autre. Pour le produit, une base qui
+                    tient dans le temps et grandit sans tout refaire. Pour les
+                    équipes, une référence commune entre design et développement :
+                    moins d'allers-retours et des décisions plus rapides.
+                  </p>
+                </div>
               </div>
-              <div class="cs-img hollow">
+              <div class="screenshot screenshot-quiet" data-lightbox>
                 <video
                   src={asset("design-system-tokens.mp4")}
                   data-placeholder={asset("design-system-tokens.webp")}
@@ -988,88 +995,94 @@ const auditScreens = [
               </div>
             </div>
 
-            <div class="cs-subsection">
-              <div class="grid-2">
-                <div>
-                  <h3 class="cs-subsection-heading">
+            <div class="subsection">
+              <div class="grid">
+                <div class="stack gap-1">
+                  <h3 class="text-title-small">
                     <span class="en">Components</span>
                     <span class="fr">Les composants</span>
                   </h3>
-                  <p class="en">
-                    Components assemble the design tokens into reusable
-                    elements: built once, used everywhere, they guarantee
-                    consistency and speed up design.
-                  </p>
-                  <p class="en">
-                    Teams reuse the same blocks instead of redrawing them, and a
-                    fix on the base propagates to every variant at once.
-                  </p>
-                  <p class="fr">
-                    Les composants assemblent les design tokens en éléments
-                    réutilisables : construits une fois, déclinés partout, ils
-                    garantissent la cohérence et accélèrent la conception.
-                  </p>
-                  <p class="fr">
-                    Les équipes réutilisent les mêmes blocs au lieu de les
-                    redessiner, et une correction sur la base se répercute à
-                    toutes les variantes d'un coup.
-                  </p>
+                  <div>
+                    <p class="en text-body">
+                      Components assemble the design tokens into reusable
+                      elements: built once, used everywhere, they guarantee
+                      consistency and speed up design.
+                    </p>
+                    <p class="en text-body">
+                      Teams reuse the same blocks instead of redrawing them, and a
+                      fix on the base propagates to every variant at once.
+                    </p>
+                    <p class="fr text-body">
+                      Les composants assemblent les design tokens en éléments
+                      réutilisables : construits une fois, déclinés partout, ils
+                      garantissent la cohérence et accélèrent la conception.
+                    </p>
+                    <p class="fr text-body">
+                      Les équipes réutilisent les mêmes blocs au lieu de les
+                      redessiner, et une correction sur la base se répercute à
+                      toutes les variantes d'un coup.
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 class="cs-subsection-heading">
+                <div class="stack gap-1">
+                  <h3 class="text-title-small">
                     <span class="en">Structure</span>
                     <span class="fr">La structure</span>
                   </h3>
-                  <p class="en">
-                    The system follows atomic design principles: it starts from
-                    the smallest elements and assembles them into larger and
-                    larger blocks (from atoms to molecules, then organisms).
-                    This logic keeps the library tidy and easy to extend as the
-                    product grows.
-                  </p>
-                  <p class="fr">
-                    Le système suit les principes de l'atomic design : il part
-                    des plus petits éléments pour les assembler en blocs de plus
-                    en plus larges (des atomes aux molécules, puis aux
-                    organismes). Cette logique garde la librairie ordonnée et
-                    simple à étendre à mesure que le produit grandit.
-                  </p>
+                  <div>
+                    <p class="en text-body">
+                      The system follows atomic design principles: it starts from
+                      the smallest elements and assembles them into larger and
+                      larger blocks (from atoms to molecules, then organisms).
+                      This logic keeps the library tidy and easy to extend as the
+                      product grows.
+                    </p>
+                    <p class="fr text-body">
+                      Le système suit les principes de l'atomic design : il part
+                      des plus petits éléments pour les assembler en blocs de plus
+                      en plus larges (des atomes aux molécules, puis aux
+                      organismes). Cette logique garde la librairie ordonnée et
+                      simple à étendre à mesure que le produit grandit.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="cs-subsection grid-2-3 items-center">
-              <div>
-                <h3 class="cs-subsection-heading">
+            <div class="subsection split align-center">
+              <div class="stack gap-1">
+                <h3 class="text-title-small">
                   <span class="en">One system, two sides</span>
                   <span class="fr">Un système, deux faces</span>
                 </h3>
-                <p class="en">
-                  The same button exists identically in Figma and in code: same
-                  tokens, same structure, same naming. Because I code, I
-                  implemented it myself in React and ReScript, mirroring the
-                  Figma tokens and atomic structure, and documented it in
-                  Storybook, where each variant is tested in real conditions.
-                  Design and code aren't two versions to keep in sync, but a
-                  single shared source.
-                </p>
-                <p class="fr">
-                  Le même bouton existe à l'identique côté Figma et côté code :
-                  mêmes tokens, même structure, même nommage. Parce que je code,
-                  je l'ai implémenté moi-même, puis documenté dans Storybook, où
-                  chaque variante se teste en conditions réelles. Design et code
-                  ne sont pas deux versions à synchroniser, mais une seule
-                  source partagée.
-                </p>
+                <div>
+                  <p class="en text-body">
+                    The same button exists identically in Figma and in code: same
+                    tokens, same structure, same naming. Because I code, I
+                    implemented it myself in React and ReScript, mirroring the
+                    Figma tokens and atomic structure, and documented it in
+                    Storybook, where each variant is tested in real conditions.
+                    Design and code aren't two versions to keep in sync, but a
+                    single shared source.
+                  </p>
+                  <p class="fr text-body">
+                    Le même bouton existe à l'identique côté Figma et côté code :
+                    mêmes tokens, même structure, même nommage. Parce que je code,
+                    je l'ai implémenté moi-même, puis documenté dans Storybook, où
+                    chaque variante se teste en conditions réelles. Design et code
+                    ne sont pas deux versions à synchroniser, mais une seule
+                    source partagée.
+                  </p>
+                </div>
               </div>
-              <div class="cs-img hollow">
+              <div class="screenshot screenshot-quiet" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("design-system-figma-storybook.webp")}
                   alt="Figma next to Storybook"
                   data-alt-fr="Figma à côté de Storybook"
-                  onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder" style="aspect-ratio:4/3">Figma / Storybook</div>&apos;'
+                  onerror='this.parentElement.innerHTML=&apos;<div class="screenshot-placeholder text-caption" style="aspect-ratio:4/3">Figma / Storybook</div>&apos;'
                 />
               </div>
             </div>
@@ -1077,14 +1090,14 @@ const auditScreens = [
         </div>
       </section>
 
-      <section class="cs-section reveal" id="impact">
-        <h2 class="cs-section-heading">
+      <section class="chapter" data-reveal id="impact">
+        <h2 class="chapter-title text-overline">
           <span class="en">What the system changed</span>
           <span class="fr">Ce que le système a changé</span>
         </h2>
-        <div class="cs-section-content">
+        <div class="chapter-body">
           <!-- Each effect comes with what supports it (no usage metrics were tracked) -->
-          <p>
+          <p class="text-body">
             <span class="en"
               >We didn't track usage metrics at the time. Here is what we could
               observe, and how we know it.</span
@@ -1094,14 +1107,14 @@ const auditScreens = [
               que nous avons pu observer, et comment nous le savons.</span
             >
           </p>
-          <ul class="cs-ds-impact">
-            <li class="cs-ds-impact-row">
-              <div class="flex flex-col gap-0">
-                <h3 class="cs-subsection-heading">
+          <ul class="impact">
+            <li class="impact-row">
+              <div class="stack gap-1">
+                <h3 class="text-title-small">
                   <span class="en">A consistent experience</span>
                   <span class="fr">Une expérience cohérente</span>
                 </h3>
-                <p class="body-sm cs-ds-impact-text">
+                <p class="text-body-small text-muted impact-text">
                   <span class="en"
                     >The audit had found an interface that didn't guide and
                     changed from screen to screen. With shared rules, every
@@ -1116,8 +1129,8 @@ const auditScreens = [
                   >
                 </p>
               </div>
-              <p class="cs-ds-impact-proof">
-                <span class="heading-label cs-ds-impact-proof-label">
+              <p class="impact-proof text-body-small">
+                <span class="text-label text-muted impact-label">
                   <span class="en">How we know</span>
                   <span class="fr">Comment on le sait</span>
                 </span>
@@ -1132,14 +1145,14 @@ const auditScreens = [
                 >
               </p>
             </li>
-            <li class="cs-ds-impact-row">
-              <div class="flex flex-col gap-0">
-                <h3 class="cs-subsection-heading">
+            <li class="impact-row">
+              <div class="stack gap-1">
+                <h3 class="text-title-small">
                   <span class="en">A stronger, more mature brand image</span>
                   <span class="fr">Une image de marque renforcée et mature</span
                   >
                 </h3>
-                <p class="body-sm cs-ds-impact-text">
+                <p class="text-body-small text-muted impact-text">
                   <span class="en"
                     >Design became a selling point. Ease of use sat alongside
                     cloud architecture and data coverage in pitches to biopharma
@@ -1155,8 +1168,8 @@ const auditScreens = [
                   >
                 </p>
               </div>
-              <p class="cs-ds-impact-proof">
-                <span class="heading-label cs-ds-impact-proof-label">
+              <p class="impact-proof text-body-small">
+                <span class="text-label text-muted impact-label">
                   <span class="en">How we know</span>
                   <span class="fr">Comment on le sait</span>
                 </span>
@@ -1171,16 +1184,16 @@ const auditScreens = [
                 >
               </p>
             </li>
-            <li class="cs-ds-impact-row">
-              <div class="flex flex-col gap-0">
-                <h3 class="cs-subsection-heading">
+            <li class="impact-row">
+              <div class="stack gap-1">
+                <h3 class="text-title-small">
                   <span class="en">A team that started working with design</span
                   >
                   <span class="fr"
                     >Une équipe qui a commencé à travailler avec le design</span
                   >
                 </h3>
-                <p class="body-sm cs-ds-impact-text">
+                <p class="text-body-small text-muted impact-text">
                   <span class="en"
                     >Before, there was no designer and no user research. The
                     audit gave the team words for what was wrong and made the
@@ -1195,8 +1208,8 @@ const auditScreens = [
                   >
                 </p>
               </div>
-              <p class="cs-ds-impact-proof">
-                <span class="heading-label cs-ds-impact-proof-label">
+              <p class="impact-proof text-body-small">
+                <span class="text-label text-muted impact-label">
                   <span class="en">How we know</span>
                   <span class="fr">Comment on le sait</span>
                 </span>
@@ -1208,13 +1221,13 @@ const auditScreens = [
                 >
               </p>
             </li>
-            <li class="cs-ds-impact-row">
-              <div class="flex flex-col gap-0">
-                <h3 class="cs-subsection-heading">
+            <li class="impact-row">
+              <div class="stack gap-1">
+                <h3 class="text-title-small">
                   <span class="en">A system that lasted</span>
                   <span class="fr">Un système qui dure</span>
                 </h3>
-                <p class="body-sm cs-ds-impact-text">
+                <p class="text-body-small text-muted impact-text">
                   <span class="en"
                     >From 2022 to 2026, the product grew from one type of
                     analysis to three, plus a Data Explorer, without rebuilding
@@ -1227,8 +1240,8 @@ const auditScreens = [
                   >
                 </p>
               </div>
-              <p class="cs-ds-impact-proof">
-                <span class="heading-label cs-ds-impact-proof-label">
+              <p class="impact-proof text-body-small">
+                <span class="text-label text-muted impact-label">
                   <span class="en">How we know</span>
                   <span class="fr">Comment on le sait</span>
                 </span>
@@ -1244,48 +1257,21 @@ const auditScreens = [
               </p>
             </li>
           </ul>
-          <div class="cs-ba" data-ba>
-            <div class="cs-ba-stage">
-              <div class="cs-ba-pane cs-ba-before" data-ba-before>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={asset("design-system-page-before.webp")}
-                  alt="My Analyses, before"
-                  data-alt-fr="My Analyses, avant"
-                  onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder" style="aspect-ratio:16/9">My Analyses, before</div>&apos;'
-                />
-                <span class="cs-ba-tag">
-                  <span class="en">Before</span><span class="fr">Avant</span>
-                </span>
-              </div>
-              <div class="cs-ba-pane cs-ba-after">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src={asset("design-system-page-after.webp")}
-                  alt="My Analyses, after"
-                  data-alt-fr="My Analyses, après"
-                  onerror='this.parentElement.innerHTML=&apos;<div class="cs-img-placeholder" style="aspect-ratio:16/9">My Analyses, after</div>&apos;'
-                />
-                <span class="cs-ba-tag cs-ba-tag-after">
-                  <span class="en">After</span><span class="fr">Après</span>
-                </span>
-              </div>
-            </div>
-            <!-- Keyboard / screen reader control, shown by before-after.js -->
-            <label class="sr-only" data-ba-control hidden>
-              <span class="en">Compare before and after</span>
-              <span class="fr">Comparer avant et après</span>
-              <input type="range" class="cs-ba-range" min="6" max="94" value="50" data-ba-range />
-            </label>
-            <p class="cs-img-legend">
+          <BeforeAfter
+            before={asset("design-system-page-before.webp")}
+            beforeAlt="My Analyses, before"
+            beforeAltFr="My Analyses, avant"
+            after={asset("design-system-page-after.webp")}
+            afterAlt="My Analyses, after"
+            afterAltFr="My Analyses, après"
+          >
+            <p class="screenshot-caption text-caption">
               <span class="en">My Analyses · List view</span>
               <span class="fr">My Analyses · Vue liste</span>
             </p>
-          </div>
-          <div class="cs-pullquote text-align-center">
-            <p class="cs-pullquote-heading">
+          </BeforeAfter>
+          <div class="pull-quote text-align-center">
+            <p class="pull-quote-text text-quote">
               <span class="en">
                 “Streamlined exploration through the company's user-friendly web
                 app.”
@@ -1295,7 +1281,7 @@ const auditScreens = [
                 user-friendly de l'entreprise.&nbsp;»
               </span>
             </p>
-            <p class="cs-img-legend">
+            <p class="screenshot-caption text-caption">
               <span class="en"
                 >Epigene's official communications, December 2025: design had
                 become a selling point.</span
@@ -1309,35 +1295,32 @@ const auditScreens = [
         </div>
       </section>
 
-      <section class="cs-section reveal" id="looking-back">
-        <h2 class="cs-section-heading">
+      <section class="chapter" data-reveal id="looking-back">
+        <h2 class="chapter-title text-overline">
           <span class="en">Looking back</span>
           <span class="fr">Avec du recul</span>
         </h2>
         <!-- Each lesson: what happened, what I decided, what I take from it -->
-        <div class="cs-subsections">
-          <div class="flex flex-col gap-2">
-            <h3 class="cs-subsection-subheading">
+        <div class="chapter-subsections">
+          <div class="stack gap-3">
+            <h3 class="subsection-title text-subtitle" data-marker>
               <span class="en">What I learned</span>
               <span class="fr">Ce que j'ai appris</span>
             </h3>
-            <div class="cs-cards cs-cards-3">
+            <div class="cards cards-compact">
               <Card
-                variant="filled"
                 titleEn="Make the problems visible first"
                 titleFr="Rendre les problèmes visibles d'abord"
                 textEn={`As the only designer, I couldn't just say the interface needed work. The audit put words on what was wrong, screen by screen, and gave the team a shared view of the problems. That's what made the case for a full redesign.`}
                 textFr={`Seule designer, je ne pouvais pas simplement dire que l'interface devait être retravaillée. L'audit a mis des mots sur ce qui n'allait pas, écran par écran, et donné à l'équipe une vision commune des problèmes. C'est ce qui a permis de défendre une refonte complète.`}
               />
               <Card
-                variant="filled"
                 titleEn="Start from the code"
                 titleFr="Partir du code"
                 textEn={`The code already relied on a design-system concept. Instead of designing a library in Figma and asking developers to follow, I started from what existed and mirrored its structure and names. Implementing the components myself is how I learned the codebase, and it kept design and code from drifting apart.`}
                 textFr={`Le code reposait déjà sur un concept de design system. Plutôt que de concevoir une librairie dans Figma et de demander aux développeurs de suivre, je suis partie de l'existant et j'en ai repris la structure et le nommage. Implémenter les composants moi-même m'a permis d'apprendre la codebase, et a évité que design et code s'éloignent.`}
               />
               <Card
-                variant="filled"
                 titleEn="Size the system to the team"
                 titleFr="Dimensionner le système à l'équipe"
                 textEn={`With two front-end developers, one of them me, owning the system, I kept the tokens at a primitive level. A semantic layer would have been a plus, but at our size the system could live without it, with no visual or code debt.`}
@@ -1345,21 +1328,21 @@ const auditScreens = [
               />
             </div>
           </div>
-          <div class="flex flex-col gap-2">
-            <h3 class="cs-subsection-subheading">
+          <div class="stack gap-3">
+            <h3 class="subsection-title text-subtitle" data-marker>
               <span class="en">What I'd improve next</span>
               <span class="fr">Ce que j'améliorerais ensuite</span>
             </h3>
-            <div class="cs-cards cs-cards-2">
+            <div class="cards">
               <Card
-                variant="hollow"
+                variant="quiet"
                 titleEn="Add a semantic layer as the team grows"
                 titleFr="Ajouter une couche sémantique quand l'équipe grandit"
                 textEn={`Primitive tokens worked at our size, but the semantic level was sometimes missing when working with the other front-end developer. With more people or more products, naming tokens by role (text, border, surface) becomes necessary.`}
                 textFr={`Les tokens primitifs suffisaient à notre échelle, mais le niveau sémantique manquait parfois dans le travail avec l'autre développeur front. Avec plus de personnes ou plus de produits, nommer les tokens par leur rôle (texte, bordure, surface) devient nécessaire.`}
               />
               <Card
-                variant="hollow"
+                variant="quiet"
                 titleEn="Make the system its own product"
                 titleFr="Faire du système un produit à part entière"
                 textEn={`In Figma, I had already split the design system and mCUBE into two projects. The next step was to extract the system from mCUBE's code, so other products could use it.`}

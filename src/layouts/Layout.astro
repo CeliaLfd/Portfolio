@@ -1,6 +1,7 @@
 ---
-import Footer from "../components/Footer.astro";
-import Header from "../components/Header.astro";
+import Engineer from "../components/Engineer.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import ImageViewer from "../components/ImageViewer.astro";
 import Analytics from "@vercel/analytics/astro";
 import "../styles/style.css";
@@ -26,7 +27,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-reading="designer">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -35,16 +36,25 @@ const {
         const root = document.documentElement;
         if (!("IntersectionObserver" in window)) return;
         if (!("noModule" in HTMLScriptElement.prototype)) return;
-        root.classList.add("js");
+        root.classList.add("has-js");
         addEventListener(
           "error",
           (e) => {
             const src = e.filename || (e.target && e.target.src) || "";
-            if (src.includes("/js/")) root.classList.remove("js");
+            if (src.includes("/js/")) root.classList.remove("has-js");
           },
           true,
         );
       })();
+    </script>
+    <script is:inline>
+      // Reading view before the first paint (engineer.js takes over):
+      // the engineer view is kept for the visit.
+      try {
+        if (sessionStorage.getItem("portfolio-reading") === "engineer") {
+          document.documentElement.dataset.reading = "engineer";
+        }
+      } catch (e) {}
     </script>
     <script is:inline>
       // Page transitions (transitions.css): while a page arrives with a view
@@ -61,8 +71,8 @@ const {
       addEventListener("pagereveal", (e) => {
         if (!e.viewTransition) return;
         const root = document.documentElement;
-        root.classList.add("vt-in");
-        quiet(e.viewTransition).then(() => root.classList.remove("vt-in"));
+        root.classList.add("has-view-transition");
+        quiet(e.viewTransition).then(() => root.classList.remove("has-view-transition"));
       });
     </script>
     <!-- Page transitions opt-in (rest in transitions.css). Inline and unprocessed:
@@ -85,15 +95,14 @@ const {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Host+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Special+Gothic+Condensed+One&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Caveat:wght@500&family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <Analytics />
   </head>
-  <body class="lang-en">
+  <body>
     <script is:inline>
       try {
         if (localStorage.getItem("portfolio-lang") === "fr") {
-          document.body.classList.replace("lang-en", "lang-fr");
           document.documentElement.lang = "fr";
           // French tab title right away, not after main.js loads
           const t = document.querySelector("title[data-fr]");
@@ -104,10 +113,11 @@ const {
         }
       } catch (e) {}
     </script>
-    <Header />
+    <SiteHeader />
     <slot />
-    <Footer />
-    <ImageViewer id="imgModal" />
+    <SiteFooter />
+    <Engineer />
+    <ImageViewer id="image-viewer" />
     <script type="module" src="/js/main.js" is:inline></script>
   </body>
 </html>

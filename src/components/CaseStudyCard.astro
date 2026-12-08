@@ -1,21 +1,29 @@
 ---
+import CursorLabel from "./CursorLabel.astro";
+/* ============================================
+   CASE STUDY CARD — one case study on the home carousel
+   - Hover (current portfolio): image zoom + label following the cursor
+     (cursor-label.js)
+   - Page transition: the cover carries the same view-transition-name as the
+     case study hero (transitions.css), and the page is prefetched
+   Styles: src/styles/components/case-study-card.css
+============================================ */
 interface Props {
-  href?: string;
+  href: string;
   image: string;
   video?: string;
   imageAlt: string;
-  /** French alt, swapped in by lang.js */
-  imageAltFr?: string;
+  imageAltFr: string;
   titleEn: string;
   titleFr: string;
   meta: string;
-  contextEn?: string;
-  contextFr?: string;
-  imageVariant?: string;
-  backgroundColor?: string;
-  loading?: "lazy" | "eager";
-  /* Case study page exists but is still being written: "Sneak peek" instead of "Read the case study" */
+  summaryEn: string;
+  summaryFr: string;
+  /** Case study still being written: "Sneak peek" instead of "View case study" */
   preview?: boolean;
+  loading?: "eager" | "lazy";
+  /** Color behind the cover, as on the V1 cards (default: --background-image) */
+  backgroundColor?: string;
 }
 
 const {
@@ -27,29 +35,18 @@ const {
   titleEn,
   titleFr,
   meta,
-  contextEn,
-  contextFr,
-  imageVariant,
-  backgroundColor,
-  loading = "lazy",
+  summaryEn,
+  summaryFr,
   preview = false,
+  loading = "lazy",
+  backgroundColor,
 } = Astro.props;
 
-/* Page transition (transitions.css): the cover grows into the case study's
-   hero image, which carries the same name */
-const coverName = href ? `cover-${href.replace(/^\/|\/$/g, "")}` : undefined;
-const imageStyle = {
-  ...(backgroundColor ? { backgroundColor } : {}),
-  ...(coverName ? { viewTransitionName: coverName } : {}),
-};
+const coverName = `cover-${href.replace(/^\/|\/$/g, "")}`;
 ---
 
-<a {...href ? { href, "data-astro-prefetch": "" } : {}} class="cs-card reveal" data-component="CaseStudyCard">
-  <div
-    class={`cs-card-image cs-hero-image ${imageVariant ? `cs-hero-image-${imageVariant}` : ""}`}
-    style={Object.keys(imageStyle).length ? imageStyle : undefined}
-    data-vt-cover={coverName ? "" : undefined}
-  >
+<a class="case-study-card" href={href} data-astro-prefetch data-cursor-label-area data-component="CaseStudyCard">
+  <div class="case-study-card-cover" data-view-transition-cover style={`view-transition-name: ${coverName}${backgroundColor ? `; background-color: ${backgroundColor}` : ""}`}>
     {
       video ? (
         <video
@@ -63,70 +60,22 @@ const imageStyle = {
           loop
           playsinline
           disablepictureinpicture
-          disableRemotePlayback
+          disableremoteplayback
           preload={loading === "eager" ? "auto" : "metadata"}
         />
       ) : (
-        <img src={image} alt={imageAlt} data-alt-fr={imageAltFr} loading={loading} decoding="async" onerror="this.style.display='none'" />
+        <img src={image} alt={imageAlt} data-alt-fr={imageAltFr} loading={loading} decoding="async" draggable="false" />
       )
     }
   </div>
-  <div class="cs-card-info">
-    <p class="cs-card-meta">{meta}</p>
-    <h2 class="cs-card-title">
-      <span class="en">{titleEn}</span>
-      <span class="fr">{titleFr}</span>
-    </h2>
-    {
-      contextEn && (
-        <p class="cs-card-context">
-          <span class="en">{contextEn}</span>
-          <span class="fr">{contextFr}</span>
-        </p>
-      )
-    }
-    {
-      href ? (
-        <span class="cs-card-cta">
-          {preview ? (
-            <>
-              <span class="en">Sneak peek</span>
-              <span class="fr">Aperçu</span>
-            </>
-          ) : (
-            <>
-              <span class="en">Read the case study</span>
-              <span class="fr">Lire le case study</span>
-            </>
-          )}
-          <span aria-hidden="true">→</span>
-        </span>
-      ) : (
-        <span class="cs-card-cta is-soon">
-          <span class="en">Coming soon</span>
-          <span class="fr">Bientôt</span>
-        </span>
-      )
-    }
-  </div>
-  <div class="cs-cursor-label" aria-hidden="true">
-    {
-      href && preview ? (
-        <>
-          <span class="en">Sneak peek</span>
-          <span class="fr">Aperçu</span>
-        </>
-      ) : href ? (
-        <>
-          <span class="en">View case study</span>
-          <span class="fr">Voir le projet</span>
-        </>
-      ) : (
-        <>
-          <span class="en">Coming soon</span>
-          <span class="fr">Bientôt</span>
-        </>
-      )
-    }
-  </div>
+  <p class="case-study-card-meta text-meta-small">{meta}</p>
+  <h3 class="case-study-card-title text-title">
+    <span class="en">{titleEn}</span>
+    <span class="fr">{titleFr}</span>
+  </h3>
+  <p class="case-study-card-summary text-body-small">
+    <span class="en">{summaryEn}</span>
+    <span class="fr">{summaryFr}</span>
+  </p>
+  <CursorLabel en={preview ? "Sneak peek" : "View case study"} fr={preview ? "Aperçu" : "Voir le projet"} />
 </a>

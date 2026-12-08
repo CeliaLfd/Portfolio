@@ -1,39 +1,68 @@
-/* Reset CSS, CSS variables, structure */
-@import './global.css';
-
-/* Components - Molecules */
-@import './grid.css';
+/* Layers, in cascade order (CLAUDE.md, "CSS naming") */
+@import './tokens.css';
+@import './base.css';
+@import './composition.css';
+@import './utilities.css';
 @import './text.css';
 
-/* Components - Molecules */
-@import './button.css';
-@import './card.css';
-@import './viewer.css';
-@import './camera.css';
-@import './odometer.css';
-@import './inspect.css';
-
-/* Components - organisms */
-@import './hero.css';
-@import './slider.css';
-@import './header.css';
-@import './footer.css';
-@import './case-study-card.css';
-@import './before-after.css';
+/* Components */
+@import './components/button.css';
+@import './components/card.css';
+@import './components/summary-item.css';
+@import './components/image-viewer.css';
+@import './components/camera.css';
+@import './components/odometer.css';
+@import './components/engineer.css';
+@import './components/view-switch.css';
+@import './components/section-header.css';
+@import './components/highlight.css';
+@import './components/site-header.css';
+@import './components/site-logo.css';
+@import './components/site-navigation.css';
+@import './components/reading-progress.css';
+@import './components/language-toggle.css';
+@import './components/site-footer.css';
+@import './components/carousel.css';
+@import './components/case-study-card.css';
+@import './components/case-study-next.css';
+@import './components/cursor-label.css';
+@import './components/photo-actions.css';
+@import './components/component-spec.css';
+@import './components/component-comparison.css';
+@import './components/experience-timeline.css';
+@import './components/tag.css';
+@import './components/audit-tour.css';
+@import './components/back-link.css';
+@import './components/case-study-header.css';
+@import './components/chapter.css';
+@import './components/subsection.css';
+@import './components/pull-quote.css';
+@import './components/screenshot.css';
+@import './components/screenshots.css';
+@import './components/cards.css';
+@import './components/link.css';
+@import './components/video-control.css';
+@import './components/photo-gallery.css';
+@import './components/contact-card.css';
+@import './components/before-after.css';
 
 /* Pages */
-@import './layout.css';
-@import './transitions.css';
-@import './case-study.css';
-@import './about.css';
-@import './fun.css';
+@import './pages/transitions.css';
+@import './pages/home.css';
+@import './pages/case-study-page.css';
+@import './pages/fun.css';
 
-/* Page - organisms */
-@import './cs-dataexplorer-scale.css';
-@import './cs-dataexplorer-needs.css';
-@import './cs-dataexplorer-interviews.css';
-@import './cs-dataexplorer-workshop.css';
-@import './cs-dataexplorer-decisions.css';
-@import './cs-designsystem-audit.css';
-@import './cs-aiassistant.css';
-
+/* Blocks of one case study */
+@import './components/data-explorer/scale-band.css';
+@import './components/data-explorer/timeline.css';
+@import './components/data-explorer/needs-lens.css';
+@import './components/data-explorer/interviews.css';
+@import './components/data-explorer/workshop-notes.css';
+@import './components/data-explorer/decision.css';
+@import './components/data-explorer/blockers.css';
+@import './components/data-explorer/teaser.css';
+@import './components/design-system/audit-scope.css';
+@import './components/design-system/goals.css';
+@import './components/design-system/findings-link.css';
+@import './components/design-system/impact.css';
+@import './components/ai-assistant/ai-writing.css';

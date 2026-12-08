@@ -20,7 +20,7 @@ export function initInterviews() {
   }
 
   blocks.forEach((block) => {
-    const cards = [...block.querySelectorAll('.cs-de-quote')];
+    const cards = [...block.querySelectorAll('[data-interviews-quote]')];
 
     if (multiCols.matches) {
       // Several cards per row: one staggered wave for the whole block

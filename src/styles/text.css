@@ -1,62 +1,186 @@
 /* ============================================
-   UTILITARY CLASSES
+   TEXT — text roles, set in the markup next to the component class:
+   class="need-card-title text-title-small". Component CSS declares no
+   font property (CLAUDE.md, "CSS naming"). Closed list: naming.json "textRoles".
+   Each role sets the whole format, so it reads the same in any parent.
+   The fluid sizes go from mobile to desktop with the viewport width.
 ============================================ */
 
-.text-align-center {
-  text-align: center;
+/* Serif: titles, statements, quotes */
+
+.text-display-large {
+  font-family: var(--serif);
+  font-size: clamp(var(--font-size-40), 8.5vw, var(--font-size-128));
+  font-weight: 400;
+  line-height: var(--line-height-fluid);
+  letter-spacing: var(--letter-spacing-serif);
 }
 
+.text-display {
+  font-family: var(--serif);
+  font-size: clamp(var(--font-size-40), 5vw, var(--font-size-64));
+  font-weight: 400;
+  line-height: var(--line-height-fluid);
+  letter-spacing: var(--letter-spacing-serif);
+}
 
-/* ============================================
-   TYPOGRAPHY
-============================================ */
+.text-title-large {
+  font-family: var(--serif);
+  font-size: clamp(var(--font-size-24), 4vw, var(--font-size-48));
+  font-weight: 500;
+  line-height: var(--line-height-fluid);
+  letter-spacing: var(--letter-spacing-serif);
+}
 
+.text-title {
+  font-family: var(--serif);
+  font-size: clamp(var(--font-size-24), 2.6vw, var(--font-size-32));
+  font-weight: 400;
+  line-height: var(--line-height-fluid);
+  letter-spacing: var(--letter-spacing-serif);
+}
 
-.cs-section-heading {
-  font-size: var(--fs-14);
-  text-transform: uppercase;
+/* Statement in a sentence, below a section title */
+.text-lead {
+  font-family: var(--serif);
+  font-size: clamp(var(--font-size-20), 2.8vw, var(--font-size-32));
+  font-weight: 400;
+  line-height: var(--line-height-fluid);
+  letter-spacing: var(--letter-spacing-serif);
+}
+
+.text-title-small {
+  font-family: var(--serif);
+  font-size: clamp(var(--font-size-20), 2.2vw, var(--font-size-24));
+  font-weight: 500;
+  line-height: var(--line-height-fluid);
+  letter-spacing: var(--letter-spacing-serif);
+}
+
+.text-quote {
+  font-family: var(--serif);
+  font-size: clamp(var(--font-size-20), 1.8vw, var(--font-size-22));
+  font-weight: 400;
+  line-height: var(--line-height-fluid);
+  letter-spacing: var(--letter-spacing-serif);
+}
+
+.text-quote-small {
+  font-family: var(--serif);
+  font-size: var(--font-size-16);
+  font-weight: 400;
+  line-height: var(--line-height-16);
+  letter-spacing: var(--letter-spacing-serif);
+}
+
+/* Sans: running text, labels, captions */
+
+.text-body-large {
+  font-family: var(--sans);
+  font-size: var(--font-size-20);
+  font-weight: 400;
+  line-height: var(--line-height-20);
+  letter-spacing: normal;
+}
+
+/* Sans title, inside a card or a note (workshop questions, blockers) */
+.text-subtitle-large {
+  font-family: var(--sans);
+  font-size: var(--font-size-18);
+  font-weight: 600;
+  line-height: var(--line-height-18);
+  letter-spacing: normal;
+}
+
+/* Same as the body: for text set inside another role */
+.text-body {
+  font-family: var(--sans);
+  font-size: var(--font-size-18);
+  font-weight: 400;
+  line-height: var(--line-height-18);
+  letter-spacing: normal;
+}
+
+.text-subtitle {
+  font-family: var(--sans);
+  font-size: var(--font-size-18);
+  font-weight: 500;
+  line-height: var(--line-height-18);
+  letter-spacing: normal;
+}
+
+.text-body-small {
+  font-family: var(--sans);
+  font-size: var(--font-size-16);
+  font-weight: 400;
+  line-height: var(--line-height-16);
+  letter-spacing: normal;
+}
+
+.text-label {
+  font-family: var(--sans);
+  font-size: var(--font-size-14);
+  font-weight: 500;
+  line-height: var(--line-height-14);
+  letter-spacing: normal;
+}
+
+.text-caption-small {
+  font-family: var(--sans);
+  font-size: var(--font-size-12);
+  font-weight: 400;
+  line-height: var(--line-height-12);
+  letter-spacing: normal;
+}
+
+.text-caption {
+  font-family: var(--sans);
+  font-size: var(--font-size-14);
+  font-weight: 400;
+  line-height: var(--line-height-14);
+  letter-spacing: normal;
+}
+
+/* Short uppercase heading above a statement */
+.text-overline {
+  font-family: var(--sans);
+  font-size: var(--font-size-12);
+  font-weight: 500;
+  line-height: var(--line-height-12);
   letter-spacing: 0.06em;
-  color: var(--accent-darker);
-  font-weight: 450;
-  margin-bottom: var(--s2);
-}
-
-.cs-section-heading-legend {
-  font-size: clamp(var(--fs-20), 2.8vw, var(--fs-32));
-  line-height: 1.35;
-  font-family: var(--serif);
-  color: var(--muted);
-}
-
-.heading-label {
-  font-size: var(--fs-14);
-  color: var(--muted);
-  font-weight: 500;
-}
-.heading-label.uppercase {
   text-transform: uppercase;
-  font-size: var(--fs-12);
 }
 
-.cs-subsection-heading {
-  font-size: clamp(var(--fs-20), 2.2vw, var(--fs-24));
-  font-family: var(--serif);
-  font-weight: 500;
-  line-height: 1.35;
+/* Mono: metadata (counters, dates, numbers) */
+
+.text-meta {
+  font-family: var(--mono);
+  font-size: var(--font-size-12);
+  font-weight: 400;
+  line-height: var(--line-height-12);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.card-heading {
-  font-size: clamp(var(--fs-18), 2.2vw, var(--fs-20));
-  line-height: 1.35;
-  font-family: var(--serif);
-  font-weight: 500;
+.text-meta-small {
+  font-family: var(--mono);
+  font-size: var(--font-size-10);
+  font-weight: 400;
+  line-height: var(--line-height-10);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.body-sm {
-  font-size: var(--fs-16);
-  line-height: 1.45;
+/* Emphasis and de-emphasis: on any element, with or without a role. Color only */
+.text-accent {
+  color: var(--ink);
 }
 
-.paragraph {
-  margin-bottom: var(--s1);
+/* Accent color: the punchline of a statement, stronger than text-accent */
+.text-emphasis {
+  color: var(--accent);
+}
+
+.text-muted {
+  color: var(--muted);
 }

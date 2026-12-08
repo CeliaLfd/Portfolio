@@ -3,7 +3,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/check-naming.mjs",
     "build": "astro build",
+    "check:naming": "node scripts/check-naming.mjs --all",
     "preview": "astro preview"
   },
   "dependencies": {

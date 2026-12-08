@@ -5,11 +5,11 @@
 ============================================ */
 
 export function initBeforeAfter() {
-  document.querySelectorAll('[data-ba]').forEach(ba => {
-    const stage  = ba.querySelector('.cs-ba-stage');
-    const before = ba.querySelector('[data-ba-before]');
-    const control = ba.querySelector('[data-ba-control]');
-    const range = ba.querySelector('[data-ba-range]');
+  document.querySelectorAll('[data-before-after]').forEach(ba => {
+    const stage  = ba.querySelector('[data-before-after-stage]');
+    const before = ba.querySelector('[data-before-after-before]');
+    const control = ba.querySelector('[data-before-after-control]');
+    const range = ba.querySelector('[data-before-after-range]');
     if (!stage || !before) return;
 
     function setPct(pct) {

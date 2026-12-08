@@ -13,7 +13,6 @@ function showVideoPlaceholder(video) {
 
   const img = new Image();
   img.alt = video.getAttribute('aria-label') || '';
-  img.className = 'cs-video-placeholder';
   // Keep the bilingual label (lang.js stored the English one in data-label-en)
   if (video.dataset.labelFr) {
     img.dataset.altFr = video.dataset.labelFr;
@@ -21,7 +20,7 @@ function showVideoPlaceholder(video) {
   }
   // Keep the video if the image is missing
   img.onload = () => {
-    video.parentElement?.querySelector('.video-control')?.remove();
+    video.parentElement?.querySelector('[data-video-control]')?.remove();
     video.replaceWith(img);
   };
   img.src = src;
@@ -30,8 +29,8 @@ function showVideoPlaceholder(video) {
 const CONTROL_HTML = `
   <svg class="video-control-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
   <svg class="video-control-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-  <span class="sr-only video-control-pause"><span class="en">Pause video</span><span class="fr">Mettre la vidéo en pause</span></span>
-  <span class="sr-only video-control-play"><span class="en">Play video</span><span class="fr">Lire la vidéo</span></span>`;
+  <span class="visually-hidden video-control-pause"><span class="en">Pause video</span><span class="fr">Mettre la vidéo en pause</span></span>
+  <span class="visually-hidden video-control-play"><span class="en">Play video</span><span class="fr">Lire la vidéo</span></span>`;
 
 function addControl(video) {
   // No button inside a link (invalid HTML), nor where the loop must stay bare (data-no-control)
@@ -42,6 +41,7 @@ function addControl(video) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'video-control';
+  btn.dataset.videoControl = '';
   btn.innerHTML = CONTROL_HTML;
 
   const sync = () => { btn.dataset.state = video.paused ? 'paused' : 'playing'; };

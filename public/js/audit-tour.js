@@ -4,29 +4,29 @@
 ============================================ */
 
 export function initAuditTour() {
-  document.querySelectorAll('[data-tour]').forEach((tour) => {
-    const screens = [...tour.querySelectorAll('[data-tour-screen]')];
+  document.querySelectorAll('[data-audit-tour]').forEach((tour) => {
+    const screens = [...tour.querySelectorAll('[data-audit-tour-item]')];
     if (!screens.length) return;
 
-    const prev = tour.querySelector('[data-tour-prev]');
-    const next = tour.querySelector('[data-tour-next]');
-    const current = tour.querySelector('[data-tour-current]');
-    const segments = [...tour.querySelectorAll('[data-tour-step]')];
+    const prev = tour.querySelector('[data-audit-tour-previous]');
+    const next = tour.querySelector('[data-audit-tour-next]');
+    const current = tour.querySelector('[data-audit-tour-current]');
+    const segments = [...tour.querySelectorAll('[data-audit-tour-step]')];
     let index = 0;
 
     function light(screen, k) {
-      const shot = screen.querySelector('.cs-ds-tour-shot');
-      const notes = screen.querySelectorAll('[data-tour-note]');
-      const pins = screen.querySelectorAll('[data-tour-pin]');
+      const shot = screen.querySelector('[data-audit-tour-screenshot]');
+      const notes = screen.querySelectorAll('[data-audit-tour-note]');
+      const pins = screen.querySelectorAll('[data-audit-tour-pin]');
       const note = notes[k];
       if (!shot || !note) return;
 
-      const [l, t, w, h] = note.dataset.spot.split(' ');
-      shot.style.setProperty('--spot-l', `${l}%`);
-      shot.style.setProperty('--spot-t', `${t}%`);
-      shot.style.setProperty('--spot-w', `${w}%`);
-      shot.style.setProperty('--spot-h', `${h}%`);
-      shot.dataset.active = k;
+      const [l, t, w, h] = note.dataset.auditTourSpot.split(' ');
+      shot.style.setProperty('--spot-left', `${l}%`);
+      shot.style.setProperty('--spot-top', `${t}%`);
+      shot.style.setProperty('--spot-width', `${w}%`);
+      shot.style.setProperty('--spot-height', `${h}%`);
+      shot.classList.add('is-lit');
 
       notes.forEach((n, j) => {
         n.classList.toggle('is-active', j === k);
@@ -60,17 +60,17 @@ export function initAuditTour() {
     }
 
     screens.forEach((screen) => {
-      screen.querySelectorAll('[data-tour-note]').forEach((n) => {
-        n.addEventListener('click', () => light(screen, Number(n.dataset.tourNote)));
+      screen.querySelectorAll('[data-audit-tour-note]').forEach((n) => {
+        n.addEventListener('click', () => light(screen, Number(n.dataset.auditTourNote)));
       });
-      screen.querySelectorAll('[data-tour-pin]').forEach((p) => {
-        p.addEventListener('click', () => light(screen, Number(p.dataset.tourPin)));
+      screen.querySelectorAll('[data-audit-tour-pin]').forEach((p) => {
+        p.addEventListener('click', () => light(screen, Number(p.dataset.auditTourPin)));
       });
     });
 
     // Timeline: jump straight to any screen
     segments.forEach((s) => {
-      s.addEventListener('click', () => show(Number(s.dataset.tourStep)));
+      s.addEventListener('click', () => show(Number(s.dataset.auditTourStep)));
     });
 
     prev?.addEventListener('click', () => show(index - 1));
@@ -91,8 +91,8 @@ export function initAuditTour() {
     const io = new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
-      if (index === 0 && !first.querySelector('.cs-ds-tour-shot').dataset.active) light(first, 0);
+      if (index === 0 && !first.querySelector('[data-audit-tour-screenshot]').classList.contains('is-lit')) light(first, 0);
     }, { threshold: 0.5 });
-    io.observe(first.querySelector('.cs-ds-tour-shot'));
+    io.observe(first.querySelector('[data-audit-tour-screenshot]'));
   });
 }

@@ -1,12 +1,12 @@
 ---
-import { asset } from "../lib/asset";
-import Layout from "../layouts/Layout.astro";
-import Card from "../components/Card.astro";
-import CardSection from "../components/CardSection.astro";
-import ImageViewer from "../components/ImageViewer.astro";
-import Icon from "../components/Icon.astro";
 import Button from "../components/Button.astro";
+import Card from "../components/Card.astro";
+import Icon from "../components/Icon.astro";
 import type { IconName } from "../components/icons";
+import ImageViewer from "../components/ImageViewer.astro";
+import SummaryItem from "../components/SummaryItem.astro";
+import Layout from "../layouts/Layout.astro";
+import { asset } from "../lib/asset";
 
 const cells = Array.from({ length: 100 }, (_, i) => i);
 
@@ -63,43 +63,51 @@ const steps: {
 ---
 
 <Layout
-  expectId="cs-cover"
+  expectId="case-study-cover"
   title="Data Explorer Redesign | Epigene Labs | Célia Lafond"
   titleFr="Refonte du Data Explorer | Epigene Labs | Célia Lafond"
   description="How I redesigned the Data Explorer at Epigene Labs to surface 20,000+ datasets and align the interface with a new data strategy."
 >
-  <main id="main" class="cs-page container">
-    <div class="cs-page-hero">
-      <a href="/" class="cs-back">
-        <svg viewBox="0 0 24 24"
-          ><polyline points="15 18 9 12 15 6"></polyline></svg
-        >
+  <main id="main" class="case-study-page container">
+    <div class="case-study-header">
+      <a href="/" class="back-link text-caption" data-back-link>
+        <svg viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
         <span class="en">Work</span>
         <span class="fr">Projets</span>
       </a>
-      <h1 class="cs-page-title reveal">
-        <span class="en"
-          >Redesigning the Data Explorer to handle 10× more datasets, from 2,000
-          to 20,000+</span
-        >
-        <span class="fr"
-          >Repenser le Data Explorer pour accueillir 10 fois plus de datasets,
-          de 2&nbsp;000 à plus de 20&nbsp;000</span
-        >
+      <h1 class="case-study-header-title text-title-large" data-reveal>
+        <span class="en">
+          Redesigning the Data Explorer to handle 10× more datasets, from 2,000
+          to 20,000+
+        </span>
+        <span class="fr">
+          Repenser le Data Explorer pour accueillir 10 fois plus de datasets, de
+          2&nbsp;000 à plus de 20&nbsp;000
+        </span>
       </h1>
-      <p class="cs-page-company reveal">Epigene Labs &middot; 2025</p>
+      <p class="case-study-header-company text-body-small" data-reveal>
+        Epigene Labs &middot; 2025
+      </p>
       <!-- Same transition name as the home card cover (transitions.css) -->
-      <div id="cs-cover" class="cs-hero-image reveal" data-vt-cover style="view-transition-name: cover-epigene-data-explorer">
+      <div
+        id="case-study-cover"
+        class="case-study-header-cover"
+        data-reveal
+        data-view-transition-cover
+        style="view-transition-name: cover-epigene-data-explorer"
+      >
         <img
           src={asset("cover-data-explorer.webp")}
           alt="Data Explorer: redesigned interface"
           data-alt-fr="Data Explorer : l'interface repensée"
-          onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\'>Data Explorer: V2</div>'"
+          onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\'>Data Explorer: V2</div>'"
         />
       </div>
 
-      <div class="cs-hero-summary reveal">
-        <div class="cs-summary-col">
+      <div class="case-study-header-summary" data-reveal>
+        <div class="case-study-header-column">
           <Card
             titleEn="Product"
             titleFr="Produit"
@@ -109,44 +117,44 @@ const steps: {
             textFr="mCUBE est une plateforme d'oncologie de précision. Elle rassemble des données omiques en oncologie dans une ressource unifiée, offrant aux équipes R&D une lecture fine de la biologie tumorale. Le Data Explorer est la porte d'entrée de mCUBE : l'espace où les chercheurs explorent, filtrent et évaluent les datasets omiques."
           />
           <Card titleEn="Details" titleFr="Détails">
-            <CardSection
+            <SummaryItem
               textEn="Product Designer ∙ Frontend Engineer"
               captionEn="Role"
               captionFr="Rôle"
             />
-            <CardSection
+            <SummaryItem
               textEn="Figma ∙ FigJam ∙ React.js ∙ ReScript"
               captionEn="Tools / Stack"
               captionFr="Outils / Stack"
             />
-            <CardSection
+            <SummaryItem
               textEn="1 PM ∙ 1 designer (me) ∙ 2 front-end engineers (incl. me) ∙ 1 back-end engineer ∙ 3 domain experts"
               textFr="1 PM ∙ 1 designeuse (moi) ∙ 2 développeurs front-end (dont moi) ∙ 1 développeur back-end ∙ 3 experts métier"
               captionEn="Team"
               captionFr="Équipe"
             />
-            <CardSection
+            <SummaryItem
               textEn="Product Strategy ∙ Workshop Facilitation ∙ Prototyping ∙ Information Architecture ∙ Front-end development"
               textFr="Stratégie produit ∙ Animation de workshop ∙ Prototypage ∙ Architecture de l'information ∙ Développement Front-end"
               captionEn="Scope"
             />
           </Card>
         </div>
-        <div class="cs-summary-col">
+        <div class="case-study-header-column">
           <Card>
-            <CardSection
+            <SummaryItem
               titleEn="Problem"
               titleFr="Problème"
               textEn="The V1 explorer exposed only a fraction of the available data, with no way to search by content, no structured filters, and no context on what a dataset contained."
               textFr="La version 1 du Data Explorer ne donnait accès qu'à une fraction des données disponibles, sans recherche par contenu, sans filtres structurés, et sans aucun contexte sur ce que contenait un dataset."
             />
-            <CardSection
+            <SummaryItem
               titleEn="Solution"
               titleFr="Solution"
               textEn="I redesigned the Data Explorer from the ground up, turning a limited, technically labeled list into a fully searchable discovery space covering 100% of Epigene's omic database."
               textFr="J'ai repensé le Data Explorer de fond en comble, transformant une liste restreinte aux labels techniques en un espace de découverte couvrant l'intégralité de la base de données omiques d'Epigene."
             />
-            <CardSection
+            <SummaryItem
               titleEn="Result"
               titleFr="Résultat"
               textEn="An explorer able to handle 10× more datasets: 20,000+, searchable by content rather than by memory, clearly split between reviewed and unreviewed, and a growing adoption after release."
@@ -156,32 +164,37 @@ const steps: {
         </div>
       </div>
     </div>
-    <div class="cs-main">
-      <section class="cs-section reveal" id="context">
-        <h2 class="cs-section-heading">
+    <div class="case-study-page-body">
+      <section class="chapter" data-reveal id="context">
+        <h2 class="chapter-title text-overline">
           <span class="en">Context</span>
           <span class="fr">Contexte</span>
         </h2>
-        <div class="cs-subsections">
-          <div class="flex flex-col gap-y-2">
-            <p class="cs-section-heading-legend">
+        <div class="chapter-subsections">
+          <div class="stack row-gap-3">
+            <p class="text-lead text-muted">
               <span class="en">
-                Epigene Labs had over <span class="text-accent"
-                  >20,000 cancer omics datasets</span
-                > in its database. <br /><span class="text-accent"
-                  >Only 2,000 were visible</span
-                > on the platform.
+                Epigene Labs had over{" "}
+                <span class="text-accent">20,000 cancer omics datasets</span> in
+                its database. <br />
+                <span class="text-accent">Only 2,000 were visible</span> on the
+                platform.
               </span>
               <span class="fr">
-                Epigene Labs disposait de <span class="text-accent">
+                Epigene Labs disposait de{" "}
+                <span class="text-accent">
                   plus de 20&nbsp;000 datasets omiques en oncologie
-                </span> dans sa base de données.<br /><span class="text-accent"
-                  >Seulement 2&nbsp;000 étaient visibles</span
-                >&nbsp;sur la plateforme.
+                </span>{" "}
+                dans sa base de données.
+                <br />
+                <span class="text-accent">
+                  Seulement 2&nbsp;000 étaient visibles
+                </span>
+                &nbsp;sur la plateforme.
               </span>
             </p>
-            <div class="grid-2">
-              <p class="en">
+            <div class="grid">
+              <p class="en text-body">
                 The reason: the rest hadn't gone through the internal curation
                 and review process, so they were kept out of reach.
                 Scientifically, they still held value, but users never saw them.
@@ -189,7 +202,7 @@ const steps: {
                 prospects were comparing mCUBE's data coverage to competitors
                 and finding it lacking.
               </p>
-              <p class="fr">
+              <p class="fr text-body">
                 La raison&nbsp;: les autres n'avaient pas encore été soumis au
                 processus interne de curation et de validation, ils restaient
                 donc inaccessibles. Scientifiquement, ils avaient de la valeur,
@@ -198,7 +211,7 @@ const steps: {
                 commercial&nbsp;: les prospects comparaient la couverture data
                 de mCUBE à celle des concurrents et la trouvaient insuffisante.
               </p>
-              <p class="en">
+              <p class="en text-body">
                 This feature was part of a larger business pivot: showcasing the
                 richness of Epigene's database as a core value proposition. When
                 the request came to integrate unreviewed datasets, the PM and I
@@ -207,7 +220,7 @@ const steps: {
                 Explorer entirely, aligning the design with the new strategic
                 direction.
               </p>
-              <p class="fr">
+              <p class="fr text-body">
                 Cette feature s'inscrit dans un projet plus large&nbsp;: mettre
                 en avant la richesse de la base de données d'Epigene comme
                 proposition de valeur centrale. Quand la demande d'intégrer les
@@ -219,173 +232,211 @@ const steps: {
               </p>
             </div>
           </div>
-          <div class="cs-section-content">
-            <div class="cs-de-scale-band" data-scale>
-              <div class="cs-de-scale-col" data-side="before">
-                <p class="cs-label">
+          <div class="chapter-body">
+            <div class="scale-band" data-scale-band>
+              <div class="scale-band-column" data-scale-band-side="before">
+                <p class="scale-band-label text-overline">
                   <span class="en">Before</span>
                   <span class="fr">Avant</span>
                 </p>
-                <div class="cs-de-scale-grid" aria-hidden="true">
-                  {cells.map((i) => <span class={i < 10 ? "on" : ""} />)}
+                <div
+                  class="scale-band-grid"
+                  data-scale-band-grid
+                  aria-hidden="true"
+                >
+                  {cells.map((i) => (
+                    <span class:list={{ "is-on": i < 10 }} />
+                  ))}
                 </div>
-                <p class="cs-de-scale-num">
-                  <span class="en" data-count="2000" data-locale="en-US"
-                    >2,000</span
-                  >
-                  <span class="fr" data-count="2000" data-locale="fr-FR"
-                    >2&nbsp;000</span
-                  >
+                <p class="scale-band-number">
+                  <span class="en" data-count="2000" data-locale="en-US">
+                    2,000
+                  </span>
+                  <span class="fr" data-count="2000" data-locale="fr-FR">
+                    2&nbsp;000
+                  </span>
                 </p>
-                <p class="cs-de-scale-cap">
-                  <span class="en"
-                    >curated datasets, the catalog the explorer was built for</span
-                  >
+                <p class="scale-band-caption text-caption">
+                  <span class="en">
+                    curated datasets, the catalog the explorer was built for
+                  </span>
                   <span class="fr">
                     datasets curés, le catalogue pour lequel l'explorer avait
-                    été conçu</span
-                  >
+                    été conçu
+                  </span>
                 </p>
               </div>
-              <div class="cs-de-scale-mid">
-                <p class="cs-de-scale-x">10×</p>
-                <p class="cs-de-scale-cap">
-                  <span class="en">more datasets<br />to handle</span>
-                  <span class="fr">de datasets<br />à accueillir</span>
+              <div class="scale-band-middle">
+                <p class="scale-band-multiplier" data-scale-band-multiplier>
+                  10×
+                </p>
+                <p class="scale-band-caption text-caption">
+                  <span class="en">
+                    more datasets
+                    <br />
+                    to handle
+                  </span>
+                  <span class="fr">
+                    de datasets
+                    <br />à accueillir
+                  </span>
                 </p>
               </div>
-              <div class="cs-de-scale-col" data-side="after">
-                <p class="cs-label">
+              <div class="scale-band-column" data-scale-band-side="after">
+                <p class="scale-band-label text-overline">
                   <span class="en">New data strategy</span>
                   <span class="fr">Nouvelle stratégie data</span>
                 </p>
-                <div class="cs-de-scale-grid" aria-hidden="true">
-                  {cells.map(() => <span class="on" />)}
+                <div
+                  class="scale-band-grid"
+                  data-scale-band-grid
+                  aria-hidden="true"
+                >
+                  {cells.map(() => (
+                    <span class="is-on" />
+                  ))}
                 </div>
-                <p class="cs-de-scale-num">
+                <p class="scale-band-number">
                   <span
                     class="en"
                     data-count="20000"
                     data-locale="en-US"
-                    data-suffix="+">20,000+</span
+                    data-suffix="+"
                   >
+                    20,000+
+                  </span>
                   <span
                     class="fr"
                     data-count="20000"
                     data-locale="fr-FR"
-                    data-suffix="+">20&nbsp;000+</span
+                    data-suffix="+"
                   >
+                    20&nbsp;000+
+                  </span>
                 </p>
-                <p class="cs-de-scale-cap">
-                  <span class="en"
-                    >datasets made available, unreviewed included</span
-                  >
-                  <span class="fr"
-                    >datasets rendus disponibles, non validés compris</span
-                  >
+                <p class="scale-band-caption text-caption">
+                  <span class="en">
+                    datasets made available, unreviewed included
+                  </span>
+                  <span class="fr">
+                    datasets rendus disponibles, non validés compris
+                  </span>
                 </p>
               </div>
             </div>
-            <p class="cs-subsection-heading text-align-center">
-              <span class="en"
-                >An explorer <span class="text-accent"
-                  >built for 2,000 curated datasets</span
-                ><span class="cs-accent">&nbsp;now had to handle 20,000+.</span
-                ></span
-              >
-              <span class="fr"
-                >Un explorer <span class="text-accent"
-                  >pensé pour 2&nbsp;000 datasets curés
+            <p class="text-title-small text-align-center">
+              <span class="en">
+                An explorer{" "}
+                <span class="text-accent">
+                  built for 2,000 curated datasets
                 </span>
-                <span class="cs-accent"
-                  >&nbsp;devait désormais en accueillir plus de 20&nbsp;000.</span
-                ></span
-              >
+                <span class="text-emphasis">
+                  &nbsp;now had to handle 20,000+.
+                </span>
+              </span>
+              <span class="fr">
+                Un explorer{" "}
+                <span class="text-accent">
+                  pensé pour 2&nbsp;000 datasets curés
+                </span>
+                <span class="text-emphasis">
+                  &nbsp;devait désormais en accueillir plus de 20&nbsp;000.
+                </span>
+              </span>
             </p>
           </div>
-          <div class="cs-de-timeline" data-timeline>
-            <ol class="cs-de-timeline-cards">
-              {
-                steps.map((s, i) => (
-                  <li class="cs-de-timeline-card" style={`--i:${i}`}>
-                    <div class="cs-de-timeline-card-top">
-                      <span class="cs-de-timeline-icon" aria-hidden="true">
-                        <Icon name={s.icon} />
-                      </span>
-                    </div>
-                    <h3 class="cs-de-timeline-title">
-                      <span class="en">{s.en.title}</span>
-                      <span class="fr">{s.fr.title}</span>
-                    </h3>
-                    <p class="body-sm cs-de-timeline-text">
-                      <span class="en">{s.en.text}</span>
-                      <span class="fr">{s.fr.text}</span>
-                    </p>
-                  </li>
-                ))
-              }
+          <div class="timeline" data-timeline>
+            <ol class="timeline-list">
+              {steps.map((s, i) => (
+                <li class="timeline-item" style={`--index:${i}`}>
+                  <div class="timeline-header">
+                    <span class="timeline-icon" aria-hidden="true">
+                      <Icon name={s.icon} />
+                    </span>
+                  </div>
+                  <h3 class="timeline-title text-title-small">
+                    <span class="en">{s.en.title}</span>
+                    <span class="fr">{s.fr.title}</span>
+                  </h3>
+                  <p class="text-body-small text-muted">
+                    <span class="en">{s.en.text}</span>
+                    <span class="fr">{s.fr.text}</span>
+                  </p>
+                </li>
+              ))}
             </ol>
           </div>
         </div>
       </section>
-      <section class="cs-section reveal" id="problem">
-        <h2 class="cs-section-heading">
+      <section class="chapter" data-reveal id="problem">
+        <h2 class="chapter-title text-overline">
           <span class="en">Problem</span>
           <span class="fr">Problème</span>
         </h2>
-        <div class="cs-subsections">
-          <div class="grid-2 items-baseline">
-            <p class="cs-section-heading-legend">
-              <span class="en"
-                >The explorer relied on users <span class="text-accent"
-                  >already knowing what they were looking for</span
-                >, an approach that <span class="text-accent"
-                  >couldn't scale with the database</span
-                >.</span
-              >
-              <span class="fr"
-                >Le Data Explorer reposait sur des utilisateurs qui <span
-                  class="text-accent">savaient déjà ce qu'ils cherchaient</span
-                >, une approche qui <span class="text-accent"
-                  >ne pouvait pas suivre la croissance de la base de données</span
-                >.</span
-              >
+        <div class="chapter-subsections">
+          <div class="grid align-baseline">
+            <p class="text-lead text-muted">
+              <span class="en">
+                The explorer relied on users{" "}
+                <span class="text-accent">
+                  already knowing what they were looking for
+                </span>
+                , an approach that{" "}
+                <span class="text-accent">
+                  couldn't scale with the database
+                </span>
+                .
+              </span>
+              <span class="fr">
+                Le Data Explorer reposait sur des utilisateurs qui{" "}
+                <span class="text-accent">
+                  savaient déjà ce qu'ils cherchaient
+                </span>
+                , une approche qui{" "}
+                <span class="text-accent">
+                  ne pouvait pas suivre la croissance de la base de données
+                </span>
+                .
+              </span>
             </p>
             <div>
-              <p class="en">
+              <p class="en text-body">
                 The product was repositioning around the richness of its data,
                 but the interface could neither show that richness nor help
                 anyone find their way through it.
               </p>
-              <p class="fr">
+              <p class="fr text-body">
                 Le produit se repositionnait autour de la richesse de ses
                 données, mais l'interface ne permettait ni de la montrer, ni de
                 s'y retrouver.
               </p>
             </div>
           </div>
-          <div class="flex flex-col gap-4">
-            <div class="flex flex-col gap-2">
-              <h3 class="cs-subsection-subheading text-align-center">
+          <div class="stack gap-5">
+            <div class="stack gap-3">
+              <h3
+                class="subsection-title text-subtitle text-align-center"
+                data-marker
+              >
                 <span class="en">The need for a redesign</span>
                 <span class="fr">la nécessité d'une refonte</span>
               </h3>
-              <p class="en text-align-center">
+              <p class="en text-align-center text-body">
                 The Data Explorer had been built for a small catalog of curated
                 datasets. As the database grew, that architecture limited both
                 what users could discover and how the product could be
                 positioned commercially.
               </p>
-              <p class="fr text-align-center">
+              <p class="fr text-align-center text-body">
                 Le Data Explorer avait été conçu pour un catalogue restreint de
                 datasets curés. À mesure que la base de données grandissait,
                 cette architecture limitait autant la découverte côté
                 utilisateurs que le positionnement commercial du produit.
               </p>
             </div>
-            <div class="cs-de-needs" data-needs>
-              <figure class="cs-de-needs-stage">
-                <div class="cs-de-needs-shot">
+            <div class="needs-lens" data-needs-lens>
+              <figure class="needs-lens-stage" data-needs-lens-stage>
+                <div class="needs-lens-screenshot">
                   <img
                     loading="lazy"
                     decoding="async"
@@ -395,293 +446,332 @@ const steps: {
                     alt="Data Explorer V1: dataset counters above a table of datasets named by technical IDs"
                     data-alt-fr="Data Explorer V1 : des compteurs de datasets au-dessus d'un tableau de datasets nommés par leur identifiant technique"
                   />
-                  <span class="cs-de-needs-spot" aria-hidden="true"></span>
+                  <span class="needs-lens-spotlight" aria-hidden="true"></span>
                 </div>
-                <figcaption class="cs-de-needs-notes">
-                  <p class="cs-de-needs-note" id="needs-note-business" data-note="business">
-                    <span class="en"
-                      >The counters showed reviewed datasets only, a fraction of
-                      the database.</span
-                    >
-                    <span class="fr"
-                      >Les compteurs n'affichaient que les datasets validés, une
-                      fraction de la base.</span
-                    >
+                <figcaption class="needs-lens-notes" data-needs-lens-notes>
+                  <p
+                    class="needs-lens-note text-caption"
+                    id="needs-note-business"
+                    data-needs-lens-note="business"
+                  >
+                    <span class="en">
+                      The counters showed reviewed datasets only, a fraction of
+                      the database.
+                    </span>
+                    <span class="fr">
+                      Les compteurs n'affichaient que les datasets validés, une
+                      fraction de la base.
+                    </span>
                   </p>
-                  <p class="cs-de-needs-note" id="needs-note-users" data-note="users">
-                    <span class="en"
-                      >Datasets named by technical IDs only: no title, no
-                      description.</span
-                    >
-                    <span class="fr"
-                      >Des datasets nommés par leur seul identifiant
-                      technique&nbsp;: ni titre, ni description.</span
-                    >
+                  <p
+                    class="needs-lens-note text-caption"
+                    id="needs-note-users"
+                    data-needs-lens-note="users"
+                  >
+                    <span class="en">
+                      Datasets named by technical IDs only: no title, no
+                      description.
+                    </span>
+                    <span class="fr">
+                      Des datasets nommés par leur seul identifiant
+                      technique&nbsp;: ni titre, ni description.
+                    </span>
                   </p>
                 </figcaption>
               </figure>
-              <div class="cs-de-needs-cards">
-                <article class="cs-de-needs-card" data-need="business">
-                  <span class="heading-label">
+              <div class="needs-lens-list">
+                <article
+                  class="needs-lens-card"
+                  data-needs-lens-card
+                  data-needs-lens-need="business"
+                >
+                  <span class="needs-lens-label text-label text-muted">
                     <span class="en">Business need</span>
                     <span class="fr">Besoin business</span>
                   </span>
-                  <h4 class="cs-de-needs-title">
+                  <h4 class="needs-lens-title text-title-small">
                     <!-- Stretched over the whole card (::after), state set by needs-lens.js -->
-                    <button type="button" class="cs-de-needs-toggle" aria-pressed="false" aria-controls="needs-note-business">
+                    <button
+                      type="button"
+                      class="needs-lens-toggle"
+                      data-needs-lens-toggle
+                      aria-pressed="false"
+                      aria-controls="needs-note-business"
+                    >
                       <span class="en">Show the full scale</span>
                       <span class="fr">Montrer toute l'échelle</span>
                     </button>
                   </h4>
-                  <p class="body-sm cs-de-needs-text">
-                    <span class="en"
-                      >A platform that reflects the real size of the database,
+                  <p class="text-body-small text-muted">
+                    <span class="en">
+                      A platform that reflects the real size of the database,
                       and holds up when prospects compare data coverage with
-                      competitors.</span
-                    >
-                    <span class="fr"
-                      >Une plateforme qui reflète la taille réelle de la base,
-                      et qui tient la comparaison quand les prospects évaluent
-                      la couverture data face aux concurrents.</span
-                    >
+                      competitors.
+                    </span>
+                    <span class="fr">
+                      Une plateforme qui reflète la taille réelle de la base, et
+                      qui tient la comparaison quand les prospects évaluent la
+                      couverture data face aux concurrents.
+                    </span>
                   </p>
                 </article>
-                <article class="cs-de-needs-card" data-need="users">
-                  <span class="heading-label">
+                <article
+                  class="needs-lens-card"
+                  data-needs-lens-card
+                  data-needs-lens-need="users"
+                >
+                  <span class="needs-lens-label text-label text-muted">
                     <span class="en">Researchers need</span>
                     <span class="fr">Besoin des chercheurs</span>
                   </span>
-                  <h4 class="cs-de-needs-title">
+                  <h4 class="needs-lens-title text-title-small">
                     <!-- Stretched over the whole card (::after), state set by needs-lens.js -->
-                    <button type="button" class="cs-de-needs-toggle" aria-pressed="false" aria-controls="needs-note-users">
+                    <button
+                      type="button"
+                      class="needs-lens-toggle"
+                      data-needs-lens-toggle
+                      aria-pressed="false"
+                      aria-controls="needs-note-users"
+                    >
                       <span class="en">Make discovery easier</span>
                       <span class="fr">Faciliter la découverte</span>
                     </button>
                   </h4>
-                  <p class="body-sm cs-de-needs-text">
-                    <span class="en"
-                      >A way to find the right datasets by what they contain,
-                      not by technical identifiers they'd have to know in
-                      advance.</span
-                    >
-                    <span class="fr"
-                      >Pouvoir trouver les bons datasets par leur contenu, et
-                      non par des identifiants techniques à connaître à
-                      l'avance.</span
-                    >
+                  <p class="text-body-small text-muted">
+                    <span class="en">
+                      A way to find the right datasets by what they contain, not
+                      by technical identifiers they'd have to know in advance.
+                    </span>
+                    <span class="fr">
+                      Pouvoir trouver les bons datasets par leur contenu, et non
+                      par des identifiants techniques à connaître à l'avance.
+                    </span>
                   </p>
                 </article>
               </div>
             </div>
           </div>
-          <div class="flex flex-col gap-4">
-            <div class="flex flex-col gap-2">
-              <h3 class="cs-subsection-subheading text-align-center">
+          <div class="stack gap-5">
+            <div class="stack gap-3">
+              <h3
+                class="subsection-title text-subtitle text-align-center"
+                data-marker
+              >
                 <span class="en">User interviews</span>
                 <span class="fr">Interviews utilisateurs</span>
               </h3>
-              <p class="en text-align-center">
+              <p class="en text-align-center text-body">
                 User interviews surfaced several blockers in the V1 explorer.
               </p>
-              <p class="fr text-align-center">
+              <p class="fr text-align-center text-body">
                 Les interviews utilisateurs ont fait ressortir plusieurs points
                 de blocage dans le Data Explorer V1.
               </p>
             </div>
-            <div class="cs-de-interviews" data-interviews>
-              <article class="cs-de-quote">
-                <p class="heading-label">
+            <div class="interviews" data-interviews>
+              <article class="interviews-quote" data-interviews-quote>
+                <p class="text-label text-muted">
                   <span class="en">Filters</span>
                   <span class="fr">Filtres</span>
                 </p>
-                <blockquote class="cs-de-quote-text">
-                  <span class="cs-de-quote-dots" aria-hidden="true"
-                    ><span></span><span></span><span></span></span
-                  >
-                  <p>
-                    <span class="en"
-                      >“There are way too many filters, and way too many values
-                      in each one.”</span
-                    >
-                    <span class="fr"
-                      >«&nbsp;Il y a beaucoup trop de filtres, et beaucoup trop
-                      de valeurs dans chacun.&nbsp;»</span
-                    >
+                <blockquote class="interviews-text text-quote">
+                  <span class="interviews-dots" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </span>
+                  <p class="text-quote">
+                    <span class="en">
+                      “There are way too many filters, and way too many values
+                      in each one.”
+                    </span>
+                    <span class="fr">
+                      «&nbsp;Il y a beaucoup trop de filtres, et beaucoup trop
+                      de valeurs dans chacun.&nbsp;»
+                    </span>
                   </p>
                 </blockquote>
-                <div class="cs-de-quote-take">
+                <div class="interviews-takeaway">
                   <div>
-                    <p class="cs-de-quote-label">
+                    <p class="interviews-label text-caption">
                       <span class="en">What we took from it</span>
                       <span class="fr">Ce qu'on en retient</span>
                     </p>
-                    <p class="body-sm">
-                      <span class="en"
-                        >The volume of filters and values overwhelms users.</span
-                      >
-                      <span class="fr"
-                        >Le volume de filtres et de valeurs submerge les
-                        utilisateurs.</span
-                      >
+                    <p class="text-body-small">
+                      <span class="en">
+                        The volume of filters and values overwhelms users.
+                      </span>
+                      <span class="fr">
+                        Le volume de filtres et de valeurs submerge les
+                        utilisateurs.
+                      </span>
                     </p>
                   </div>
                 </div>
               </article>
-              <article class="cs-de-quote">
-                <p class="heading-label">
+              <article class="interviews-quote" data-interviews-quote>
+                <p class="text-label text-muted">
                   <span class="en">Filters</span>
                   <span class="fr">Filtres</span>
                 </p>
-                <blockquote class="cs-de-quote-text">
-                  <span class="cs-de-quote-dots" aria-hidden="true"
-                    ><span></span><span></span><span></span></span
-                  >
-                  <p>
-                    <span class="en"
-                      >“I don't always understand what each filter means, the
-                      terms are too scientific for me.”</span
-                    >
-                    <span class="fr"
-                      >«&nbsp;Je ne comprends pas toujours à quoi correspond
+                <blockquote class="interviews-text text-quote">
+                  <span class="interviews-dots" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </span>
+                  <p class="text-quote">
+                    <span class="en">
+                      “I don't always understand what each filter means, the
+                      terms are too scientific for me.”
+                    </span>
+                    <span class="fr">
+                      «&nbsp;Je ne comprends pas toujours à quoi correspond
                       chaque filtre, les termes sont trop scientifiques pour
-                      moi.&nbsp;»</span
-                    >
+                      moi.&nbsp;»
+                    </span>
                   </p>
                 </blockquote>
-                <div class="cs-de-quote-take">
+                <div class="interviews-takeaway">
                   <div>
-                    <p class="cs-de-quote-label">
+                    <p class="interviews-label text-caption">
                       <span class="en">What we took from it</span>
                       <span class="fr">Ce qu'on en retient</span>
                     </p>
-                    <p class="body-sm">
-                      <span class="en"
-                        >Scientific terminology isn't accessible to every
-                        profile.</span
-                      >
-                      <span class="fr"
-                        >La terminologie scientifique n'est pas accessible à
-                        tous les profils.</span
-                      >
+                    <p class="text-body-small">
+                      <span class="en">
+                        Scientific terminology isn't accessible to every
+                        profile.
+                      </span>
+                      <span class="fr">
+                        La terminologie scientifique n'est pas accessible à tous
+                        les profils.
+                      </span>
                     </p>
                   </div>
                 </div>
               </article>
-              <article class="cs-de-quote">
-                <p class="heading-label">
+              <article class="interviews-quote" data-interviews-quote>
+                <p class="text-label text-muted">
                   <span class="en">Filters</span>
                   <span class="fr">Filtres</span>
                 </p>
-                <blockquote class="cs-de-quote-text">
-                  <span class="cs-de-quote-dots" aria-hidden="true"
-                    ><span></span><span></span><span></span></span
-                  >
-                  <p>
-                    <span class="en"
-                      >“I can't find the filters I use most often.”</span
-                    >
-                    <span class="fr"
-                      >«&nbsp;Je ne retrouve pas les filtres que j'utilise le
-                      plus souvent.&nbsp;»</span
-                    >
+                <blockquote class="interviews-text text-quote">
+                  <span class="interviews-dots" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </span>
+                  <p class="text-quote">
+                    <span class="en">
+                      “I can't find the filters I use most often.”
+                    </span>
+                    <span class="fr">
+                      «&nbsp;Je ne retrouve pas les filtres que j'utilise le
+                      plus souvent.&nbsp;»
+                    </span>
                   </p>
                 </blockquote>
-                <div class="cs-de-quote-take">
+                <div class="interviews-takeaway">
                   <div>
-                    <p class="cs-de-quote-label">
+                    <p class="interviews-label text-caption">
                       <span class="en">What we took from it</span>
                       <span class="fr">Ce qu'on en retient</span>
                     </p>
-                    <p class="body-sm">
-                      <span class="en"
-                        >Frequently used filters aren't easy to reach.</span
-                      >
-                      <span class="fr"
-                        >Les filtres les plus utilisés ne sont pas faciles
-                        d'accès.</span
-                      >
+                    <p class="text-body-small">
+                      <span class="en">
+                        Frequently used filters aren't easy to reach.
+                      </span>
+                      <span class="fr">
+                        Les filtres les plus utilisés ne sont pas faciles
+                        d'accès.
+                      </span>
                     </p>
                   </div>
                 </div>
               </article>
-              <article class="cs-de-quote">
-                <p class="heading-label">
+              <article class="interviews-quote" data-interviews-quote>
+                <p class="text-label text-muted">
                   <span class="en">Datasets</span>
                   <span class="fr">Datasets</span>
                 </p>
-                <blockquote class="cs-de-quote-text">
-                  <span class="cs-de-quote-dots" aria-hidden="true"
-                    ><span></span><span></span><span></span></span
-                  >
-                  <p>
-                    <span class="en"
-                      >“I can't find a dataset I've already looked at.”</span
-                    >
-                    <span class="fr"
-                      >«&nbsp;Je n'arrive pas à retrouver un dataset que j'ai
-                      déjà consulté.&nbsp;»</span
-                    >
+                <blockquote class="interviews-text text-quote">
+                  <span class="interviews-dots" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </span>
+                  <p class="text-quote">
+                    <span class="en">
+                      “I can't find a dataset I've already looked at.”
+                    </span>
+                    <span class="fr">
+                      «&nbsp;Je n'arrive pas à retrouver un dataset que j'ai
+                      déjà consulté.&nbsp;»
+                    </span>
                   </p>
                 </blockquote>
-                <div class="cs-de-quote-take">
+                <div class="interviews-takeaway">
                   <div>
-                    <p class="cs-de-quote-label">
+                    <p class="interviews-label text-caption">
                       <span class="en">What we took from it</span>
                       <span class="fr">Ce qu'on en retient</span>
                     </p>
-                    <p class="body-sm">
-                      <span class="en"
-                        >Finding a dataset again relies on the user's memory.</span
-                      >
-                      <span class="fr"
-                        >Retrouver un dataset déjà consulté repose sur la
-                        mémoire de l'utilisateur.</span
-                      >
+                    <p class="text-body-small">
+                      <span class="en">
+                        Finding a dataset again relies on the user's memory.
+                      </span>
+                      <span class="fr">
+                        Retrouver un dataset déjà consulté repose sur la mémoire
+                        de l'utilisateur.
+                      </span>
                     </p>
                   </div>
                 </div>
               </article>
-              <article class="cs-de-quote">
-                <p class="heading-label">
+              <article class="interviews-quote" data-interviews-quote>
+                <p class="text-label text-muted">
                   <span class="en">Datasets</span>
                   <span class="fr">Datasets</span>
                 </p>
-                <blockquote class="cs-de-quote-text">
-                  <span class="cs-de-quote-dots" aria-hidden="true"
-                    ><span></span><span></span><span></span></span
-                  >
-                  <p>
-                    <span class="en"
-                      >“I don't understand what each dataset is about: the title
-                      doesn't mean anything to me.”</span
-                    >
-                    <span class="fr"
-                      >«&nbsp;Je ne comprends pas à quoi correspond chaque
-                      dataset&nbsp;: le titre ne me parle pas.&nbsp;»</span
-                    >
+                <blockquote class="interviews-text text-quote">
+                  <span class="interviews-dots" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </span>
+                  <p class="text-quote">
+                    <span class="en">
+                      “I don't understand what each dataset is about: the title
+                      doesn't mean anything to me.”
+                    </span>
+                    <span class="fr">
+                      «&nbsp;Je ne comprends pas à quoi correspond chaque
+                      dataset&nbsp;: le titre ne me parle pas.&nbsp;»
+                    </span>
                   </p>
                 </blockquote>
-                <div class="cs-de-quote-take">
+                <div class="interviews-takeaway">
                   <div>
-                    <p class="cs-de-quote-label">
+                    <p class="interviews-label text-caption">
                       <span class="en">What we took from it</span>
                       <span class="fr">Ce qu'on en retient</span>
                     </p>
-                    <p class="body-sm">
-                      <span class="en"
-                        >Technical IDs as titles don't tell users what a dataset
-                        contains.</span
-                      >
-                      <span class="fr"
-                        >Des identifiants techniques en guise de titre ne disent
-                        pas ce que contient un dataset.</span
-                      >
+                    <p class="text-body-small">
+                      <span class="en">
+                        Technical IDs as titles don't tell users what a dataset
+                        contains.
+                      </span>
+                      <span class="fr">
+                        Des identifiants techniques en guise de titre ne disent
+                        pas ce que contient un dataset.
+                      </span>
                     </p>
                   </div>
                 </div>
               </article>
             </div>
-            <!-- <p class="cs-de-interviews-note">
+            <!-- <p class="interviews-note text-caption">
               <span class="en">Feedback paraphrased from interviews</span>
               <span class="fr">Retours reformulés à partir des interviews</span>
             </p> -->
@@ -689,143 +779,156 @@ const steps: {
         </div>
       </section>
 
-      <section class="cs-section reveal" id="approach">
-        <h2 class="cs-section-heading">
+      <section class="chapter" data-reveal id="approach">
+        <h2 class="chapter-title text-overline">
           <span class="en">Approach</span>
           <span class="fr">Approche</span>
         </h2>
-        <div class="cs-section-content">
-          <p class="cs-section-heading-legend">
+        <div class="chapter-body">
+          <p class="text-lead text-muted">
             <span class="en">
-              Before designing anything, we <span class="text-accent"
-                >ran a cross-team workshop</span
-              > to <span class="text-accent"
-                >align product, engineering, and domain experts on what mattered
-                most</span
-              >.
+              Before designing anything, we{" "}
+              <span class="text-accent">ran a cross-team workshop</span> to{" "}
+              <span class="text-accent">
+                align product, engineering, and domain experts on what mattered
+                most
+              </span>
+              .
             </span>
             <span class="fr">
-              Avant toute conception, <span class="text-accent"
-                >nous avons animé un workshop</span
-              > réunissant <span class="text-accent">
+              Avant toute conception,{" "}
+              <span class="text-accent">nous avons animé un workshop</span>{" "}
+              réunissant{" "}
+              <span class="text-accent">
                 produit, ingénierie et experts métier pour aligner les
                 priorités.
               </span>
             </span>
           </p>
-          <div class="cs-de-workshop">
-            <h3 class="cs-subsection-subheading">
-              <span class="en"
-                >Five of us, two questions, a lot of sticky notes</span
-              >
-              <span class="fr"
-                >Cinq personnes, deux questions, beaucoup de post-it</span
-              >
-            </h3>
-            <div class="max-w-50-content">
-              <p class="en">
-                These blockers became the starting point. I designed the format
-                and facilitated the session. Five of us took part: product,
-                engineering, and domain experts from the scientific and curation
-                teams. We worked on two questions, grouped the ideas by theme,
-                then voted on what mattered most.
-              </p>
-              <p class="fr">
-                Ces points de blocage ont servi de point de départ. J'ai conçu
-                le format et animé la session. Nous étions cinq&nbsp;: produit,
-                ingénierie, et experts métier des équipes scientifiques et de
-                curation. Nous avons travaillé sur deux questions, regroupé les
-                idées par thème, puis voté pour ce qui comptait le plus.
-              </p>
+          <div class="stack gap-5">
+            <div class="stack gap-3">
+              <h3 class="subsection-title text-subtitle" data-marker>
+                <span class="en">
+                  Five of us, two questions, a lot of sticky notes
+                </span>
+                <span class="fr">
+                  Cinq personnes, deux questions, beaucoup de post-it
+                </span>
+              </h3>
+              <div class="max-width-half">
+                <p class="en text-body">
+                  These blockers became the starting point. I designed the
+                  format and facilitated the session. Five of us took part:
+                  product, engineering, and domain experts from the scientific
+                  and curation teams. We worked on two questions, grouped the
+                  ideas by theme, then voted on what mattered most.
+                </p>
+                <p class="fr text-body">
+                  Ces points de blocage ont servi de point de départ. J'ai conçu
+                  le format et animé la session. Nous étions cinq&nbsp;:
+                  produit, ingénierie, et experts métier des équipes
+                  scientifiques et de curation. Nous avons travaillé sur deux
+                  questions, regroupé les idées par thème, puis voté pour ce qui
+                  comptait le plus.
+                </p>
+              </div>
             </div>
-            <ul class="cs-de-notes" data-notes>
-              <li
-                class="cs-de-note"
-                data-color="orange"
-                style="--r:-1.2deg;--i:0"
+            <div class="stack gap-4">
+              <ul class="workshop-notes" data-workshop-notes>
+                <li
+                  class="workshop-notes-item"
+                  data-workshop-notes-color="orange"
+                  style="--rotation:-1.2deg;--index:0"
+                >
+                  <p class="text-label text-muted">
+                    <span class="en">Question 1</span>
+                    <span class="fr">Question 1</span>
+                  </p>
+                  <p class="workshop-notes-question text-subtitle-large">
+                    <span class="en">
+                      What should researchers see about a dataset?
+                    </span>
+                    <span class="fr">
+                      Que doivent voir les chercheurs d'un dataset&nbsp;?
+                    </span>
+                  </p>
+                  <p class="text-body-small">
+                    <span class="en">
+                      Titles and descriptions instead of IDs, a clear reviewed
+                      status, key clinical info at a glance.
+                    </span>
+                    <span class="fr">
+                      Des titres et des descriptions plutôt que des
+                      identifiants, un statut validé clair, les infos cliniques
+                      clés d'un coup d'œil.
+                    </span>
+                  </p>
+                </li>
+                <li
+                  class="workshop-notes-item"
+                  data-workshop-notes-color="blue"
+                  style="--rotation:0.8deg;--index:1"
+                >
+                  <p class="text-label text-muted">
+                    <span class="en">Question 2</span>
+                    <span class="fr">Question 2</span>
+                  </p>
+                  <p class="workshop-notes-question text-subtitle-large">
+                    <span class="en">
+                      How should researchers find and move through datasets?
+                    </span>
+                    <span class="fr">
+                      Comment les chercheurs trouvent-ils et parcourent-ils les
+                      datasets&nbsp;?
+                    </span>
+                  </p>
+                  <p class="text-body-small">
+                    <span class="en">
+                      Search inside descriptions, saved datasets, an expanded
+                      view, easier filters.
+                    </span>
+                    <span class="fr">
+                      Une recherche dans les descriptions, des datasets
+                      sauvegardés, une vue étendue, des filtres plus simples.
+                    </span>
+                  </p>
+                </li>
+                <li
+                  class="workshop-notes-item"
+                  data-workshop-notes-color="green"
+                  style="--rotation:-0.6deg;--index:2"
+                >
+                  <p class="text-label text-muted">
+                    <span class="en">Then</span>
+                    <span class="fr">Ensuite</span>
+                  </p>
+                  <p class="workshop-notes-question text-subtitle-large">
+                    <span class="en">What matters most?</span>
+                    <span class="fr">Qu'est-ce qui compte le plus&nbsp;?</span>
+                  </p>
+                  <p class="text-body-small">
+                    <span class="en">
+                      Ideas grouped into themes, then each of us voted with
+                      stars on the groups to build first.
+                    </span>
+                    <span class="fr">
+                      Les idées regroupées par thème, puis chacun a voté avec
+                      des étoiles pour les groupes à construire en premier.
+                    </span>
+                  </p>
+                </li>
+              </ul>
+              <Button
+                data-image-viewer-open="workshop-board"
+                aria-haspopup="dialog"
               >
-                <p class="heading-label">
-                  <span class="en">Question 1</span>
-                  <span class="fr">Question 1</span>
-                </p>
-                <p class="cs-de-note-question">
-                  <span class="en"
-                    >What should researchers see about a dataset?</span
-                  >
-                  <span class="fr"
-                    >Que doivent voir les chercheurs d'un dataset&nbsp;?</span
-                  >
-                </p>
-                <p class="body-sm">
-                  <span class="en"
-                    >Titles and descriptions instead of IDs, a clear reviewed
-                    status, key clinical info at a glance.</span
-                  >
-                  <span class="fr"
-                    >Des titres et des descriptions plutôt que des identifiants,
-                    un statut validé clair, les infos cliniques clés d'un coup
-                    d'œil.</span
-                  >
-                </p>
-              </li>
-              <li class="cs-de-note" data-color="blue" style="--r:0.8deg;--i:1">
-                <p class="heading-label">
-                  <span class="en">Question 2</span>
-                  <span class="fr">Question 2</span>
-                </p>
-                <p class="cs-de-note-question">
-                  <span class="en"
-                    >How should researchers find and move through datasets?</span
-                  >
-                  <span class="fr"
-                    >Comment les chercheurs trouvent-ils et parcourent-ils les
-                    datasets&nbsp;?</span
-                  >
-                </p>
-                <p class="body-sm">
-                  <span class="en"
-                    >Search inside descriptions, saved datasets, an expanded
-                    view, easier filters.</span
-                  >
-                  <span class="fr"
-                    >Une recherche dans les descriptions, des datasets
-                    sauvegardés, une vue étendue, des filtres plus simples.</span
-                  >
-                </p>
-              </li>
-              <li
-                class="cs-de-note"
-                data-color="green"
-                style="--r:-0.6deg;--i:2"
-              >
-                <p class="heading-label">
-                  <span class="en">Then</span>
-                  <span class="fr">Ensuite</span>
-                </p>
-                <p class="cs-de-note-question">
-                  <span class="en">What matters most?</span>
-                  <span class="fr">Qu'est-ce qui compte le plus&nbsp;?</span>
-                </p>
-                <p class="body-sm">
-                  <span class="en"
-                    >Ideas grouped into themes, then each of us voted with stars
-                    on the groups to build first.</span
-                  >
-                  <span class="fr"
-                    >Les idées regroupées par thème, puis chacun a voté avec des
-                    étoiles pour les groupes à construire en premier.</span
-                  >
-                </p>
-              </li>
-            </ul>
-            <Button data-viewer-open="workshop-board" aria-haspopup="dialog">
-              <svg viewBox="0 0 16 16" aria-hidden="true"
-                ><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"
-                ></path></svg
-              >
-              <span class="en">See the full workshop board</span>
-              <span class="fr">Voir le board complet du workshop</span>
-            </Button>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"></path>
+                </svg>
+                <span class="en">See the full workshop board</span>
+                <span class="fr">Voir le board complet du workshop</span>
+              </Button>
+            </div>
             <ImageViewer
               id="workshop-board"
               src={asset("data-explorer-workshop-board-preview.webp")}
@@ -840,143 +943,160 @@ const steps: {
               captionFr="Cliquer sur l'image pour zoomer. Faire glisser ou défiler pour se déplacer, Échap pour fermer."
             />
           </div>
-          <p class="en">
+          <p class="en text-body">
             By the end, everyone had ranked the same priorities, engineering and
             domain experts included.
           </p>
-          <p class="fr">
+          <p class="fr text-body">
             À la fin, tout le monde avait classé les mêmes priorités, ingénierie
             et experts métier compris.
           </p>
         </div>
       </section>
-      <section class="cs-section reveal" id="solution">
-        <div class="cs-subsections">
-          <p class="cs-section-heading-legend text-align-center">
+      <section class="chapter" data-reveal id="solution">
+        <div class="chapter-subsections">
+          <p class="text-lead text-muted text-align-center">
             <span class="en">
-              <span class="text-accent">Six decisions</span>, each answering <span
-                class="text-accent"
-                >what the interviews and the workshop surfaced</span
-              >.
+              <span class="text-accent">Six decisions</span>, each answering{" "}
+              <span class="text-accent">
+                what the interviews and the workshop surfaced
+              </span>
+              .
             </span>
             <span class="fr">
               <span class="text-accent">Six décisions</span>, chacune répondant
-              à ce que <span class="text-accent"
-                >les interviews et le workshop ont fait ressortir</span
-              >.
+              à ce que{" "}
+              <span class="text-accent">
+                les interviews et le workshop ont fait ressortir
+              </span>
+              .
             </span>
           </p>
-          <div class="cs-subsection">
-            <div class="flex flex-col gap-1">
-              <span class="cs-subsection-subheading uppercase">
+          <div class="subsection">
+            <div class="stack gap-1">
+              <span class="subsection-title text-overline" data-marker>
                 <span class="en">Decision 01</span>
                 <span class="fr">Décision 01</span>
               </span>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en">Every dataset, clearly labeled</span>
                 <span class="fr">Tous les datasets, clairement identifiés</span>
               </h3>
-              <div class="grid-2 items-baseline cs-de-decision">
+              <div class="grid align-baseline decision">
                 <div>
-                  <p class="cs-de-answers">
-                    <span class="cs-de-answers-label"
-                      ><span class="en">Data strategy</span><span class="fr"
-                        >Stratégie data</span
-                      ></span
-                    >
-                    <span class="cs-de-answers-text">
-                      <span class="en"
-                        >20,000+ datasets, unreviewed included</span
-                      >
-                      <span class="fr"
-                        >Plus de 20&nbsp;000 datasets, non validés compris</span
-                      >
+                  <p class="decision-source text-body">
+                    <span class="decision-label text-caption text-muted">
+                      <span class="en">Data strategy</span>
+                      <span class="fr">Stratégie data</span>
+                    </span>
+                    <span class="decision-answer text-quote-small">
+                      <span class="en">
+                        20,000+ datasets, unreviewed included
+                      </span>
+                      <span class="fr">
+                        Plus de 20&nbsp;000 datasets, non validés compris
+                      </span>
                     </span>
                   </p>
                 </div>
-                <div class="cs-de-decision-body">
-                  <p class="en">
+                <div class="decision-body">
+                  <p class="en text-body">
                     The strategy was to open all 20,000+ datasets, but only
                     reviewed ones can be used to start an analysis. I made that
                     difference visible in the list and in the filters: a Status
-                    column tags each dataset, <span
-                      class="cs-de-tag"
-                      data-tone="reviewed">Reviewed</span
-                    > in green and <span
-                      class="cs-de-tag"
-                      data-tone="unreviewed">Unreviewed</span
-                    > in gray, and a checkbox in the filters shows reviewed datasets
-                    only.
+                    column tags each dataset,{" "}
+                    <span
+                      class="decision-status text-body-small"
+                      data-decision-tone="reviewed"
+                    >
+                      Reviewed
+                    </span>{" "}
+                    in green and{" "}
+                    <span
+                      class="decision-status text-body-small"
+                      data-decision-tone="unreviewed"
+                    >
+                      Unreviewed
+                    </span>{" "}
+                    in gray, and a checkbox in the filters shows reviewed
+                    datasets only.
                   </p>
-                  <p class="fr">
+                  <p class="fr text-body">
                     La stratégie était d'ouvrir les plus de 20&nbsp;000
                     datasets, mais seuls les datasets validés permettent de
                     lancer une analyse. J'ai rendu cette différence visible dans
                     la liste et dans les filtres&nbsp;: une colonne Status
-                    étiquette chaque dataset, en vert pour <span
-                      class="cs-de-tag"
-                      data-tone="reviewed">Reviewed</span
-                    > et en gris pour <span
-                      class="cs-de-tag"
-                      data-tone="unreviewed">Unreviewed</span
-                    >, et une case à cocher dans les filtres permet de
-                    n'afficher que les validés.
+                    étiquette chaque dataset, en vert pour{" "}
+                    <span
+                      class="decision-status text-body-small"
+                      data-decision-tone="reviewed"
+                    >
+                      Reviewed
+                    </span>{" "}
+                    et en gris pour{" "}
+                    <span
+                      class="decision-status text-body-small"
+                      data-decision-tone="unreviewed"
+                    >
+                      Unreviewed
+                    </span>
+                    , et une case à cocher dans les filtres permet de n'afficher
+                    que les validés.
                   </p>
                 </div>
               </div>
             </div>
-            <div class="cs-img">
+            <div class="screenshot" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
                 src={asset("data-explorer-solution-reviewed.webp")}
                 alt="Data Explorer: every dataset, clearly labeled"
                 data-alt-fr="Data Explorer : tous les datasets, clairement identifiés"
-                onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: every dataset, clearly labeled</div>'"
+                onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: every dataset, clearly labeled</div>'"
               />
             </div>
           </div>
-          <div class="cs-subsection">
-            <div class="flex flex-col gap-1">
-              <span class="cs-subsection-subheading uppercase">
+          <div class="subsection">
+            <div class="stack gap-1">
+              <span class="subsection-title text-overline" data-marker>
                 <span class="en">Decision 02</span>
                 <span class="fr">Décision 02</span>
               </span>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en">Datasets you can understand at a glance</span>
-                <span class="fr"
-                  >Des datasets compréhensibles d'un coup d'œil</span
-                >
+                <span class="fr">
+                  Des datasets compréhensibles d'un coup d'œil
+                </span>
               </h3>
-              <div class="grid-2 items-baseline cs-de-decision">
+              <div class="grid align-baseline decision">
                 <div>
-                  <p class="cs-de-answers">
-                    <span class="cs-de-answers-label"
-                      ><span class="en">User feedback</span><span class="fr"
-                        >Retour utilisateur</span
-                      ></span
-                    >
-                    <span class="cs-de-answers-text">
-                      <span class="en"
-                        >“I don't understand what each dataset is about: the
-                        title doesn't mean anything to me.”</span
-                      >
-                      <span class="fr"
-                        >«&nbsp;Je ne comprends pas à quoi correspond chaque
-                        dataset&nbsp;: le titre ne me parle pas.&nbsp;»</span
-                      >
+                  <p class="decision-source text-body">
+                    <span class="decision-label text-caption text-muted">
+                      <span class="en">User feedback</span>
+                      <span class="fr">Retour utilisateur</span>
+                    </span>
+                    <span class="decision-answer text-quote-small">
+                      <span class="en">
+                        “I don't understand what each dataset is about: the
+                        title doesn't mean anything to me.”
+                      </span>
+                      <span class="fr">
+                        «&nbsp;Je ne comprends pas à quoi correspond chaque
+                        dataset&nbsp;: le titre ne me parle pas.&nbsp;»
+                      </span>
                     </span>
                   </p>
                 </div>
-                <div class="cs-de-decision-body">
-                  <p class="en">
+                <div class="decision-body">
+                  <p class="en text-body">
                     Each dataset now has a title and a description instead of a
                     technical ID, linked to its source publication. Users can
                     switch between a condensed table and an expanded list. I
                     designed and built an overview panel: one click shows the
                     dataset's data distribution, without leaving the list.
                   </p>
-                  <p class="fr">
+                  <p class="fr text-body">
                     Chaque dataset a désormais un titre et une description à la
                     place d'un identifiant technique, avec un lien vers sa
                     publication source. On peut basculer entre un tableau
@@ -987,74 +1107,76 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img-grid cs-img-grid-2" data-slider-mobile>
-              <div class="cs-img">
+            <div class="screenshots" data-slider>
+              <div class="screenshot" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("data-explorer-solution-richer-context-1.webp")}
                   alt="Data Explorer: a preview panel opens next to the dataset list, with the description, key information and clinical data elements"
                   data-alt-fr="Data Explorer : un panneau d'aperçu s'ouvre à côté de la liste des datasets, avec la description, les informations clés et les données cliniques"
-                  onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: a preview panel opens next to the dataset list, with the description, key information and clinical data elements</div>'"
+                  onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: a preview panel opens next to the dataset list, with the description, key information and clinical data elements</div>'"
                 />
               </div>
-              <div class="cs-img">
+              <div class="screenshot" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("data-explorer-solution-richer-context-2.webp")}
                   alt="Data Explorer: close-up of the preview panel, from the description down to the Explore dataset and Add to bookmarks buttons"
                   data-alt-fr="Data Explorer : gros plan sur le panneau d'aperçu, de la description jusqu'aux boutons Explore dataset et Add to bookmarks"
-                  onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: close-up of the preview panel, from the description down to the Explore dataset and Add to bookmarks buttons</div>'"
+                  onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: close-up of the preview panel, from the description down to the Explore dataset and Add to bookmarks buttons</div>'"
                 />
               </div>
             </div>
           </div>
-          <div class="cs-subsection">
-            <div class="flex flex-col gap-1">
-              <span class="cs-subsection-subheading uppercase">
+          <div class="subsection">
+            <div class="stack gap-1">
+              <span class="subsection-title text-overline" data-marker>
                 <span class="en">Decision 03</span>
                 <span class="fr">Décision 03</span>
               </span>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en">Search that looks inside datasets</span>
                 <span class="fr">Une recherche qui lit le contenu</span>
               </h3>
-              <div class="grid-2 items-baseline cs-de-decision">
+              <div class="grid align-baseline decision">
                 <div>
-                  <p class="cs-de-answers">
-                    <span class="cs-de-answers-label"
-                      ><span class="en">Researcher need</span><span class="fr"
-                        >Besoin des chercheurs</span
-                      ></span
-                    >
-                    <span class="cs-de-answers-text">
+                  <p class="decision-source text-body">
+                    <span class="decision-label text-caption text-muted">
+                      <span class="en">Researcher need</span>
+                      <span class="fr">Besoin des chercheurs</span>
+                    </span>
+                    <span class="decision-answer text-quote-small">
                       <span class="en">Make discovery easier</span>
                       <span class="fr">Faciliter la découverte</span>
                     </span>
                   </p>
                 </div>
-                <div class="cs-de-decision-body">
-                  <p class="en">
+                <div class="decision-body">
+                  <p class="en text-body">
                     Search now covers the full content of each dataset: title,
                     description and metadata. I designed the results to
-                    highlight the matching keywords, so users see <em>where</em> their
-                    query matched, not just <em>that</em> it did.
+                    highlight the matching keywords, so users see <em>where</em>{" "}
+                    their query matched, not just <em>that</em> it did.
                   </p>
-                  <p class="fr">
+                  <p class="fr text-body">
                     La recherche couvre désormais tout le contenu de chaque
                     dataset&nbsp;: titre, description et métadonnées. J'ai conçu
                     des résultats qui surlignent les mots-clés trouvés, pour
-                    qu'on voie <em>où</em> la requête a trouvé une correspondance,
-                    et pas seulement <em>qu'elle</em> en a trouvé une.
+                    qu'on voie <em>où</em> la requête a trouvé une
+                    correspondance, et pas seulement <em>qu'elle</em> en a
+                    trouvé une.
                   </p>
                 </div>
               </div>
             </div>
-            <div class="cs-img">
+            <div class="screenshot" data-lightbox>
               <video
                 src={asset("data-explorer-solution-smarter-search.mp4")}
-                data-placeholder={asset("data-explorer-solution-smarter-search.webp")}
+                data-placeholder={asset(
+                  "data-explorer-solution-smarter-search.webp",
+                )}
                 aria-label="Data Explorer: search that looks inside datasets"
                 data-label-fr="Data Explorer : une recherche qui lit le contenu des datasets"
                 data-play-on-view
@@ -1062,193 +1184,202 @@ const steps: {
                 playsinline
                 disablepictureinpicture
                 disableRemotePlayback
-                preload="metadata"></video>
+                preload="metadata"
+              ></video>
             </div>
           </div>
-          <div class="cs-subsection">
-            <div class="flex flex-col gap-1">
-              <span class="cs-subsection-subheading uppercase">
+          <div class="subsection">
+            <div class="stack gap-1">
+              <span class="subsection-title text-overline" data-marker>
                 <span class="en">Decision 04</span>
                 <span class="fr">Décision 04</span>
               </span>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en">Filters that are easier to navigate</span>
                 <span class="fr">Des filtres plus simples à parcourir</span>
               </h3>
-              <div class="grid-2 items-baseline cs-de-decision">
-                <div>
-                  <p class="cs-de-answers">
-                    <span class="cs-de-answers-label"
-                      ><span class="en">User feedback</span><span class="fr"
-                        >Retours utilisateurs</span
-                      ></span
-                    >
-                    <span class="cs-de-answers-text">
-                      <span class="en">Three blockers on filters</span>
-                      <span class="fr">Trois blocages sur les filtres</span>
+              <div class="stack gap-5">
+                <div class="grid align-baseline decision">
+                  <div>
+                    <p class="decision-source text-body">
+                      <span class="decision-label text-caption text-muted">
+                        <span class="en">User feedback</span>
+                        <span class="fr">Retours utilisateurs</span>
+                      </span>
+                      <span class="decision-answer text-quote-small">
+                        <span class="en">Three blockers on filters</span>
+                        <span class="fr">Trois blocages sur les filtres</span>
+                      </span>
+                    </p>
+                  </div>
+                  <div class="decision-body">
+                    <p class="en text-body">
+                      Filters changed the most. I reworked them on three levels,
+                      one for each thing researchers told us.
+                    </p>
+                    <p class="fr text-body">
+                      Les filtres sont ce qui a le plus changé. Je les ai
+                      repensés sur trois niveaux, un pour chaque retour des
+                      chercheurs.
+                    </p>
+                  </div>
+                </div>
+                <ol class="blockers">
+                  <li class="blockers-item">
+                    <span class="text-label text-muted" aria-hidden="true">
+                      01
                     </span>
-                  </p>
-                </div>
-                <div class="cs-de-decision-body">
-                  <p class="en">
-                    Filters changed the most. I reworked them on three levels,
-                    one for each thing researchers told us.
-                  </p>
-                  <p class="fr">
-                    Les filtres sont ce qui a le plus changé. Je les ai repensés
-                    sur trois niveaux, un pour chaque retour des chercheurs.
-                  </p>
-                </div>
+                    <h4 class="blockers-title text-subtitle-large">
+                      <span class="en">Visible by default</span>
+                      <span class="fr">Visibles par défaut</span>
+                    </h4>
+                    <p class="blockers-quote text-quote-small">
+                      <span class="en">
+                        “I can't find the filters I use most often.”
+                      </span>
+                      <span class="fr">
+                        «&nbsp;Je ne retrouve pas les filtres que j'utilise le
+                        plus souvent.&nbsp;»
+                      </span>
+                    </p>
+                    <p class="text-body-small">
+                      <span class="en">
+                        Before, filters sat in a panel that only opened on
+                        click. I moved them into a left sidebar, open by default
+                        and collapsible with a toggle, and built it in the front
+                        end.
+                      </span>
+                      <span class="fr">
+                        Avant, les filtres étaient dans un panneau qui ne
+                        s'ouvrait qu'au clic. Je les ai placés dans une sidebar
+                        à gauche, ouverte par défaut et repliable, que j'ai
+                        aussi codée.
+                      </span>
+                    </p>
+                  </li>
+                  <li class="blockers-item">
+                    <span class="text-label text-muted" aria-hidden="true">
+                      02
+                    </span>
+                    <h4 class="blockers-title text-subtitle-large">
+                      <span class="en">Organized by use</span>
+                      <span class="fr">Organisés par usage</span>
+                    </h4>
+                    <p class="blockers-quote text-quote-small">
+                      <span class="en">
+                        “There are way too many filters, and way too many values
+                        in each one.”
+                      </span>
+                      <span class="fr">
+                        «&nbsp;Il y a beaucoup trop de filtres, et beaucoup trop
+                        de valeurs dans chacun.&nbsp;»
+                      </span>
+                    </p>
+                    <p class="text-body-small">
+                      <span class="en">
+                        Categories used to be listed alphabetically. I split
+                        them into two tabs: General, for dataset-level filters,
+                        which are among the most used, and Clinical, for
+                        sample-level ones. When a filter has more than 6 values,
+                        a search field narrows the list as you type.
+                      </span>
+                      <span class="fr">
+                        Les catégories étaient classées par ordre alphabétique.
+                        Je les ai réparties en deux onglets&nbsp;: General, pour
+                        les filtres au niveau du dataset, parmi les plus
+                        utilisés, et Clinical, pour ceux au niveau des
+                        échantillons. Au-delà de 6 valeurs, un champ de
+                        recherche réduit la liste au fil de la frappe.
+                      </span>
+                    </p>
+                  </li>
+                  <li class="blockers-item">
+                    <span class="text-label text-muted" aria-hidden="true">
+                      03
+                    </span>
+                    <h4 class="blockers-title text-subtitle-large">
+                      <span class="en">Explained</span>
+                      <span class="fr">Expliqués</span>
+                    </h4>
+                    <p class="blockers-quote text-quote-small">
+                      <span class="en">
+                        “I don't always understand what each filter means, the
+                        terms are too scientific for me.”
+                      </span>
+                      <span class="fr">
+                        «&nbsp;Je ne comprends pas toujours à quoi correspond
+                        chaque filtre, les termes sont trop scientifiques pour
+                        moi.&nbsp;»
+                      </span>
+                    </p>
+                    <p class="text-body-small">
+                      <span class="en">
+                        Most filters that use technical terms now come with a
+                        short explanation.
+                      </span>
+                      <span class="fr">
+                        La plupart des filtres aux termes techniques sont
+                        désormais accompagnés d'une courte phrase explicative.
+                      </span>
+                    </p>
+                  </li>
+                </ol>
               </div>
-              <ol class="cs-de-levels">
-                <li class="cs-de-level">
-                  <span class="heading-label" aria-hidden="true">01</span>
-                  <h4 class="cs-de-level-title">
-                    <span class="en">Visible by default</span>
-                    <span class="fr">Visibles par défaut</span>
-                  </h4>
-                  <p class="cs-de-level-quote">
-                    <span class="en"
-                      >“I can't find the filters I use most often.”</span
-                    >
-                    <span class="fr"
-                      >«&nbsp;Je ne retrouve pas les filtres que j'utilise le
-                      plus souvent.&nbsp;»</span
-                    >
-                  </p>
-                  <p class="body-sm">
-                    <span class="en"
-                      >Before, filters sat in a panel that only opened on click.
-                      I moved them into a left sidebar, open by default and
-                      collapsible with a toggle, and built it in the front end.</span
-                    >
-                    <span class="fr"
-                      >Avant, les filtres étaient dans un panneau qui ne
-                      s'ouvrait qu'au clic. Je les ai placés dans une sidebar à
-                      gauche, ouverte par défaut et repliable, que j'ai aussi
-                      codée.</span
-                    >
-                  </p>
-                </li>
-                <li class="cs-de-level">
-                  <span class="heading-label" aria-hidden="true">02</span>
-                  <h4 class="cs-de-level-title">
-                    <span class="en">Organized by use</span>
-                    <span class="fr">Organisés par usage</span>
-                  </h4>
-                  <p class="cs-de-level-quote">
-                    <span class="en"
-                      >“There are way too many filters, and way too many values
-                      in each one.”</span
-                    >
-                    <span class="fr"
-                      >«&nbsp;Il y a beaucoup trop de filtres, et beaucoup trop
-                      de valeurs dans chacun.&nbsp;»</span
-                    >
-                  </p>
-                  <p class="body-sm">
-                    <span class="en"
-                      >Categories used to be listed alphabetically. I split them
-                      into two tabs: General, for dataset-level filters, which
-                      are among the most used, and Clinical, for sample-level
-                      ones. When a filter has more than 6 values, a search field
-                      narrows the list as you type.</span
-                    >
-                    <span class="fr"
-                      >Les catégories étaient classées par ordre alphabétique.
-                      Je les ai réparties en deux onglets&nbsp;: General, pour
-                      les filtres au niveau du dataset, parmi les plus utilisés,
-                      et Clinical, pour ceux au niveau des échantillons. Au-delà
-                      de 6 valeurs, un champ de recherche réduit la liste au fil
-                      de la frappe.</span
-                    >
-                  </p>
-                </li>
-                <li class="cs-de-level">
-                  <span class="heading-label" aria-hidden="true">03</span>
-                  <h4 class="cs-de-level-title">
-                    <span class="en">Explained</span>
-                    <span class="fr">Expliqués</span>
-                  </h4>
-                  <p class="cs-de-level-quote">
-                    <span class="en"
-                      >“I don't always understand what each filter means, the
-                      terms are too scientific for me.”</span
-                    >
-                    <span class="fr"
-                      >«&nbsp;Je ne comprends pas toujours à quoi correspond
-                      chaque filtre, les termes sont trop scientifiques pour
-                      moi.&nbsp;»</span
-                    >
-                  </p>
-                  <p class="body-sm">
-                    <span class="en"
-                      >Most filters that use technical terms now come with a
-                      short explanation.</span
-                    >
-                    <span class="fr"
-                      >La plupart des filtres aux termes techniques sont
-                      désormais accompagnés d'une courte phrase explicative.</span
-                    >
-                  </p>
-                </li>
-              </ol>
             </div>
-            <div class="cs-img-grid cs-img-grid-2" data-slider-mobile>
-              <div class="cs-img">
+            <div class="screenshots" data-slider>
+              <div class="screenshot" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("data-explorer-solution-filters-1.webp")}
                   alt="Data Explorer: a tooltip explains the Biopsy site filter"
                   data-alt-fr="Data Explorer : une infobulle explique le filtre Biopsy site"
-                  onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: a tooltip explains the Biopsy site filter</div>'"
+                  onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: a tooltip explains the Biopsy site filter</div>'"
                 />
               </div>
-              <div class="cs-img">
+              <div class="screenshot" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("data-explorer-solution-filters-2.webp")}
                   alt="Data Explorer: Technology and Cancer type filters applied, the counters drop to 3 datasets out of 20,450"
                   data-alt-fr="Data Explorer : filtres Technology et Cancer type appliqués, les compteurs passent à 3 datasets sur 20 450"
-                  onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: Technology and Cancer type filters applied, the counters drop to 3 datasets out of 20,450</div>'"
+                  onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: Technology and Cancer type filters applied, the counters drop to 3 datasets out of 20,450</div>'"
                 />
               </div>
             </div>
           </div>
-          <div class="cs-subsection">
-            <div class="flex flex-col gap-1">
-              <span class="cs-subsection-subheading uppercase">
+          <div class="subsection">
+            <div class="stack gap-1">
+              <span class="subsection-title text-overline" data-marker>
                 <span class="en">Decision 05</span>
                 <span class="fr">Décision 05</span>
               </span>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en">Metrics that show the scale</span>
                 <span class="fr">Des métriques qui montrent l'échelle</span>
               </h3>
-              <div class="grid-2 items-baseline cs-de-decision">
+              <div class="grid align-baseline decision">
                 <div>
-                  <p class="cs-de-answers">
-                    <span class="cs-de-answers-label"
-                      ><span class="en">Business need</span><span class="fr"
-                        >Besoin business</span
-                      ></span
-                    >
-                    <span class="cs-de-answers-text">
+                  <p class="decision-source text-body">
+                    <span class="decision-label text-caption text-muted">
+                      <span class="en">Business need</span>
+                      <span class="fr">Besoin business</span>
+                    </span>
+                    <span class="decision-answer text-quote-small">
                       <span class="en">Show the full scale</span>
                       <span class="fr">Montrer toute l'échelle</span>
                     </span>
                   </p>
                 </div>
-                <div class="cs-de-decision-body">
-                  <p class="en">
+                <div class="decision-body">
+                  <p class="en text-body">
                     With the PM, we narrowed the metrics down to the few that
                     best show the size of the database. They update with the
                     search and filters, and a gauge shows the share of reviewed
                     datasets.
                   </p>
-                  <p class="fr">
+                  <p class="fr text-body">
                     Avec le PM, nous avons réduit les métriques à celles qui
                     montrent le mieux la taille de la base. Elles se mettent à
                     jour avec la recherche et les filtres, et une jauge indique
@@ -1257,54 +1388,53 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img">
+            <div class="screenshot" data-lightbox>
               <img
                 loading="lazy"
                 decoding="async"
                 src={asset("data-explorer-solution-metrics.webp")}
                 alt="Data Explorer: metrics that show the scale"
                 data-alt-fr="Data Explorer : des métriques qui montrent l'échelle"
-                onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: metrics that show the scale</div>'"
+                onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: metrics that show the scale</div>'"
               />
             </div>
           </div>
-          <div class="cs-subsection">
-            <div class="flex flex-col gap-1">
-              <span class="cs-subsection-subheading uppercase">
+          <div class="subsection">
+            <div class="stack gap-1">
+              <span class="subsection-title text-overline" data-marker>
                 <span class="en">Decision 06</span>
                 <span class="fr">Décision 06</span>
               </span>
-              <h3 class="cs-subsection-heading">
+              <h3 class="text-title-small">
                 <span class="en">Datasets you can find again</span>
                 <span class="fr">Des datasets qu'on retrouve</span>
               </h3>
-              <div class="grid-2 items-baseline cs-de-decision">
+              <div class="grid align-baseline decision">
                 <div>
-                  <p class="cs-de-answers">
-                    <span class="cs-de-answers-label"
-                      ><span class="en">User feedback</span><span class="fr"
-                        >Retour utilisateur</span
-                      ></span
-                    >
-                    <span class="cs-de-answers-text">
-                      <span class="en"
-                        >“I can't find a dataset I've already looked at.”</span
-                      >
-                      <span class="fr"
-                        >«&nbsp;Je n'arrive pas à retrouver un dataset que j'ai
-                        déjà consulté.&nbsp;»</span
-                      >
+                  <p class="decision-source text-body">
+                    <span class="decision-label text-caption text-muted">
+                      <span class="en">User feedback</span>
+                      <span class="fr">Retour utilisateur</span>
+                    </span>
+                    <span class="decision-answer text-quote-small">
+                      <span class="en">
+                        “I can't find a dataset I've already looked at.”
+                      </span>
+                      <span class="fr">
+                        «&nbsp;Je n'arrive pas à retrouver un dataset que j'ai
+                        déjà consulté.&nbsp;»
+                      </span>
                     </span>
                   </p>
                 </div>
-                <div class="cs-de-decision-body">
-                  <p class="en">
+                <div class="decision-body">
+                  <p class="en text-body">
                     I designed and built a way to save datasets and open them
                     again in one click, without searching again or rebuilding
                     filters. Researchers who come back to the same data no
                     longer start from scratch.
                   </p>
-                  <p class="fr">
+                  <p class="fr text-body">
                     J'ai conçu et codé la possibilité de sauvegarder des
                     datasets et de les rouvrir en un clic, sans relancer de
                     recherche ni reconstruire les filtres. Les chercheurs qui
@@ -1313,49 +1443,52 @@ const steps: {
                 </div>
               </div>
             </div>
-            <div class="cs-img-grid cs-img-grid-2" data-slider-mobile>
-              <div class="cs-img">
+            <div class="screenshots" data-slider>
+              <div class="screenshot" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("data-explorer-solution-bookmarks-1.webp")}
                   alt="Data Explorer: the bookmark button on a dataset row, with its Add to bookmarks tooltip"
                   data-alt-fr="Data Explorer : le bouton favori sur une ligne de dataset, avec son infobulle Add to bookmarks"
-                  onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: the bookmark button on a dataset row, with its Add to bookmarks tooltip</div>'"
+                  onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: the bookmark button on a dataset row, with its Add to bookmarks tooltip</div>'"
                 />
               </div>
-              <div class="cs-img">
+              <div class="screenshot" data-lightbox>
                 <img
                   loading="lazy"
                   decoding="async"
                   src={asset("data-explorer-solution-bookmarks-2.webp")}
                   alt="Data Explorer: the Bookmarks panel listing the saved datasets"
                   data-alt-fr="Data Explorer : le panneau Bookmarks liste les datasets enregistrés"
-                  onerror="this.parentElement.innerHTML='<div class=\'cs-img-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: the Bookmarks panel listing the saved datasets</div>'"
+                  onerror="this.parentElement.innerHTML='<div class=\'screenshot-placeholder\' style=\'aspect-ratio:16/9\'>Data Explorer: the Bookmarks panel listing the saved datasets</div>'"
                 />
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section class="cs-section reveal" id="impact">
-        <h2 class="cs-section-heading">Impact</h2>
-        <div class="grid-2">
-          <p class="cs-section-heading-legend">
-            <span class="en"
-              >From 2,000 to 20,000+ datasets: <span class="text-accent"
-                >the redesign made that new scale explorable</span
-              >.</span
-            >
-            <span class="fr"
-              >De 2&nbsp;000 à plus de 20&nbsp;000 datasets&nbsp;: <span
-                class="text-accent"
-                >la refonte a rendu cette nouvelle échelle explorable</span
-              >.</span
-            >
+      <section class="chapter" data-reveal id="impact">
+        <h2 class="chapter-title text-overline">Impact</h2>
+        <div class="grid">
+          <p class="text-lead text-muted">
+            <span class="en">
+              From 2,000 to 20,000+ datasets:{" "}
+              <span class="text-accent">
+                the redesign made that new scale explorable
+              </span>
+              .
+            </span>
+            <span class="fr">
+              De 2&nbsp;000 à plus de 20&nbsp;000 datasets&nbsp;:{" "}
+              <span class="text-accent">
+                la refonte a rendu cette nouvelle échelle explorable
+              </span>
+              .
+            </span>
           </p>
           <div>
-            <p class="en">
+            <p class="en text-body">
               The redesign shipped a month and a half after the workshop, and
               adoption of the Data Explorer grew in the months that followed,
               with more traffic on datasets. It was part of the broader data
@@ -1365,7 +1498,7 @@ const steps: {
               redesign's part was to make that data findable and readable for
               researchers.
             </p>
-            <p class="fr">
+            <p class="fr text-body">
               La refonte a été livrée un mois et demi après le workshop, et
               l'adoption du Data Explorer a progressé dans les mois qui ont
               suivi, avec plus de trafic sur les datasets. Elle s'inscrivait
@@ -1378,64 +1511,69 @@ const steps: {
           </div>
         </div>
       </section>
-      <section class="cs-section reveal" id="next">
-        <h2 class="cs-section-heading">
+      <section class="chapter" data-reveal id="next">
+        <h2 class="chapter-title text-overline">
           <span class="en">What we did next</span>
           <span class="fr">Ce qu'on a fait ensuite</span>
         </h2>
-        <div class="cs-section-content">
-          <p class="cs-section-heading-legend">
-            <span class="en"
-              >The new filters made the structure clearer. <span
-                class="text-accent"
-                >The next step was to let researchers simply describe what
-                they're looking for.</span
-              ></span
-            >
-            <span class="fr"
-              >Les nouveaux filtres ont clarifié la structure. <span
-                class="text-accent"
-                >L'étape suivante&nbsp;: permettre aux chercheurs de décrire
-                simplement ce qu'ils cherchent.</span
-              ></span
-            >
+        <div class="chapter-body">
+          <p class="text-lead text-muted">
+            <span class="en">
+              The new filters made the structure clearer.{" "}
+              <span class="text-accent">
+                The next step was to let researchers simply describe what
+                they're looking for.
+              </span>
+            </span>
+            <span class="fr">
+              Les nouveaux filtres ont clarifié la structure.{" "}
+              <span class="text-accent">
+                L'étape suivante&nbsp;: permettre aux chercheurs de décrire
+                simplement ce qu'ils cherchent.
+              </span>
+            </span>
           </p>
-          <article class="cs-de-next">
-            <div class="cs-de-next-text">
-              <p class="cs-subsection-subheading uppercase">
+          <article class="teaser">
+            <div class="teaser-text">
+              <p class="subsection-title text-overline" data-marker>
                 <span class="en">Data Finder · AI assistant</span>
                 <span class="fr">Data Finder · Assistant IA</span>
               </p>
-              <h3 class="cs-subsection-heading">
-                <span class="en"
-                  >Speeding up dataset discovery with an AI filter assistant</span
-                >
-                <span class="fr"
-                  >Accélérer la découverte de datasets avec un assistant IA</span
-                >
-              </h3>
-              <p class="en">
-                Researchers describe the data they need in their own words. The
-                assistant suggests matching filters, they refine and confirm,
-                and the sidebar fills in for them: no need to master complex
-                scientific filters to reach the right datasets. I designed it,
-                ran a workshop as for the Data Explorer, then built it.
-              </p>
-              <p class="fr">
-                Les chercheurs décrivent en langage naturel les données qu'ils
-                cherchent. L'assistant propose les filtres correspondants, ils
-                les ajustent et les valident, et la sidebar se remplit pour
-                eux&nbsp;: plus besoin de maîtriser des filtres scientifiques
-                complexes pour atteindre les bons datasets. Je l'ai conçu, j'ai
-                animé un workshop comme pour le Data Explorer, puis je l'ai
-                codé.
-              </p>
-              <span class="cs-de-next-pill">
+              <div class="stack gap-1">
+                <h3 class="text-title-small">
+                  <span class="en">
+                    Speeding up dataset discovery with an AI filter assistant
+                  </span>
+                  <span class="fr">
+                    Accélérer la découverte de datasets avec un assistant IA
+                  </span>
+                </h3>
+                <div>
+                  <p class="en text-body">
+                    Researchers describe the data they need in their own words.
+                    The assistant suggests matching filters, they refine and
+                    confirm, and the sidebar fills in for them: no need to
+                    master complex scientific filters to reach the right
+                    datasets. I designed it, ran a workshop as for the Data
+                    Explorer, then built it.
+                  </p>
+                  <p class="fr text-body">
+                    Les chercheurs décrivent en langage naturel les données
+                    qu'ils cherchent. L'assistant propose les filtres
+                    correspondants, ils les ajustent et les valident, et la
+                    sidebar se remplit pour eux&nbsp;: plus besoin de maîtriser
+                    des filtres scientifiques complexes pour atteindre les bons
+                    datasets. Je l'ai conçu, j'ai animé un workshop comme pour
+                    le Data Explorer, puis je l'ai codé.
+                  </p>
+                </div>
+              </div>
+              <span class="teaser-tag text-caption">
                 <span class="en">Case study coming soon</span>
                 <span class="fr">Case study à venir</span>
               </span>
             </div>
-            <div class="cs-img">
+            <div class="screenshot" data-lightbox>
               <video
                 src={asset("cover-ai-assistant.mp4")}
                 data-placeholder={asset("cover-ai-assistant.webp")}
@@ -1448,7 +1586,8 @@ const steps: {
                 disablepictureinpicture
                 disableRemotePlayback
                 loop
-                preload="metadata"></video>
+                preload="metadata"
+              ></video>
             </div>
           </article>
         </div>

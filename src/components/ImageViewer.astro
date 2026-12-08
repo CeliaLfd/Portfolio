@@ -1,10 +1,10 @@
 ---
 /**
  * Full-screen image viewer (native <dialog>), shared by:
- * - the case study lightbox (Layout.astro, id="imgModal": src filled on click)
+ * - the case study lightbox (Layout.astro, id="image-viewer": src filled on click)
  * - the workshop board (zoom + title + caption)
  *
- * Open it with a button[data-viewer-open="<id>"], or from JS with openViewer().
+ * Open it with a button[data-image-viewer-open="<id>"], or from JS with openViewer().
  * Options: title (top left), zoom (click to zoom, drag or scroll to pan),
  * caption (bottom). Without them it behaves like the original img-modal.
  */
@@ -48,46 +48,46 @@ const hasCaption = Boolean(captionEn || captionFr);
 <dialog
   id={id}
   data-component="ImageViewer"
-  class="viewer"
+  class="image-viewer"
   tabindex="-1"
-  data-viewer
-  data-zoom={zoom ? "" : undefined}
+  data-image-viewer
+  data-image-viewer-zoomable={zoom ? "" : undefined}
   data-src={src}
   data-src-full={srcFull}
   data-full-width={fullWidth}
   aria-labelledby={hasTitle ? titleId : undefined}
   aria-label={hasTitle ? undefined : "Image"}
 >
-  <div class="viewer-bar">
+  <div class="image-viewer-bar">
     {
       hasTitle && (
-        <p id={titleId} class="viewer-title">
+        <p id={titleId} class="image-viewer-title text-subtitle">
           {titleEn && <span class="en">{titleEn}</span>}
           {titleFr && <span class="fr">{titleFr}</span>}
         </p>
       )
     }
-    <div class="viewer-actions">
+    <div class="image-viewer-actions">
       {
         zoom && (
           <button
             type="button"
-            class="viewer-zoom"
+            class="image-viewer-zoom text-caption"
             aria-pressed="false"
-            data-viewer-zoom
+            data-image-viewer-zoom
           >
-            <span class="viewer-zoom-in">
+            <span class="image-viewer-enlarge">
               <span class="en">Zoom in</span>
               <span class="fr">Zoomer</span>
             </span>
-            <span class="viewer-zoom-out">
+            <span class="image-viewer-reduce">
               <span class="en">Zoom out</span>
               <span class="fr">Dézoomer</span>
             </span>
           </button>
         )
       }
-      <button type="button" class="viewer-close" data-viewer-close>
+      <button type="button" class="image-viewer-close" data-image-viewer-close>
         <svg viewBox="0 0 24 24" aria-hidden="true"
           ><line x1="18" y1="6" x2="6" y2="18"></line><line
             x1="6"
@@ -95,20 +95,20 @@ const hasCaption = Boolean(captionEn || captionFr);
             x2="18"
             y2="18"></line></svg
         >
-        <span class="sr-only"
+        <span class="visually-hidden"
           ><span class="en">Close</span><span class="fr">Fermer</span></span
         >
       </button>
     </div>
   </div>
 
-  <div class="viewer-stage" tabindex={zoom ? 0 : undefined} data-viewer-stage>
-    <img alt={alt} data-alt-fr={altFr} draggable="false" decoding="async" data-viewer-img />
+  <div class="image-viewer-stage" tabindex={zoom ? 0 : undefined} data-image-viewer-stage>
+    <img alt={alt} data-alt-fr={altFr} draggable="false" decoding="async" data-image-viewer-image />
   </div>
 
   {
     hasCaption && (
-      <p class="viewer-caption">
+      <p class="image-viewer-caption text-caption">
         {captionEn && <span class="en">{captionEn}</span>}
         {captionFr && <span class="fr">{captionFr}</span>}
       </p>

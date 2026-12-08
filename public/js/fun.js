@@ -1,5 +1,5 @@
 /* ============================================
-   FUN — "Through my lens" page (src/pages/fun.astro, src/styles/fun.css)
+   FUN — "Through my lens" page (src/pages/fun.astro, src/styles/pages/fun.css)
    1. Photos fade in over their dominant color once loaded
    2. Frame counter rolls like a camera counter when the filter changes
    3. Camera (camera.js): each shot triggers a focus pull on the photos
@@ -21,7 +21,7 @@ export function initFun() {
 /* ---------- 1. Fade-in ---------- */
 
 function initFadeIn(page) {
-  page.querySelectorAll('.fun-photo').forEach((item) => {
+  page.querySelectorAll('[data-fun-photo]').forEach((item) => {
     const img = item.querySelector('img');
     if (!img) return;
     const done = () => item.classList.add('is-loaded');
@@ -36,9 +36,9 @@ function initFadeIn(page) {
 /* ---------- 2. Frame counter ---------- */
 
 function initFrameCounter(page) {
-  const counter = page.querySelector('[data-fun-frames]');
-  const radios = page.querySelectorAll('.fun-filter input[type="radio"]');
-  const photos = [...page.querySelectorAll('.fun-photo')];
+  const counter = page.querySelector('[data-fun-number]');
+  const radios = page.querySelectorAll('[data-fun-filter] input[type="radio"]');
+  const photos = [...page.querySelectorAll('[data-fun-photo]')];
   if (!counter || !radios.length) return;
 
   // Rolling digits (odometer.js); screen readers hear the label, not the strips
@@ -54,7 +54,7 @@ function initFrameCounter(page) {
   render(photos.length);
   // Live region set after the first render, so nothing is announced on load;
   // the whole line is read ("7 frames"), not just the number
-  const line = counter.closest('.fun-frames') || counter;
+  const line = counter.closest('[data-fun-counter]') || counter;
   line.setAttribute('aria-live', 'polite');
   line.setAttribute('aria-atomic', 'true');
   radios.forEach((radio) =>
@@ -80,12 +80,12 @@ function initCamera(page) {
 /* ---------- 4. Autofocus frame ---------- */
 
 function initAutofocus(page) {
-  const frame = page.querySelector('[data-fun-af]');
+  const frame = page.querySelector('[data-fun-autofocus]');
   const grid = page.querySelector('[data-fun-grid]');
   // Mouse only: no cursor to replace on touch screens
   if (!frame || !grid || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-  page.classList.add('has-af');
+  page.classList.add('has-autofocus');
   let x = 0;
   let y = 0;
   let raf = 0;
@@ -107,16 +107,16 @@ function initAutofocus(page) {
     if (!raf) raf = requestAnimationFrame(place);
   });
 
-  grid.querySelectorAll('.fun-photo img').forEach((img) => {
+  grid.querySelectorAll('[data-fun-photo] img').forEach((img) => {
     img.addEventListener('pointerenter', () => {
       clearTimers();
-      frame.className = 'fun-af is-visible is-hunting';
-      timers.push(setTimeout(() => (frame.className = 'fun-af is-visible'), 180));
-      timers.push(setTimeout(() => (frame.className = 'fun-af is-visible is-locked'), 420));
+      frame.className = 'fun-autofocus is-visible is-hunting';
+      timers.push(setTimeout(() => (frame.className = 'fun-autofocus is-visible'), 180));
+      timers.push(setTimeout(() => (frame.className = 'fun-autofocus is-visible is-locked'), 420));
     });
     img.addEventListener('pointerleave', () => {
       clearTimers();
-      frame.className = 'fun-af';
+      frame.className = 'fun-autofocus';
     });
   });
 }

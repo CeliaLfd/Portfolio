@@ -1,5 +1,5 @@
 /* ============================================
-   ODOMETER (src/styles/odometer.css)
+   ODOMETER (src/styles/components/odometer.css)
    createOdometer(el): el's content becomes a rolling counter.
    set(text) rolls each digit to its value in text; separators and signs
    (",", " ", "+") are shown as they are.
@@ -10,10 +10,10 @@
 
 export function createOdometer(el, { label } = {}) {
   const sr = document.createElement('span');
-  sr.className = 'sr-only';
+  sr.className = 'visually-hidden';
   if (label) sr.textContent = label;
   const odo = document.createElement('span');
-  odo.className = 'odo';
+  odo.className = 'odometer';
   odo.setAttribute('aria-hidden', 'true');
   el.replaceChildren(sr, odo);
 
@@ -30,10 +30,11 @@ export function createOdometer(el, { label } = {}) {
           return still;
         }
         const digit = document.createElement('span');
-        digit.className = 'odo-digit';
+        digit.className = 'odometer-digit';
         const strip = document.createElement('span');
-        strip.className = 'odo-strip';
-        strip.style.setProperty('--i', i++);
+        strip.className = 'odometer-strip';
+        strip.dataset.odometerStrip = '';
+        strip.style.setProperty('--index', i++);
         for (let k = 0; k <= 9; k++) {
           const figure = document.createElement('span');
           figure.textContent = k;
@@ -52,9 +53,9 @@ export function createOdometer(el, { label } = {}) {
       build(text);
       shape = next;
     }
-    const strips = odo.querySelectorAll('.odo-strip');
+    const strips = odo.querySelectorAll('[data-odometer-strip]');
     let j = 0;
-    for (const ch of text) if (/\d/.test(ch)) strips[j++].style.setProperty('--d', ch);
+    for (const ch of text) if (/\d/.test(ch)) strips[j++].style.setProperty('--digit', ch);
     if (!label) sr.textContent = text;
   };
 

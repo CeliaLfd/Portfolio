@@ -1,18 +1,18 @@
 /* ============================================
    IMAGE VIEWER — src/components/ImageViewer.astro
    One <dialog> component for the case study lightbox and the workshop board.
-   - button[data-viewer-open="id"] opens dialog#id
-   - .cs-img img opens the shared lightbox (#imgModal), desktop only
-   - [data-zoom] viewers: click to zoom, drag or scroll to pan
+   - button[data-image-viewer-open="id"] opens dialog#id
+   - [data-lightbox] img opens the shared lightbox (#image-viewer), desktop only
+   - [data-image-viewer-zoomable] viewers: click to zoom, drag or scroll to pan
    - Esc, the close button or a click outside the image closes it
 ============================================ */
 
 function setupViewer(dlg) {
-  const stage = dlg.querySelector('[data-viewer-stage]');
-  const img = dlg.querySelector('[data-viewer-img]');
-  const zoomBtn = dlg.querySelector('[data-viewer-zoom]');
-  const closeBtn = dlg.querySelector('[data-viewer-close]');
-  const canZoom = dlg.hasAttribute('data-zoom');
+  const stage = dlg.querySelector('[data-image-viewer-stage]');
+  const img = dlg.querySelector('[data-image-viewer-image]');
+  const zoomBtn = dlg.querySelector('[data-image-viewer-zoom]');
+  const closeBtn = dlg.querySelector('[data-image-viewer-close]');
+  const canZoom = dlg.hasAttribute('data-image-viewer-zoomable');
   const fullWidth = Number(dlg.dataset.fullWidth) || 0;
   let zoomed = false;
   let fullRequested = false;
@@ -112,31 +112,31 @@ function setupViewer(dlg) {
   };
 }
 
-export function initViewers() {
-  const viewers = document.querySelectorAll('[data-viewer]');
+export function initImageViewers() {
+  const viewers = document.querySelectorAll('[data-image-viewer]');
   if (!viewers.length || typeof viewers[0].showModal !== 'function') return;
   viewers.forEach(setupViewer);
 
-  document.querySelectorAll('[data-viewer-open]').forEach((trigger) => {
+  document.querySelectorAll('[data-image-viewer-open]').forEach((trigger) => {
     const dlg = document.getElementById(trigger.dataset.viewerOpen);
     if (dlg && dlg.openViewer) trigger.addEventListener('click', () => dlg.openViewer());
   });
 
-  // Case study images open the shared lightbox, above the mobile breakpoint (--bp-mobile)
-  const lightbox = document.getElementById('imgModal');
+  // Case study images open the shared lightbox, above the mobile breakpoint (--breakpoint-mobile)
+  const lightbox = document.getElementById('image-viewer');
   if (!lightbox || !lightbox.openViewer) return;
   const bpMobile = getComputedStyle(document.documentElement)
-    .getPropertyValue('--bp-mobile').trim() || '750px';
+    .getPropertyValue('--breakpoint-mobile').trim() || '750px';
   const desktop = window.matchMedia('(min-width: ' + bpMobile + ')');
   // [data-lightbox] images (e.g. /fun photos) too; data-full = larger version for the lightbox.
   // Each image sits in a <button> on desktop so it can be opened with the keyboard
   // (WCAG 2.1.1); on mobile, where there is no lightbox, it goes back to a plain image.
-  const pairs = [...document.querySelectorAll('.cs-img img, img[data-lightbox]')].map((img) => {
+  const pairs = [...document.querySelectorAll('[data-lightbox] img, img[data-lightbox]')].map((img) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'zoom-trigger';
+    btn.className = 'image-viewer-opener';
     btn.setAttribute('aria-haspopup', 'dialog');
-    btn.innerHTML = '<span class="sr-only"><span class="en">Enlarge: </span><span class="fr">Agrandir&nbsp;: </span></span>';
+    btn.innerHTML = '<span class="visually-hidden"><span class="en">Enlarge: </span><span class="fr">Agrandir&nbsp;: </span></span>';
     btn.addEventListener('click', () => {
       lightbox.openViewer({ src: img.dataset.full || img.currentSrc || img.src, alt: img.alt });
     });
