@@ -22,7 +22,7 @@ Closed lists (lexicon, abbreviations, element words, variants, composition, util
 - No component name starts with another component name followed by a hyphen.
 - Element words: one per role (`title`, never heading; `tag`, never pill…). Illustration elements may name what they depict (`contact-card-stamp`).
 - A component styles only its own classes, never its own outer margin, width or position: its parent places it (composition and `gap-*`).
-- Typography: a text role in the markup (`class="need-card-title text-title-small"`); component CSS declares no font property, except the components listed in `ownTypography`.
+- Typography: a text role in the markup (`class="need-card-title text-title-small"`); component CSS declares no font property, except the components listed in `ownTypography`. Every `<p>` carries a text role (`text-body` for running text), never the body styles, unless its class belongs to `ownTypography` or it is `visually-hidden`.
 - JS finds elements through `data-*` attributes only (`data-carousel-list`, `data-reveal`), named after the component or the behaviour (its file name), never through classes, except the language (`.en`, `.fr`) and composition (`.container`) ones. It toggles only `is-*` and `has-*`. The language is `<html lang>`; `has-js` on `<html>` scopes the hidden states of animations.
 
 ## Component tokens

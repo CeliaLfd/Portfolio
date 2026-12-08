@@ -194,6 +194,14 @@ for (const file of walk(join(root, 'src'), '.astro')) {
       report('undefined class', where, `.${cls} is styled nowhere: a JS hook must be a data-* attribute`);
     }
   }
+  // Every paragraph carries its text role: never rely on the body styles
+  for (const [tag] of source.matchAll(/<p(?=[\s>])[^>]*>/g)) {
+    const classes = (tag.match(/\sclass="([^"]*)"/)?.[1] ?? '').split(/\s+/);
+    const styled = classes.some((c) =>
+      config.textRoles.includes(c) || c === 'visually-hidden' ||
+      config.ownTypography.some((n) => c === n || c.startsWith(n + '-')));
+    if (!styled) report('paragraph without text role', where, `${tag.replace(/\s+/g, ' ')}: add a text-* role`);
+  }
   for (const [, attribute] of source.matchAll(/\sdata-([a-z][\w-]*)/g)) {
     dataAttributes.add(attribute);
     checkName(attribute, where, 'attribute');
