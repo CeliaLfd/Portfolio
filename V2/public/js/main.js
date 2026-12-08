@@ -33,7 +33,7 @@ import { initAiWriting } from './ai-writing.js';
 import { initFun } from './fun.js';
 import { initEngineer } from './engineer.js';
 
-// Called from onclick attributes (Header.astro)
+// Called from onclick attributes (LanguageToggle.astro)
 window.setLang = setLang;
 
 /* ============================================
