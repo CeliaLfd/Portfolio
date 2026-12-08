@@ -1,7 +1,7 @@
 /* ============================================
    PAGE TRANSITIONS (native cross-document View Transitions)
    Work → case study: the card cover grows into the case study's hero image
-   (both carry the same view-transition-name: ProjectFrame.astro and the
+   (both carry the same view-transition-name: CaseStudyCard.astro and the
    hero of each case study page). The rest of the page cross-fades, and the
    title and date rise in with the usual scroll reveal.
    Back: the hero shrinks into its card.

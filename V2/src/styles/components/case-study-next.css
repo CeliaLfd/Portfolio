@@ -1,0 +1,32 @@
+/* ============================================
+   CASE STUDY NEXT (src/components/CaseStudyNext.astro)
+   The empty card at the end of the home carousel: dark colors.
+============================================ */
+
+.case-study-next {
+  display: block;
+  color: var(--background);
+  user-select: none;
+}
+
+.case-study-next:focus-visible {
+  outline: 2px solid var(--accent-film);
+  outline-offset: 6px;
+}
+
+.case-study-next-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  padding: var(--space-4);
+  border: 1.5px dashed var(--muted);
+  border-radius: 2px;
+  text-align: center;
+  color: var(--border);
+}
+
+.case-study-next-title {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--background);
+}

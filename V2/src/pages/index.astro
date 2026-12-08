@@ -8,11 +8,11 @@
 import Button from "../components/Button.astro";
 import ExperienceRuler from "../components/ExperienceRuler.astro";
 import FilmStrip from "../components/FilmStrip.astro";
-import NextFrame from "../components/NextFrame.astro";
+import CaseStudyNext from "../components/CaseStudyNext.astro";
 import PencilLoop from "../components/PencilLoop.astro";
 import PrintTable from "../components/PrintTable.astro";
 import Postcard from "../components/Postcard.astro";
-import ProjectFrame from "../components/ProjectFrame.astro";
+import CaseStudyCard from "../components/CaseStudyCard.astro";
 import SectionHead from "../components/SectionHead.astro";
 import TwoHats from "../components/TwoHats.astro";
 import Layout from "../layouts/Layout.astro";
@@ -95,7 +95,7 @@ const jobs = [
       countFr="3 vues · glisser →"
     >
       <li>
-        <ProjectFrame
+        <CaseStudyCard
           href="/epigene-data-explorer"
           image={asset("cover-data-explorer.webp")}
           loading="eager"
@@ -104,13 +104,13 @@ const jobs = [
           titleEn="Redesigning the Data Explorer for 10× more datasets"
           titleFr="Repenser le Data Explorer pour 10 fois plus de datasets"
           meta="Epigene Labs · 2025"
-          contextEn="Turning a limited list of untitled, undescribed datasets into a discovery space where researchers can explore 20,000+ datasets."
-          contextFr="Transformer une liste limitée de datasets sans titre ni description en un espace de découverte où les chercheurs explorent plus de 20 000 datasets."
+          summaryEn="Turning a limited list of untitled, undescribed datasets into a discovery space where researchers can explore 20,000+ datasets."
+          summaryFr="Transformer une liste limitée de datasets sans titre ni description en un espace de découverte où les chercheurs explorent plus de 20 000 datasets."
           backgroundColor="#6661D6"
         />
       </li>
       <li>
-        <ProjectFrame
+        <CaseStudyCard
           href="/epigene-design-system"
           image={asset("cover-design-system.webp")}
           imageAlt="mCUBE design system"
@@ -118,12 +118,12 @@ const jobs = [
           titleEn="Building mCUBE's first design system, from audit to code"
           titleFr="Construire le premier design system de mCUBE, de l'audit au code"
           meta="Epigene Labs · 2022 – 2026"
-          contextEn="Creating the product's first design system, a single source of truth for design and code, to bring consistency to every screen and autonomy to the team."
-          contextFr="Créer le premier design system du produit, source unique de vérité entre design et code, pour une expérience cohérente d'un écran à l'autre et des équipes plus autonomes."
+          summaryEn="Creating the product's first design system, a single source of truth for design and code, to bring consistency to every screen and autonomy to the team."
+          summaryFr="Créer le premier design system du produit, source unique de vérité entre design et code, pour une expérience cohérente d'un écran à l'autre et des équipes plus autonomes."
         />
       </li>
       <li>
-        <ProjectFrame
+        <CaseStudyCard
           href="/epigene-ai-assistant"
           preview
           image={asset("cover-ai-assistant.webp")}
@@ -133,11 +133,11 @@ const jobs = [
           titleEn="Speeding up dataset discovery with an AI filter assistant"
           titleFr="Accélérer la découverte de datasets avec un assistant IA"
           meta="Epigene Labs · 2026"
-          contextEn="Turning plain-language questions into ready-to-use filters that spare researchers the complexity of scientific filters and lead them to the right datasets faster."
-          contextFr="Transformer une question en langage naturel en filtres prêts à l'emploi, qui épargnent aux chercheurs la complexité des filtres scientifiques et les mènent plus vite aux bons datasets."
+          summaryEn="Turning plain-language questions into ready-to-use filters that spare researchers the complexity of scientific filters and lead them to the right datasets faster."
+          summaryFr="Transformer une question en langage naturel en filtres prêts à l'emploi, qui épargnent aux chercheurs la complexité des filtres scientifiques et les mènent plus vite aux bons datasets."
         />
       </li>
-      <li><NextFrame /></li>
+      <li><CaseStudyNext /></li>
     </FilmStrip>
 
     <!-- 03 · Two hats: one component, designed (Figma) and built (live) -->

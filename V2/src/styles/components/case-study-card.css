@@ -1,0 +1,54 @@
+/* ============================================
+   CASE STUDY CARD (src/components/CaseStudyCard.astro)
+   One case study on the home carousel, which has dark colors.
+   Hover, same as the current portfolio: the image zooms in, a label
+   follows the cursor (CursorLabel).
+============================================ */
+
+.case-study-card {
+  display: block;
+  color: var(--background);
+  user-select: none;
+}
+
+.case-study-card-cover {
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: 2px;
+  background: var(--background-image);
+}
+
+.case-study-card-cover img,
+.case-study-card-cover video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.case-study-card-meta {
+  margin-top: var(--space-3);
+  color: var(--border);
+}
+
+.case-study-card-title {
+  margin: var(--space-1) 0;
+}
+
+.case-study-card-summary {
+  color: var(--border);
+}
+
+.case-study-card:focus-visible {
+  outline: 2px solid var(--accent-film);
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-study-card-cover img,
+  .case-study-card-cover video { transition: transform 0.1s ease-out; }
+
+  .case-study-card:hover .case-study-card-cover img,
+  .case-study-card:hover .case-study-card-cover video { transform: scale(1.05); }
+}

@@ -18,7 +18,8 @@
 @import './components/header.css';
 @import './components/footer.css';
 @import './components/film-strip.css';
-@import './components/project-frame.css';
+@import './components/case-study-card.css';
+@import './components/case-study-next.css';
 @import './components/cursor-label.css';
 @import './components/photo-actions.css';
 @import './components/component-spec.css';

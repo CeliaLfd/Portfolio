@@ -1,12 +1,12 @@
 ---
 import CursorLabel from "./CursorLabel.astro";
 /* ============================================
-   PROJECT FRAME — one case study on the home film strip
+   CASE STUDY CARD — one case study on the home carousel
    - Hover (current portfolio): image zoom + label following the cursor
      (cursor-label.js)
    - Page transition: the cover carries the same view-transition-name as the
      case study hero (transitions.css), and the page is prefetched
-   Styles: src/styles/components/project-frame.css
+   Styles: src/styles/components/case-study-card.css
 ============================================ */
 interface Props {
   href: string;
@@ -17,8 +17,8 @@ interface Props {
   titleEn: string;
   titleFr: string;
   meta: string;
-  contextEn: string;
-  contextFr: string;
+  summaryEn: string;
+  summaryFr: string;
   /** Case study still being written: "Sneak peek" instead of "View case study" */
   preview?: boolean;
   loading?: "eager" | "lazy";
@@ -35,8 +35,8 @@ const {
   titleEn,
   titleFr,
   meta,
-  contextEn,
-  contextFr,
+  summaryEn,
+  summaryFr,
   preview = false,
   loading = "lazy",
   backgroundColor,
@@ -45,8 +45,8 @@ const {
 const coverName = `cover-${href.replace(/^\/|\/$/g, "")}`;
 ---
 
-<a class="project-frame" href={href} data-astro-prefetch data-cursor-label-area data-component="ProjectFrame">
-  <div class="project-frame-image" data-view-transition-cover style={`view-transition-name: ${coverName}${backgroundColor ? `; background-color: ${backgroundColor}` : ""}`}>
+<a class="case-study-card" href={href} data-astro-prefetch data-cursor-label-area data-component="CaseStudyCard">
+  <div class="case-study-card-cover" data-view-transition-cover style={`view-transition-name: ${coverName}${backgroundColor ? `; background-color: ${backgroundColor}` : ""}`}>
     {
       video ? (
         <video
@@ -68,14 +68,14 @@ const coverName = `cover-${href.replace(/^\/|\/$/g, "")}`;
       )
     }
   </div>
-  <p class="project-frame-meta text-meta-small">{meta}</p>
-  <h3 class="project-frame-title text-title">
+  <p class="case-study-card-meta text-meta-small">{meta}</p>
+  <h3 class="case-study-card-title text-title">
     <span class="en">{titleEn}</span>
     <span class="fr">{titleFr}</span>
   </h3>
-  <p class="project-frame-context text-body-small">
-    <span class="en">{contextEn}</span>
-    <span class="fr">{contextFr}</span>
+  <p class="case-study-card-summary text-body-small">
+    <span class="en">{summaryEn}</span>
+    <span class="fr">{summaryFr}</span>
   </p>
   <CursorLabel en={preview ? "Sneak peek" : "View case study"} fr={preview ? "Aperçu" : "Voir le projet"} />
 </a>
