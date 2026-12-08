@@ -20,22 +20,18 @@ const { titleEn, titleFr, textEn, textFr, captionEn, captionFr } = Astro.props;
 
 <div class="summary-item" data-component="SummaryItem">
   <div class="stack gap-1">
-    {
-      titleEn && (
-        <p class="text-title-small">
-          <Bilingual en={titleEn} fr={titleFr} />
-        </p>
-      )
-    }
+    {titleEn && (
+      <p class="text-title-small">
+        <Bilingual en={titleEn} fr={titleFr} />
+      </p>
+    )}
     <p class="text-body-small">
       <Bilingual en={textEn} fr={textFr} />
     </p>
-    {
-      captionEn && (
-        <p class="summary-item-caption text-label text-muted">
-          <Bilingual en={captionEn} fr={captionFr} />
-        </p>
-      )
-    }
+    {captionEn && (
+      <p class="summary-item-caption text-label text-muted">
+        <Bilingual en={captionEn} fr={captionFr} />
+      </p>
+    )}
   </div>
 </div>
