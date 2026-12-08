@@ -3,6 +3,8 @@
    Token chips on the left, the frozen component on the right, callout lines
    between them (drawn in the SVG on top). Neutral, like a Figma canvas.
    The component tokens themselves are set in photo-actions.css.
+   Part of the prototype design system: its foundations (space, fonts,
+   line heights) come from .component-comparison-panel, not from the site.
    Below 600px: the chips wrap under the component, without lines.
 ============================================ */
 

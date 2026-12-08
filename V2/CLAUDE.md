@@ -29,4 +29,5 @@ Closed lists (lexicon, abbreviations, element words, variants, composition, util
 ## Component tokens
 
 - A standalone component has its own tokens, named category-concept-variant (`--color-surface-hover`, `--radius-item`). Reference: `src/styles/components/photo-actions.css`.
+- The panels of `ComponentComparison` are a second design system, apart from the portfolio's: their foundations (space, fonts, line heights, radii) are set with their own values on `.component-comparison-panel`, never read from `tokens.css`, and they use no site text role. The section's layout and the texts under the panels stay on the site tokens.
 - `ComponentSpec` reads its values from the CSS (`public/js/component-spec.js`): never write them by hand in the markup.

@@ -1,18 +1,19 @@
 /* ============================================
    COMPONENT COMPARISON (src/components/ComponentComparison.astro)
-   Two neutral panels: the Figma canvas with the spec,
+   Two neutral panels: the prototype canvas with the spec,
    and the stage where the live component sits. Each text sits under its
    own panel, on the same grid column, so their edges line up.
    Side by side from 1000px; below, each panel is followed by its text.
+
+   Two design systems. The layout of the section and the texts under the
+   panels belong to the portfolio (site tokens). Inside the panels, the
+   prototype has its own: every token it uses (here, then in
+   component-spec.css and photo-actions.css) is set with its own value on
+   .component-comparison-panel, never read from tokens.css. Changing one
+   system leaves the other as it is.
 ============================================ */
 
 .component-comparison {
-  --color-canvas: #F4F4F5;
-  --color-canvas-dots: #D4D4D8;
-  --color-stage: #FFFFFF;
-  --color-border-panel: #E4E4E7;
-  --color-text-panel: #18181B;
-  --color-text-panel-muted: #71717A;
   display: grid;
   grid-template-areas:
     "design"
@@ -42,7 +43,29 @@
   .component-comparison-designer { margin-bottom: var(--space-4); }
 }
 
+/* Prototype design system: foundations (the same names as the site's,
+   so the scoped values win inside the panels) */
 .component-comparison-panel {
+  --sans: 'Inclusive Sans', 'Host Grotesk', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --space-0: 4px;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 56px;
+  --line-height-10: 16px;
+  --line-height-12: 20px;
+  --line-height-14: 20px;
+  --radius: 8px;
+  --radius-pill: 100px;
+  --color-canvas: #F4F4F5;
+  --color-canvas-dots: #D4D4D8;
+  --color-stage: #FFFFFF;
+  --color-border-panel: #E4E4E7;
+  --color-text-panel: #18181B;
+  --color-text-panel-muted: #71717A;
   position: relative;
   display: grid;
   place-items: center;
@@ -52,6 +75,10 @@
   overflow: hidden;
   border: 1px solid var(--color-border-panel);
   border-radius: var(--radius);
+  color: var(--color-text-panel);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: var(--line-height-14);
 }
 
 .component-comparison-spec {
@@ -69,7 +96,11 @@
   padding: var(--space-0) var(--space-1);
   border-radius: var(--radius-pill);
   background: rgb(0 0 0 / 0.06);
-  color: var(--color-text-panel);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: var(--line-height-10);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .component-comparison-hint {
@@ -77,6 +108,9 @@
   left: 0;
   right: 0;
   bottom: var(--space-4);
+  margin: 0;
+  font-size: 14px;
+  line-height: var(--line-height-14);
   text-align: center;
   color: var(--color-text-panel-muted);
   pointer-events: none;
