@@ -1,19 +1,9 @@
 /* ============================================
-   AI ASSISTANT — CASE STUDY IN PROGRESS
-   Text + link to the Data Explorer, and a prompt that writes itself.
+   AI WRITING (AI Assistant, case study in progress)
+   A prompt that writes itself, then skeleton lines "generating" (ai-writing.js).
 ============================================ */
 
-.cs-ai-progress {
-  row-gap: var(--space-6);
-}
-
-.cs-ai-progress p {
-  margin: 0;
-}
-
-/* ---------- The prompt ---------- */
-
-.cs-ai-writing {
+.ai-writing {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -24,12 +14,12 @@
 }
 
 @media (min-width: 720px) {
-  .cs-ai-writing {
+  .ai-writing {
     padding: var(--space-5);
   }
 }
 
-.cs-ai-writing-field {
+.ai-writing-field {
   display: flex;
   align-items: center;
   gap: var(--space-1);
@@ -39,7 +29,7 @@
   background: var(--background);
 }
 
-.cs-ai-writing-text {
+.ai-writing-text {
   display: block;
   min-width: 0;
   min-height: 1.5em;
@@ -47,19 +37,19 @@
   text-overflow: ellipsis;
 }
 
-.cs-ai-writing-icon {
+.ai-writing-icon {
   flex: none;
   display: grid;
   place-items: center;
   color: var(--accent);
 }
 
-.cs-ai-writing-icon svg {
+.ai-writing-icon svg {
   width: var(--space-3);
   height: var(--space-3);
 }
 
-.cs-ai-writing-caret {
+.ai-writing-caret {
   flex: none;
   display: block;
   visibility: hidden;
@@ -69,28 +59,28 @@
 }
 
 /* Skeleton lines: what the "AI" is generating */
-.cs-ai-writing-lines {
+.ai-writing-lines {
   display: grid;
   gap: var(--space-1);
 }
 
-.cs-ai-writing-lines span {
+.ai-writing-lines span {
   height: 12px;
   border-radius: var(--radius-pill);
   background: var(--border);
 }
 
-.cs-ai-writing-lines span:nth-child(2) { width: 85%; }
-.cs-ai-writing-lines span:nth-child(3) { width: 60%; }
+.ai-writing-lines span:nth-child(2) { width: 85%; }
+.ai-writing-lines span:nth-child(3) { width: 60%; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cs-ai-writing.is-typing .cs-ai-writing-caret {
+  .ai-writing.is-typing .ai-writing-caret {
     visibility: visible;
-    animation: cs-ai-caret 1s steps(1) infinite;
+    animation: ai-writing-blink 1s steps(1) infinite;
   }
 
   /* Lines shimmer while a phrase is "being generated" */
-  .cs-ai-writing.is-generating .cs-ai-writing-lines span {
+  .ai-writing.is-generating .ai-writing-lines span {
     background: linear-gradient(
       90deg,
       var(--border) 0%,
@@ -98,18 +88,18 @@
       var(--border) 100%
     );
     background-size: 200% 100%;
-    animation: cs-ai-shimmer 1.4s ease-in-out infinite;
+    animation: ai-writing-shimmer 1.4s ease-in-out infinite;
   }
 
-  .cs-ai-writing.is-generating .cs-ai-writing-lines span:nth-child(2) { animation-delay: 0.15s; }
-  .cs-ai-writing.is-generating .cs-ai-writing-lines span:nth-child(3) { animation-delay: 0.3s; }
+  .ai-writing.is-generating .ai-writing-lines span:nth-child(2) { animation-delay: 0.15s; }
+  .ai-writing.is-generating .ai-writing-lines span:nth-child(3) { animation-delay: 0.3s; }
 }
 
-@keyframes cs-ai-caret {
+@keyframes ai-writing-blink {
   50% { opacity: 0; }
 }
 
-@keyframes cs-ai-shimmer {
+@keyframes ai-writing-shimmer {
   from { background-position: 100% 0; }
   to { background-position: -100% 0; }
 }

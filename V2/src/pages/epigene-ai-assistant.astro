@@ -125,7 +125,7 @@ const writingFr = [
           <span class="en">Case study in progress</span>
           <span class="fr">Case study en cours d'écriture</span>
         </h2>
-        <div class="grid align-center cs-ai-progress">
+        <div class="grid row-gap-6 align-center">
           <div class="stack gap-4 align-start">
             <p class="en">
               I'm writing up this case study: the research, the workshop, the
@@ -148,21 +148,21 @@ const writingFr = [
 
           <!-- A prompt that writes itself, then skeleton lines "generating" (ai-writing.js) -->
           <div
-            class="cs-ai-writing"
+            class="ai-writing"
             data-ai-writing
-            data-phrases-en={JSON.stringify(writingEn)}
-            data-phrases-fr={JSON.stringify(writingFr)}
+            data-ai-writing-phrases-en={JSON.stringify(writingEn)}
+            data-ai-writing-phrases-fr={JSON.stringify(writingFr)}
             aria-hidden="true"
           >
-            <div class="cs-ai-writing-field text-body-small">
-              <span class="cs-ai-writing-icon"><Icon name="sparkle" /></span>
-              <span class="cs-ai-writing-text" data-ai-writing-text>
+            <div class="ai-writing-field text-body-small">
+              <span class="ai-writing-icon"><Icon name="sparkle" /></span>
+              <span class="ai-writing-text" data-ai-writing-text>
                 <span class="en">{writingEn[0]}…</span>
                 <span class="fr">{writingFr[0]}…</span>
               </span>
-              <span class="cs-ai-writing-caret"></span>
+              <span class="ai-writing-caret"></span>
             </div>
-            <div class="cs-ai-writing-lines">
+            <div class="ai-writing-lines">
               <span></span>
               <span></span>
               <span></span>

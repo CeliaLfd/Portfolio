@@ -1,7 +1,7 @@
 /* ============================================
    AI WRITING (AI assistant page: "case study in progress")
    Types a phrase, pauses, erases it, moves to the next one.
-   Phrases come from data-phrases-en / data-phrases-fr, in the current language.
+   Phrases come from data-ai-writing-phrases-en / -fr, in the current language.
 ============================================ */
 
 export function initAiWriting() {
@@ -14,7 +14,7 @@ export function initAiWriting() {
     if (!target) return;
 
     const phrases = (lang) => {
-      try { return JSON.parse(block.dataset[lang === 'fr' ? 'phrasesFr' : 'phrasesEn']); }
+      try { return JSON.parse(block.dataset[lang === 'fr' ? 'aiWritingPhrasesFr' : 'aiWritingPhrasesEn']); }
       catch { return []; }
     };
     const lang = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
